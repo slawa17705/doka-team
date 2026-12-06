@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Уговор Дока-Тим (DOKA-TEAM) — традиции отцов, за слова отвечаем | Ремонт и отделка в Москве и МО</title>
-  <meta name="description" content="Сей уговор меж Дока-Тим (DOKA-TEAM) и заказчиком. Цену назвали — не меняем, срок положили — в него уложимся, работу сделаем на совесть, плата частями по этапам. Ремонт квартир, строительство и отделка в Москве и МО.">
+  <title>Контракт и гарантии Дока-Тим (DOKA-TEAM) — традиции отцов, за слова отвечаем | Ремонт в Москве и МО</title>
+  <meta name="description" content="Контракт (уговор) строительной бригады Дока-Тим с заказчиком. Цену назвали — не меняем, срок положили — в него уложимся, работу сделаем на совесть, плата частями по этапам. Ремонт и отделка в Москве и МО.">
   <meta name="robots" content="index, follow">
 
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Уговор Дока-Тим (DOKA-TEAM) — традиции отцов, за слова отвечаем">
+  <meta property="og:title" content="Контракт Дока-Тим (DOKA-TEAM) — традиции отцов, за слова отвечаем">
   <meta property="og:description" content="Главное — слово. А слово для мужика — это всё. Ремонт квартир, строительство, отделка в Москве и МО.">
   <meta property="og:locale" content="ru_RU">
 
@@ -44,14 +44,15 @@
       align-items: center;
       background-color: #e6e6e6;
       font-family: 'Cormorant Garamond', Georgia, serif;
-      padding: 25px 15px;
-      color: #23170d;
+      padding: 35px 15px;
+      color: #5e0b0b;
     }
     .breadcrumbs {
-      margin-bottom: 16px;
+      margin-bottom: 24px;
       font-family: Arial, Helvetica, sans-serif;
       font-size: 14px;
       color: #4a3525;
+      z-index: 2;
     }
     .breadcrumbs a {
       color: #2b1b0e;
@@ -59,33 +60,78 @@
       font-weight: 600;
     }
     .breadcrumbs a:hover { text-decoration: underline; }
+
+    /* Карточка-свиток на чистом CSS + SVG без гвоздя */
     .ugovor-card {
+      position: relative;
       width: 100%;
       max-width: 600px;
-      background-image: url('image/beresta-bg.png');
-      background-size: 100% 100%;
-      background-repeat: no-repeat;
-      background-position: center;
-      padding: 68px 55px 72px 55px;
-      margin-bottom: 22px;
+      padding: 58px 50px 58px 50px;
+      margin-bottom: 32px;
+      color: #5e0b0b;
+      z-index: 1;
     }
+
+    /* Вертикальная старая доска на заднем плане */
+    .ugovor-card::before {
+      content: "";
+      position: absolute;
+      top: -18px;
+      bottom: -18px;
+      left: 16%;
+      right: 16%;
+      background:
+        repeating-linear-gradient(90deg, rgba(25, 13, 5, 0.25) 0px, rgba(25, 13, 5, 0.25) 2px, transparent 2px, transparent 14px),
+        linear-gradient(180deg, #4b2e18 0%, #684224 50%, #3d2412 100%);
+      border-radius: 4px;
+      box-shadow: 0 18px 35px rgba(0, 0, 0, 0.45);
+      z-index: -2;
+    }
+
+    /* Основной лист бересты с обожженными краями и прожилками */
+    .ugovor-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          transparent 0px,
+          transparent 16px,
+          rgba(62, 36, 16, 0.14) 17px,
+          transparent 18px,
+          transparent 34px,
+          rgba(45, 24, 9, 0.18) 35px,
+          transparent 36px
+        ),
+        radial-gradient(ellipse at center, #f3d7a8 45%, #d6a468 78%, #5e3314 93%, #1c0d04 100%);
+      box-shadow:
+        inset 0 0 28px 12px #1a0c04,
+        inset 0 0 65px 20px rgba(78, 39, 13, 0.85),
+        0 12px 28px rgba(0, 0, 0, 0.4);
+      filter: url(#birch-edge);
+      z-index: -1;
+    }
+
     .ugovor-title {
       margin: 0 0 18px 0;
       font-family: 'Triodion', Georgia, serif;
-      font-size: 34px;
-      font-weight: 700;
+      font-size: 36px;
+      font-weight: 600;
       letter-spacing: 0.5px;
       text-align: center;
-      color: #1f1309;
+      color: #5e0b0b;
+      text-shadow: 0 1px 0 rgba(255, 235, 205, 0.45);
     }
     .ugovor-text {
       display: flex;
       flex-direction: column;
       gap: 12px;
-      font-size: 19px;
-      font-weight: 700;
+      font-size: 20px;
+      font-weight: 600;
       line-height: 1.42;
-      color: #23170d;
+      color: #5e0b0b;
+      text-shadow: 0 1px 0 rgba(255, 235, 205, 0.35);
     }
     .ugovor-intro {
       text-align: center;
@@ -99,40 +145,46 @@
       margin: 4px 0;
     }
     .ugovor-list li {
-      padding-left: 16px;
+      padding-left: 18px;
       position: relative;
     }
     .ugovor-list li::before {
       content: "—";
       position: absolute;
       left: 0;
-      color: #2b1b0e;
+      color: #5e0b0b;
     }
     .ugovor-oath {
-      margin-top: 6px;
+      margin-top: 8px;
       text-align: center;
       font-family: 'Triodion', Georgia, serif;
       font-size: 18px;
-      font-weight: 400;
+      font-weight: 600;
       line-height: 1.45;
-      color: #1f1309;
+      color: #5e0b0b;
     }
     .ugovor-sign {
       margin-top: 12px;
       padding-top: 12px;
-      border-top: 1px solid rgba(43, 27, 14, 0.35);
+      border-top: 1px solid rgba(94, 11, 11, 0.35);
       text-align: center;
-      font-size: 18px;
+      font-size: 19px;
+      font-weight: 600;
       line-height: 1.45;
+      color: #5e0b0b;
+    }
+    .ugovor-sign strong {
+      font-weight: 600;
     }
     .ugovor-sign a {
-      color: #23170d;
+      color: #5e0b0b;
       text-decoration: none;
-      font-weight: 700;
+      font-weight: 600;
     }
     .ugovor-sign a:hover {
       text-decoration: underline;
     }
+
     .actions-row {
       display: flex;
       flex-wrap: wrap;
@@ -140,6 +192,7 @@
       gap: 12px;
       margin-bottom: 18px;
       font-family: Arial, Helvetica, sans-serif;
+      z-index: 2;
     }
     .btn {
       display: inline-block;
@@ -153,8 +206,9 @@
       transition: background-color 0.2s;
     }
     .btn:hover { background-color: #462d18; }
-    .btn-smeta { background-color: #5c3a1d; }
-    .btn-smeta:hover { background-color: #754a26; }
+    .btn-smeta { background-color: #5e0b0b; }
+    .btn-smeta:hover { background-color: #7d1111; }
+
     .seo-nav {
       max-width: 600px;
       width: 100%;
@@ -165,6 +219,7 @@
       gap: 10px 16px;
       font-family: Arial, Helvetica, sans-serif;
       font-size: 14px;
+      z-index: 2;
     }
     .seo-nav a {
       color: #2b1b0e;
@@ -172,26 +227,28 @@
       font-weight: 600;
     }
     @media (max-width: 480px) {
-      .ugovor-card { padding: 50px 28px 55px 28px; }
-      .ugovor-title { font-size: 26px; }
-      .ugovor-text { font-size: 17px; }
+      .ugovor-card { padding: 42px 26px 44px 26px; }
+      .ugovor-title { font-size: 28px; }
+      .ugovor-text { font-size: 18px; }
       .ugovor-oath { font-size: 16px; }
     }
   </style>
 </head>
 <body>
 
-  <noscript><div><img src="https://yandex.ru" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+  <!-- Фильтр неровных обожженных краев бересты -->
+  <svg width="0" height="0" style="position:absolute; pointer-events:none;">
+    <defs>
+      <filter id="birch-edge" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="4" seed="7" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="14" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+  </svg>
 
-  <nav class="breadcrumbs" aria-label="Хлебные крошки" itemscope itemtype="https://schema.org">
-    <span itemprop="itemListElement" itemscope itemtype="https://schema.org">
-      <a itemprop="item" href="index.html"><span itemprop="name">Главная</span></a>
-      <meta itemprop="position" content="1" />
-    </span> &rarr;
-    <span itemprop="itemListElement" itemscope itemtype="https://schema.org">
-      <span itemprop="name">Уговор</span>
-      <meta itemprop="position" content="2" />
-    </span>
+  <!-- Навигация (хлебные крошки) -->
+  <nav class="breadcrumbs" aria-label="Хлебные крошки">
+    <a href="index.html">Главная</a> &rarr; <span>Контракт</span>
   </nav>
 
   <main class="ugovor-card">
@@ -232,7 +289,7 @@
 
   <div class="actions-row">
     <a href="smeta.pdf" target="_blank" class="btn btn-smeta">📄 Скачать пример сметы (PDF)</a>
-    <a href="image/beresta.png" download="Ugovor-Doka-Team.png" class="btn btn-smeta">📥 Скачать уговор</a>
+    <a href="image/beresta.png" download="Kontrakt-Doka-Team.png" class="btn btn-smeta">📥 Скачать контракт</a>
     <a href="index.html" class="btn">← На главную</a>
   </div>
 
