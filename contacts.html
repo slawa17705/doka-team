@@ -4,11 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Контакты Дока-Тим (DOKA-TEAM) — ремонт квартир под ключ в Зеленограде, Москве и МО</title>
-  <meta name="description" content="Свяжитесь со строительной бригадой Дока-Тим: телефоны +7 (977) 337-93-93, +7 (930) 411-26-16, Telegram и почта info@doka-team.ru. Бесплатный выезд на замер в Зеленограде, Москве и Московской области.">
+  <meta name="description" content="Свяжитесь со строительной бригадой Дока-Тим: телефоны +7 (977) 337-93-93, +7 (930) 411-26-16, Telegram и почта info@doka-team.ru. Скачайте визитку. Бесплатный выезд на замер в Зеленограде, Москве и МО.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://doka-team.ru">
 
-  <!-- Open Graph для красивых ссылок в Telegram и WhatsApp -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Контакты Дока-Тим — ремонт квартир и строительство в Москве и МО">
   <meta property="og:description" content="Телефоны, Telegram и почта DOKA-TEAM. Работаем по договору с фиксированной сметой. Бесплатный выезд инженера на объект.">
@@ -56,7 +55,7 @@
       background-repeat: no-repeat;
       background-position: center;
       padding: 68px 55px 72px 55px;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
     .contacts-title {
       margin: 0 0 26px 0;
@@ -106,11 +105,33 @@
       text-decoration: none;
     }
     .contact-link:hover { text-decoration: underline; color: #000000; }
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 11px 22px;
+      background-color: #2b1b0e;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 600;
+      border-radius: 6px;
+      transition: background-color 0.2s;
+    }
+    .btn:hover { background-color: #462d18; }
+    .btn-download {
+      background-color: #5c3a1d;
+    }
+    .btn-download:hover { background-color: #754a26; }
     .seo-nav {
       max-width: 520px;
       width: 100%;
       text-align: center;
-      margin-bottom: 18px;
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
@@ -123,18 +144,6 @@
       font-weight: 600;
     }
     .seo-nav a:hover { color: #000000; }
-    .back-btn {
-      display: inline-block;
-      padding: 10px 22px;
-      background-color: #2b1b0e;
-      color: #ffffff;
-      text-decoration: none;
-      font-size: 16px;
-      font-weight: 600;
-      border-radius: 6px;
-      transition: background-color 0.2s;
-    }
-    .back-btn:hover { background-color: #462d18; }
     @media (max-width: 480px) {
       .contacts-card { padding: 50px 30px 55px 30px; }
       .contacts-title { font-size: 22px; margin-bottom: 20px; }
@@ -146,7 +155,6 @@
 
   <noscript><div><img src="https://yandex.ru" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 
-  <!-- Хлебные крошки для SEO-перелинковки -->
   <nav class="breadcrumbs" aria-label="Хлебные крошки" itemscope itemtype="https://schema.org">
     <span itemprop="itemListElement" itemscope itemtype="https://schema.org">
       <a itemprop="item" href="index.html"><span itemprop="name">Главная</span></a>
@@ -220,15 +228,18 @@
     </div>
   </main>
 
-  <!-- Внутренняя перелинковка на ключевые разделы сайта -->
+  <!-- Кнопка мгновенного скачивания вашей готовой визитки beresta2.png и возврата -->
+  <div class="actions-row">
+    <a href="image/beresta2.png" download="Vizitka-Doka-Team.png" class="btn btn-download">📥 Скачать визитку</a>
+    <a href="index.html" class="btn">← На главную</a>
+  </div>
+
   <nav class="seo-nav" aria-label="Разделы сайта">
+    <a href="ugovor.html">Наш уговор</a>
     <a href="index.html#projects">Наши проекты</a>
     <a href="index.html#prices">Цены на ремонт</a>
     <a href="index.html#calculator">Калькулятор сметы</a>
-    <a href="index.html#reviews">Отзывы клиентов</a>
   </nav>
-
-  <a href="index.html" class="back-btn">← На главную</a>
 
 </body>
 </html>
