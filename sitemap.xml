@@ -257,6 +257,7 @@
     </url>
     <url>
         <loc>https://doka-team.ru/blog-post-nadezhdino.html</loc>
+        <lastmod>2026-12-08</lastmod>
         <priority>0.7</priority>
     </url>
     <url>
@@ -271,6 +272,7 @@
     </url>
     <url>
         <loc>https://doka-team.ru/blog-post-pokraska.html</loc>
+        <lastmod>2026-12-08</lastmod>
         <priority>0.7</priority>
     </url>
     <url>
@@ -304,5 +306,15 @@
         <loc>https://doka-team.ru/priemka-kvartiry-novostroyka.html</loc>
         <lastmod>2026-12-08</lastmod>
         <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://doka-team.ru/remont-s-predchistovoy-otdelkoy.html</loc>
+        <lastmod>2026-12-08</lastmod>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://doka-team.ru/kak-vybrat-podryadchika-remont.html</loc>
+        <lastmod>2026-12-08</lastmod>
+        <priority>0.7</priority>
     </url>
 </urlset>
