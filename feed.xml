@@ -2,156 +2,198 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
     <title>Дока-Тим (Doka-Team) — Ремонт квартир и строительство</title>
-    <link>https://doka-team.ru</link>
-    <description>Статьи о ремонте квартир, строительстве домов, отделке в Москве и МО</description>
+    <link>https://doka-team.ru/</link>
+    <description>Статьи о ремонте квартир, строительстве домов, отделке и проектировании в Москве и Московской области.</description>
     <language>ru</language>
     <atom:link href="https://doka-team.ru/feed.xml" rel="self" type="application/rss+xml"/>
+    <lastBuildDate>Tue, 08 Dec 2026 09:00:00 +0300</lastBuildDate>
 
     <item>
-        <title>Вы платите за ремонт дважды. И даже не знаете об этом</title>
-        <link>https://doka-team.ru/blog-post-1.html</link>
-        <description>Первый раз — когда начинаете без проекта. Второй — когда переделываете за кривыми руками. В Дока-Тим (DOKA-TEAM) мы делаем один раз и правильно.</description>
-        <pubDate>Thu, 12 Jun 2026 09:00:00 +0300</pubDate>
+        <title>Приёмка квартиры в новостройке перед ремонтом: полный чек-лист собственника</title>
+        <link>https://doka-team.ru/priemka-kvartiry-novostroyka.html</link>
+        <guid isPermaLink="true">https://doka-team.ru/priemka-kvartiry-novostroyka.html</guid>
+        <description>Что проверить при получении ключей: стены, пол, окна, вентиляцию, электрику и сантехнику. Как зафиксировать недостатки до ремонта.</description>
+        <pubDate>Tue, 08 Dec 2026 09:00:00 +0300</pubDate>
     </item>
 
     <item>
-        <title>Прораб, который не звонит по выходным</title>
-        <link>https://doka-team.ru/blog-post-2.html</link>
-        <description>Когда у бригады есть чёткий план, прорабу не нужно дёргать вас вопросами. Всё решено на этапе проекта.</description>
-        <pubDate>Thu, 12 Jun 2026 10:00:00 +0300</pubDate>
-    </item>
-
-    <item>
-        <title>Почему ваш ремонт дорожает, а наш — нет</title>
-        <link>https://doka-team.ru/blog-post-3.html</link>
-        <description>«Иван Петрович, тут неожиданность — надо ещё 80 тысяч». У нас такого нет. Потому что до начала работ мы делаем проект.</description>
-        <pubDate>Thu, 12 Jun 2026 11:00:00 +0300</pubDate>
-    </item>
-
-    <item>
-        <title>Гарантия срока и качества</title>
-        <link>https://doka-team.ru/blog-post-4.html</link>
-        <description>Строители обещали дом за год, а через два — голые стены и трещины. Почему так? Потому что не было проекта и контроля.</description>
-        <pubDate>Thu, 12 Jun 2026 12:00:00 +0300</pubDate>
-    </item>
-
-    <item>
-        <title>Дом за сезон — это реально</title>
-        <link>https://doka-team.ru/blog-post-5.html</link>
-        <description>Построить дом за тёплый сезон — реально. Если есть проект, материалы и бригада, которая не уходит в запой.</description>
-        <pubDate>Thu, 12 Jun 2026 13:00:00 +0300</pubDate>
-    </item>
-
-    <item>
-        <title>Как не потерять деньги на ремонте</title>
-        <link>https://doka-team.ru/blog-post-6.html</link>
-        <description>Когда нет чёткого плана, ремонт превращается в хаос. В Дока-Тим мы делаем иначе: сначала проект, потом стройка.</description>
-        <pubDate>Thu, 12 Jun 2026 14:00:00 +0300</pubDate>
-    </item>
-
-    <item>
-        <title>Бесплатный проект — экономия до 20%</title>
-        <link>https://doka-team.ru/blog-post-7.html</link>
-        <description>Проект у нас бесплатный. А выгода: фиксированная смета, бригада по плану, никаких «ой, забыли». Москва и МО.</description>
-        <pubDate>Thu, 12 Jun 2026 15:00:00 +0300</pubDate>
-    </item>
-
-    <item>
-        <title>Сколько стоит ремонт квартиры в Москве в 2026 году — цены под ключ</title>
-        <link>https://doka-team.ru/blog-post-8.html</link>
-        <description>Косметический, капитальный, дизайнерский — реальные цены за квадратный метр. Пример расчёта двушки 60 м². Советы, как не переплатить.</description>
-        <pubDate>Fri, 11 Jul 2026 18:00:00 +0300</pubDate>
-    </item>
-
-    <item>
-        <title>Ремонт ванной под ключ в Москве — цена работы в 2026 году</title>
-        <link>https://doka-team.ru/blog-post-9.html</link>
-        <description>Сколько стоит ремонт ванной, туалета и совмещённого санузла. Цены на работу, примеры, советы.</description>
-        <pubDate>Fri, 11 Jul 2026 19:00:00 +0300</pubDate>
-    </item>
-
-    <item>
-        <title>Ошибки при ремонте новостройки — как не потерять деньги</title>
-        <link>https://doka-team.ru/blog-post-10.html</link>
-        <description>5 главных ошибок: усадка, кривые стены, экономия, смена плана, разные подрядчики. Советы Дока-Тим.</description>
-        <pubDate>Fri, 11 Jul 2026 20:00:00 +0300</pubDate>
-    </item>
-
-    <item>
-        <title>Косметический ремонт квартиры в Москве — что входит и сколько стоит</title>
-        <link>https://doka-team.ru/blog-post-15.html</link>
-        <description>Что такое косметический ремонт, чем отличается от капитального, цены за м², сроки. Советы Дока-Тим.</description>
-        <pubDate>Thu, 17 Jul 2026 16:00:00 +0300</pubDate>
-    </item>
-
-    <item>
-        <title>Подготовка стен под покраску: технологии и этапы</title>
-        <link>https://doka-team.ru</link>
-        <description>Как правильно подготовить стены под покраску, чтобы не было трещин и перепадов под проявочным светом.</description>
-        <pubDate>Mon, 20 Jul 2026 12:00:00 +0300</pubDate>
-    </item>
-
-    <item>
-        <title>Штукатурка стен по маякам: как добиться идеальной геометрии</title>
-        <link>https://doka-team.ru</link>
-        <description>Зачем выводить углы под 90 градусов и как правильная штукатурка экономит бюджет на чистовой отделке.</description>
-        <pubDate>Wed, 29 Jul 2026 12:00:00 +0300</pubDate>
-    </item>
-
-    <item>
-        <title>Электромонтаж в квартире: проект, щиток и безопасность</title>
-        <link>https://doka-team.ru</link>
-        <description>Как рассчитать группы автоматов, защитить технику от скачков напряжения и развести кабели по ГОСТ.</description>
-        <pubDate>Fri, 07 Aug 2026 12:00:00 +0300</pubDate>
-    </item>
-
-    <item>
-        <title>Разводка сантехники и отопления: коллекторная система</title>
-        <link>https://doka-team.ru</link>
-        <description>Преимущества коллекторной разводки водоснабжения, защита от протечек и аккуратный монтаж в санузле.</description>
-        <pubDate>Tue, 18 Aug 2026 12:00:00 +0300</pubDate>
-    </item>
-
-    <item>
-        <title>Укладка плитки и керамогранита: запил под 45 градусов и ровные швы</title>
-        <link>https://doka-team.ru</link>
-        <description>Тонкости укладки крупноформатного керамогранита, эпоксидная затирка и ювелирная подрезка углов.</description>
-        <pubDate>Thu, 10 Sep 2026 12:00:00 +0300</pubDate>
-    </item>
-
-    <item>
-        <title>Ремонт квартиры в ЖК «Огни» на Мосфильмовской — отчёт с объекта</title>
-        <link>https://doka-team.ru</link>
-        <description>Реальный кейс Дока-Тим в ЖК «Огни» (Москва): черновые и чистовые работы, контроль геометрии и этапы отделки.</description>
-        <pubDate>Mon, 12 Oct 2026 12:00:00 +0300</pubDate>
-    </item>
-
-    <item>
-        <title>Отделка каркасного дома в КП Надеждино — монтаж и шпаклёвка ГКЛ</title>
-        <link>https://doka-team.ru</link>
-        <description>Расшивка швов гипсокартона, армирование Унифлотом и финишная шпаклёвка под покраску в каркасном доме.</description>
+        <title>Отделка каркасного дома: подготовка гипсокартона под покраску</title>
+        <link>https://doka-team.ru/blog-post-nadezhdino.html</link>
+        <guid isPermaLink="true">https://doka-team.ru/blog-post-nadezhdino.html</guid>
+        <description>Кейс КП Надеждино: подготовка стыков гипсокартона, заполнение швов, армирующая лента и финишное выравнивание.</description>
         <pubDate>Sat, 14 Nov 2026 12:00:00 +0300</pubDate>
     </item>
 
     <item>
-        <title>Поклейка стеклохолста на стены и потолок: защита от трещин</title>
-        <link>https://doka-team.ru</link>
-        <description>Зачем нужен малярный стеклохолст плотностью 40–50 г/м², какой клей выбрать и как правильно армировать поверхность.</description>
+        <title>Поклейка стеклохолста на стены: технология армирования под покраску</title>
+        <link>https://doka-team.ru/blog-post-stekloholst.html</link>
+        <guid isPermaLink="true">https://doka-team.ru/blog-post-stekloholst.html</guid>
+        <description>Для чего применяют стеклохолст и как его клеят: подготовка основания, клей, стыки, углы и дальнейшая отделка.</description>
         <pubDate>Sat, 14 Nov 2026 13:00:00 +0300</pubDate>
     </item>
 
     <item>
-        <title>Финишная шпаклёвка стен под покраску: стандарт Q3 и Q4</title>
-        <link>https://doka-team.ru</link>
-        <description>Технология нанесения полимерных шпаклёвок и шлифовка под проявочную лампу Лосева.</description>
+        <title>Механизированная шпаклёвка стен: технология и контроль качества</title>
+        <link>https://doka-team.ru/blog-post-shpatlevka.html</link>
+        <guid isPermaLink="true">https://doka-team.ru/blog-post-shpatlevka.html</guid>
+        <description>Этапы подготовки стен: нанесение шпаклёвки, выравнивание правилом, высыхание, шлифование и проверка поверхности.</description>
         <pubDate>Sat, 14 Nov 2026 14:00:00 +0300</pubDate>
     </item>
 
     <item>
-        <title>Покраска стен валиком: от грунтования до насыщенного финишного слоя</title>
-        <link>https://doka-team.ru</link>
-        <description>Как покрасить стены без полос и шагрени: выбор валика, грунтование и нанесение финишных слоёв.</description>
+        <title>Подготовка стен под покраску: шлифовка, грунтование и нанесение краски</title>
+        <link>https://doka-team.ru/blog-post-pokraska.html</link>
+        <guid isPermaLink="true">https://doka-team.ru/blog-post-pokraska.html</guid>
+        <description>Как подготовить стены к окраске: шлифование при боковом свете, обеспыливание, грунтование и нанесение краски.</description>
         <pubDate>Sat, 14 Nov 2026 15:00:00 +0300</pubDate>
+    </item>
+
+    <item>
+        <title>Дизайнерский ремонт квартиры в ЖК «Огни» на Мосфильмовской: кейс</title>
+        <link>https://doka-team.ru/blog-post-mosfilm.html</link>
+        <guid isPermaLink="true">https://doka-team.ru/blog-post-mosfilm.html</guid>
+        <description>Кейс дизайнерского ремонта: white box, инженерные системы, керамогранит, покраска, скрытые двери и этапы работ.</description>
+        <pubDate>Mon, 12 Oct 2026 12:00:00 +0300</pubDate>
+    </item>
+
+    <item>
+        <title>Укладка плитки в ванной и квартире: подготовка, технология и цена</title>
+        <link>https://doka-team.ru/blog-post_plitka-16.html</link>
+        <guid isPermaLink="true">https://doka-team.ru/blog-post_plitka-16.html</guid>
+        <description>Как подготовить основание, выбрать плитку, согласовать раскладку и проверить качество облицовки.</description>
+        <pubDate>Thu, 10 Sep 2026 12:00:00 +0300</pubDate>
+    </item>
+
+    <item>
+        <title>Смета на ремонт квартиры: как проверить работы, материалы и цену</title>
+        <link>https://doka-team.ru/blog-post-14.html</link>
+        <guid isPermaLink="true">https://doka-team.ru/blog-post-14.html</guid>
+        <description>Чек-лист проверки сметы: объёмы, единицы измерения, материалы, дополнительные работы, сроки и условия оплаты.</description>
+    </item>
+
+    <item>
+        <title>Электропроводка в квартире: проект, монтаж и проверка качества</title>
+        <link>https://doka-team.ru/blog-post-13.html</link>
+        <guid isPermaLink="true">https://doka-team.ru/blog-post-13.html</guid>
+        <description>Что проверить в проекте электрики: линии, кабели, защитные устройства, трассы, измерения и исполнительная документация.</description>
+    </item>
+
+    <item>
+        <title>Замена электропроводки в квартире: этапы, сроки и смета</title>
+        <link>https://doka-team.ru/blog-post-12.html</link>
+        <guid isPermaLink="true">https://doka-team.ru/blog-post-12.html</guid>
+        <description>Когда нужна замена проводки, как проходит работа, что влияет на цену и какие документы запросить у электрика.</description>
+    </item>
+
+    <item>
+        <title>Натяжной потолок в квартире: виды, монтаж и стоимость</title>
+        <link>https://doka-team.ru/blog-post-11.html</link>
+        <guid isPermaLink="true">https://doka-team.ru/blog-post-11.html</guid>
+        <description>Как выбрать натяжной потолок: тип полотна, освещение, профиль, этапы монтажа и факторы стоимости.</description>
+    </item>
+
+    <item>
+        <title>Косметический ремонт квартиры: что входит, цена и сроки</title>
+        <link>https://doka-team.ru/blog-post-15.html</link>
+        <guid isPermaLink="true">https://doka-team.ru/blog-post-15.html</guid>
+        <description>Какие работы входят в косметический ремонт квартиры, когда его достаточно и что влияет на стоимость и сроки.</description>
+        <pubDate>Fri, 17 Jul 2026 16:00:00 +0300</pubDate>
+    </item>
+
+    <item>
+        <title>Ремонт квартиры в новостройке: 7 ошибок до начала отделки</title>
+        <link>https://doka-team.ru/blog-post-10.html</link>
+        <guid isPermaLink="true">https://doka-team.ru/blog-post-10.html</guid>
+        <description>Как избежать ошибок при ремонте новостройки: приёмка, основания, электрика, сантехника, планировка и смета.</description>
+        <pubDate>Sat, 11 Jul 2026 20:00:00 +0300</pubDate>
+    </item>
+
+    <item>
+        <title>Ремонт ванной под ключ в Москве: цена, этапы и состав работ</title>
+        <link>https://doka-team.ru/blog-post-9.html</link>
+        <guid isPermaLink="true">https://doka-team.ru/blog-post-9.html</guid>
+        <description>Что входит в ремонт ванной и совмещённого санузла: демонтаж, гидроизоляция, плитка, сантехника и электрика.</description>
+        <pubDate>Sat, 11 Jul 2026 19:00:00 +0300</pubDate>
+    </item>
+
+    <item>
+        <title>Сколько стоит ремонт квартиры в Москве и Зеленограде: цены и смета</title>
+        <link>https://doka-team.ru/blog-post-8.html</link>
+        <guid isPermaLink="true">https://doka-team.ru/blog-post-8.html</guid>
+        <description>От чего зависит стоимость ремонта квартиры: формат работ, состояние объекта, инженерия, материалы и смета.</description>
+        <pubDate>Sat, 11 Jul 2026 18:00:00 +0300</pubDate>
+    </item>
+
+    <item>
+        <title>Проект ремонта квартиры: что входит и когда он бесплатный</title>
+        <link>https://doka-team.ru/blog-post-7.html</link>
+        <guid isPermaLink="true">https://doka-team.ru/blog-post-7.html</guid>
+        <description>Какие документы и схемы могут входить в проект ремонта квартиры и какие условия бесплатного проектирования нужно уточнить.</description>
+        <pubDate>Fri, 12 Jun 2026 15:00:00 +0300</pubDate>
+    </item>
+
+    <item>
+        <title>Ошибки при ремонте квартиры: 5 причин перерасхода бюджета</title>
+        <link>https://doka-team.ru/blog-post-6.html</link>
+        <guid isPermaLink="true">https://doka-team.ru/blog-post-6.html</guid>
+        <description>Пять причин перерасхода при ремонте: неполная смета, неверные замеры, подготовка оснований, изменения и слабый контроль.</description>
+        <pubDate>Fri, 12 Jun 2026 14:00:00 +0300</pubDate>
+    </item>
+
+    <item>
+        <title>Строительство дома под ключ: этапы, сроки и планирование</title>
+        <link>https://doka-team.ru/blog-post-5.html</link>
+        <guid isPermaLink="true">https://doka-team.ru/blog-post-5.html</guid>
+        <description>Этапы строительства частного дома от проекта и подготовки участка до инженерных систем и отделки. Факторы сроков и сметы.</description>
+        <pubDate>Fri, 12 Jun 2026 13:00:00 +0300</pubDate>
+    </item>
+
+    <item>
+        <title>Гарантия на ремонт квартиры: что проверить в договоре и приёмке</title>
+        <link>https://doka-team.ru/blog-post-4.html</link>
+        <guid isPermaLink="true">https://doka-team.ru/blog-post-4.html</guid>
+        <description>Сроки гарантии, перечень работ, акты и порядок устранения недостатков: что проверить до заказа ремонта.</description>
+        <pubDate>Fri, 12 Jun 2026 12:00:00 +0300</pubDate>
+    </item>
+
+    <item>
+        <title>Почему стоимость ремонта квартиры меняется: смета и дополнительные работы</title>
+        <link>https://doka-team.ru/blog-post-3.html</link>
+        <guid isPermaLink="true">https://doka-team.ru/blog-post-3.html</guid>
+        <description>Откуда берутся доплаты при ремонте квартиры и как заранее согласовать объём, стоимость и сроки дополнительных работ.</description>
+        <pubDate>Fri, 12 Jun 2026 11:00:00 +0300</pubDate>
+    </item>
+
+    <item>
+        <title>Как прораб организует ремонт квартиры: проект, этапы и контроль</title>
+        <link>https://doka-team.ru/blog-post-2.html</link>
+        <guid isPermaLink="true">https://doka-team.ru/blog-post-2.html</guid>
+        <description>Роль прораба в ремонте квартиры: график, снабжение, контроль этапов и согласование дополнительных работ.</description>
+        <pubDate>Fri, 12 Jun 2026 10:00:00 +0300</pubDate>
+    </item>
+
+    <item>
+        <title>Проект ремонта квартиры: что согласовать до начала работ</title>
+        <link>https://doka-team.ru/blog-post-1.html</link>
+        <guid isPermaLink="true">https://doka-team.ru/blog-post-1.html</guid>
+        <description>Планировка, инженерные решения, материалы и смета: какие вопросы стоит решить до начала ремонта квартиры.</description>
+        <pubDate>Fri, 12 Jun 2026 09:00:00 +0300</pubDate>
+    </item>
+
+    <item>
+        <title>Ремонт квартиры с предчистовой отделкой: что проверить и доделать</title>
+        <link>https://doka-team.ru/remont-s-predchistovoy-otdelkoy.html</link>
+        <guid isPermaLink="true">https://doka-team.ru/remont-s-predchistovoy-otdelkoy.html</guid>
+        <description>Что проверить в квартире с предчистовой отделкой: стены, стяжку, электрику, сантехнику и вентиляцию перед чистовыми работами.</description>
+        <pubDate>Tue, 08 Dec 2026 09:00:00 +0300</pubDate>
+    </item>
+
+    <item>
+        <title>Как выбрать подрядчика для ремонта квартиры под ключ: 10 вопросов</title>
+        <link>https://doka-team.ru/kak-vybrat-podryadchika-remont.html</link>
+        <guid isPermaLink="true">https://doka-team.ru/kak-vybrat-podryadchika-remont.html</guid>
+        <description>Как сравнить ремонтные компании: смета, договор, портфолио, сроки, гарантия, прораб и порядок согласования изменений.</description>
+        <pubDate>Tue, 08 Dec 2026 09:00:00 +0300</pubDate>
     </item>
 
 </channel>
