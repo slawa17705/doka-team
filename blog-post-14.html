@@ -5,10 +5,15 @@
     <meta charset="UTF-8">
     <link rel="canonical" href="https://doka-team.ru/blog-post-14.html">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Смета на ремонт квартиры: как проверить и не дать себя обмануть | Дока‑Тим</title>
-    <meta name="description"
-        content="Как формируется смета на ремонт квартиры. Типовые ловушки: разбивка работ, двойные позиции, скрытые коэффициенты. Чек-лист для проверки. Дока‑Тим.">
+    <title>Смета на ремонт квартиры: как проверить состав и стоимость | Дока-Тим</title>
+    <meta name="description" content="Как проверить смету на ремонт квартиры: состав работ, объёмы, единицы измерения, материалы, дополнительные позиции и согласование изменений.">
     <style>
+        :root {
+            --accent: #d4af37;
+            --glass: rgba(255, 255, 255, 0.05);
+            --text: #fff;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -17,148 +22,149 @@
         }
 
         body {
-            background-color: #9b9b92;
+            background: url('image/ice-crystals-fon1.webp') no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
             padding: 40px 20px;
-            line-height: 1.8;
+            line-height: 1.7;
+            color: var(--text);
         }
 
         .container {
-            max-width: 900px;
+            max-width: 800px;
+            width: 100%;
             margin: 0 auto;
-            background: #fff;
-            padding: 50px;
-            border-radius: 8px;
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+            background: url('image/glass-bg1.webp') no-repeat center center;
+            background-size: cover;
+            padding: 45px 40px;
+            border-radius: 14px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
         }
 
         h1 {
-            font-size: 28px;
-            color: #222;
-            margin-bottom: 20px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--text);
+            margin-bottom: 10px;
+            line-height: 1.3;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
         }
 
         .gold-line {
-            width: 60px;
+            width: 50px;
             height: 3px;
-            background: #d4af37;
-            margin-bottom: 30px;
+            background: var(--accent);
+            margin: 0 auto 30px;
         }
 
         h2 {
-            font-size: 22px;
-            color: #222;
-            margin: 30px 0 15px;
+            font-size: 19px;
+            color: var(--accent);
+            margin: 30px 0 12px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
         }
 
         p {
+            font-size: 15px;
+            color: var(--text);
+            opacity: 0.9;
+            margin-bottom: 16px;
+        }
+
+        .video-link {
+            display: inline-block;
+            background: #ff0000;
+            color: #fff;
+            padding: 12px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 15px;
+            margin: 15px 0 25px;
+            transition: 0.3s;
+        }
+
+        .video-link:hover {
+            background: #cc0000;
+            transform: translateY(-2px);
+        }
+
+        .video-icon {
+            margin-right: 8px;
             font-size: 17px;
-            color: #444;
-            margin-bottom: 20px;
-        }
-
-        ul {
-            margin-bottom: 20px;
-            padding-left: 20px;
-        }
-
-        ul li {
-            margin-bottom: 8px;
-            font-size: 16px;
-            color: #444;
         }
 
         .highlight {
-            background: #f9f9f9;
-            padding: 20px;
-            border-left: 4px solid #d4af37;
-            margin: 20px 0;
+            background: rgba(212, 175, 55, 0.12);
+            padding: 20px 25px;
+            border-left: 4px solid var(--accent);
+            margin: 25px 0;
+            border-radius: 0 8px 8px 0;
         }
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 20px 0 30px;
-        }
-
-        table th {
-            background: #d4af37;
-            color: #fff;
-            padding: 12px;
-            text-align: left;
+        .highlight p {
+            margin-bottom: 8px;
             font-size: 15px;
         }
 
-        table td {
-            padding: 12px;
-            border-bottom: 1px solid #eee;
-            font-size: 15px;
-            color: #444;
+        .highlight p:last-child {
+            margin-bottom: 0;
         }
 
-        table tr:hover {
-            background: #f9f9f9;
-        }
-
-        a {
-            color: #d4af37;
+        .highlight a {
+            color: var(--accent) !important;
             text-decoration: none;
+            font-weight: 600;
         }
 
-        a:hover {
+        .highlight a:hover {
             text-decoration: underline;
         }
 
         .btn-link {
             display: inline-block;
-            background: #d4af37;
-            color: #fff;
+            background: var(--accent);
+            color: #111;
             padding: 14px 28px;
             text-decoration: none;
             font-weight: 700;
             border-radius: 6px;
-            margin: 20px 0;
+            margin: 10px 0 20px;
+            transition: 0.3s;
         }
 
         .btn-link:hover {
-            opacity: 0.9;
+            background: #e5c158;
+            transform: translateY(-1px);
         }
 
         .back-link {
-            display: inline-block;
-            margin-top: 30px;
-            color: #d4af37;
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: var(--accent);
             text-decoration: none;
             font-weight: 700;
+            font-size: 14px;
         }
 
         .back-link:hover {
             text-decoration: underline;
         }
 
-        .date-stamp {
-            font-size: 14px;
-            color: #888;
-            margin-bottom: 25px;
-            border-bottom: 1px solid #eee;
-            padding-bottom: 10px;
-        }
-
-        @media (max-width:600px) {
+        @media (max-width: 600px) {
             .container {
-                padding: 25px 15px;
+                padding: 30px 20px;
             }
 
             h1 {
-                font-size: 22px;
-            }
-
-            table {
-                font-size: 13px;
-            }
-
-            table th,
-            table td {
-                padding: 8px;
+                font-size: 20px;
             }
         }
     </style>
@@ -220,12 +226,12 @@
 
 <body>
     <div class="container">
-        <h1>Смета на ремонт квартиры: как проверить и не дать себя обмануть</h1>
+        <h1>Смета на ремонт квартиры: как проверить состав и стоимость</h1>
         <div class="gold-line"></div>
         <div class="date-stamp">Обновлено: июль 2026</div>
 
         <p>Смета — это список всех работ и материалов с ценами, который составляют ДО начала ремонта. Это не «бумажка
-            для галочки», а инструмент контроля бюджета. Если сметы нет — цена будет меняться в процессе. Всегда вверх.
+            для галочки», а инструмент контроля бюджета. Если сметы нет, заказчику сложнее контролировать объём и стоимость работ. Изменения могут увеличить или уменьшить итоговую сумму в зависимости от выявленных условий и согласованных решений.
         </p>
         <p>Если подрядчик предлагает «начать, а там посмотрим» — вы сразу теряете контроль над деньгами. Смета страхует
             от фразы «ой, тут неожиданность, надо ещё 80 тысяч».</p>
@@ -237,11 +243,10 @@
         <p><strong>Что это значит на практике:</strong> если в смете написано «ремонт кухни — 150 000 ₽» без
             расшифровки, это не смета, а ориентир. Вы не сможете проверить, что туда входит и нет ли наценки.</p>
 
-        <h2>Как накручивают цену: разбивка одной работы на мелкие пункты</h2>
-        <p>Самый частый приём — взять одну работу и расписать её на 5–7 отдельных строк, чтобы итоговая сумма выглядела
-            «обоснованно».</p>
+        <h2>Как проверить детализацию сметы</h2>
+        <p>Подробная смета может включать несколько самостоятельных операций: подготовку поверхности, установку маяков, нанесение и выравнивание состава. Такая детализация сама по себе не означает накрутку. Важно проверить, что операции действительно выполняются, объёмы обоснованы и одинаковая работа не учтена повторно.</p>
 
-        <p><strong>Честная смета:</strong></p>
+        <p><strong>Условный пример одной строки сметы:</strong></p>
         <table>
             <tr>
                 <th>Работа</th>
@@ -259,7 +264,7 @@
             </tr>
         </table>
 
-        <p><strong>Накрученная смета:</strong></p>
+        <p><strong>Условный пример детализации сметы (не прайс-лист и не предложение компании):</strong></p>
         <table>
             <tr>
                 <th>Работа</th>
@@ -312,8 +317,7 @@
             </tr>
         </table>
 
-        <p>Разница — 35% к цене. При этом делают ровно то же самое. Это как если бы в чеке за пиццу отдельно считали
-            «раскатывание теста», «намазывание соуса», «выкладывание сыра» и «подачу на тарелке».</p>
+        <p>Сравнивать эти суммы напрямую нельзя: перечень включает несколько операций, и их стоимость зависит от технологии и условий объекта. Проверяйте не количество строк, а состав работ, объёмы, расценки и отсутствие дублирования.</p>
 
         <h2>Двойные позиции: платят за одно и то же дважды</h2>
         <p>Ещё один приём — включить одну и ту же работу в разные разделы под разными названиями. Например, «Шпаклёвка
@@ -327,69 +331,15 @@
             без лифта». Эти условия известны ДО составления сметы — всё это видно при замере. Если коэффициент
             появляется в момент подписания — это способ поднять стоимость без предупреждения.</p>
 
-        <h2>Пример реальной сметы: двушка 60 м²</h2>
-        <p>Объект: двухкомнатная квартира, Москва, панельный дом. Капитальный ремонт с заменой электрики и сантехники.
-            Цены — без материалов.</p>
-        <table>
-            <tr>
-                <th>Работа</th>
-                <th>Ед.</th>
-                <th>Кол-во</th>
-                <th>Цена</th>
-                <th>Сумма</th>
-            </tr>
-            <tr>
-                <td>Демонтаж и подготовка</td>
-                <td>компл.</td>
-                <td>1</td>
-                <td>42 000 ₽</td>
-                <td>42 000 ₽</td>
-            </tr>
-            <tr>
-                <td>Стяжка пола</td>
-                <td>м²</td>
-                <td>60</td>
-                <td>1 000 ₽</td>
-                <td>60 000 ₽</td>
-            </tr>
-            <tr>
-                <td>Штукатурка и шпаклёвка стен</td>
-                <td>м²</td>
-                <td>150</td>
-                <td>2 533 ₽</td>
-                <td>380 000 ₽</td>
-            </tr>
-            <tr>
-                <td>Электрика</td>
-                <td>компл.</td>
-                <td>1</td>
-                <td>170 000 ₽</td>
-                <td>170 000 ₽</td>
-            </tr>
-            <tr>
-                <td>Сантехника</td>
-                <td>компл.</td>
-                <td>1</td>
-                <td>160 000 ₽</td>
-                <td>160 000 ₽</td>
-            </tr>
-            <tr>
-                <td>Чистовая отделка</td>
-                <td>компл.</td>
-                <td>1</td>
-                <td>450 000 ₽</td>
-                <td>450 000 ₽</td>
-            </tr>
-            <tr>
-                <td><strong>Итого:</strong></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td><strong>≈ 1 260 000 ₽</strong></td>
-            </tr>
-        </table>
-        <p>Около 21 000 ₽/м² по полу. Все позиции — крупными блоками, без разбивки на мелкие пункты. Цена за комплекс
-            работ, а не за каждое движение мастерком.</p>
+        <h2>Пример структуры сметы</h2>
+        <p>Ниже — типовые разделы, которые могут присутствовать в смете на капитальный ремонт. Это не расчёт конкретного объекта: фактические объёмы и расценки определяют после замера, обследования и согласования проекта.</p>
+        <ul>
+            <li><strong>Демонтаж и подготовка:</strong> разборка покрытий, вывоз мусора, подготовка оснований.</li>
+            <li><strong>Черновые работы:</strong> стяжка пола, штукатурка, шпаклёвка и другие операции по фактической необходимости.</li>
+            <li><strong>Инженерные системы:</strong> электромонтаж, водоснабжение, канализация и вентиляция в согласованном составе.</li>
+            <li><strong>Чистовая отделка:</strong> укладка покрытий, окраска, обои, монтаж дверей и плинтусов.</li>
+            <li><strong>Дополнительные позиции:</strong> доставка, подъём материалов, вывоз отходов и работы, выявленные после вскрытия конструкций.</li>
+        </ul>
 
         <h2>Что обязательно должно быть в смете</h2>
         <ul>
@@ -402,21 +352,18 @@
             <li>Подписи заказчика и подрядчика</li>
         </ul>
 
-        <h2>Чек-лист: как проверить смету за 10 минут</h2>
-        <ol>
-            <li>Ищите «распил» одной работы на мелкие пункты. Если «штукатурка» расписана на 5 строк — попросите
-                объединить.</li>
-            <li>Ищите дубли в разных разделах.</li>
-            <li>Проверяйте единицы измерения — м² и м.п. должны быть обоснованы.</li>
-            <li>Спрашивайте про коэффициенты — всё должно быть объяснено ДО подписания.</li>
-            <li>Требуйте расшифровку материалов — марка, модель, количество.</li>
-            <li>Фиксируйте сроки и гарантию.</li>
-        </ol>
+        <h2>Чек-лист: как проверить смету</h2>
+        <ul>
+            <li>Проверьте, указаны ли наименование каждой работы, единица измерения, объём, расценка и сумма.</li>
+            <li>Уточните, какие материалы входят в цену, кто их закупает и как учитываются доставка и расходные материалы.</li>
+            <li>Сопоставьте объёмы с замерами и проектом; попросите объяснить расхождения.</li>
+            <li>Проверьте, нет ли повторного учёта одной операции под разными названиями.</li>
+            <li>Уточните порядок оформления скрытых работ и изменений после демонтажа.</li>
+            <li>Проверьте сроки, этапы оплаты, приёмку и гарантийные условия в договоре.</li>
+        </ul>
 
-        <div class="highlight">
-            <p><strong>Хотите честную смету под ваш объект?</strong> Воспользуйтесь <a
-                    href="price.html">калькулятором</a> или позвоните: +7 (977) 337-9393. Прораб приедет бесплатно и
-                сделает точный расчёт.</p>
+        <p><strong>Хотите честную смету под ваш объект?</strong> Воспользуйтесь <a
+                    href="price.html">калькулятором</a> или позвоните: +7 (977) 337-9393. После замера и согласования перечня работ можно подготовить расчёт стоимости для конкретного объекта.</p>
         </div>
 
         <a href="price.html" class="btn-link">Рассчитать стоимость →</a>

@@ -5,10 +5,15 @@
     <meta charset="UTF-8">
     <link rel="canonical" href="https://doka-team.ru/blog-post-11.html">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Натяжные потолки: виды, плюсы и минусы, актуальные цены в Москве | Дока-Тим</title>
-    <meta name="description"
-        content="Какие бывают натяжные потолки, на что смотреть при выборе, актуальные цены в Москве. Практические советы от мастеров бригады Дока‑Тим.">
+    <title>Натяжные потолки: виды, особенности и выбор | Дока-Тим</title>
+    <meta name="description" content="Сравнение матовых, глянцевых, сатиновых и тканевых натяжных потолков. Как выбрать полотно с учётом помещения, освещения и монтажа.">
     <style>
+        :root {
+            --accent: #d4af37;
+            --glass: rgba(255, 255, 255, 0.05);
+            --text: #fff;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -17,154 +22,149 @@
         }
 
         body {
-            background-color: #9b9b92;
+            background: url('image/ice-crystals-fon1.webp') no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
             padding: 40px 20px;
-            line-height: 1.8;
+            line-height: 1.7;
+            color: var(--text);
         }
 
         .container {
-            max-width: 900px;
+            max-width: 800px;
+            width: 100%;
             margin: 0 auto;
-            background: #fff;
-            padding: 50px;
-            border-radius: 8px;
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+            background: url('image/glass-bg1.webp') no-repeat center center;
+            background-size: cover;
+            padding: 45px 40px;
+            border-radius: 14px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
         }
 
         h1 {
-            font-size: 28px;
-            color: #222;
-            margin-bottom: 20px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--text);
+            margin-bottom: 10px;
+            line-height: 1.3;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
         }
 
         .gold-line {
-            width: 60px;
+            width: 50px;
             height: 3px;
-            background: #d4af37;
-            margin-bottom: 30px;
+            background: var(--accent);
+            margin: 0 auto 30px;
         }
 
         h2 {
-            font-size: 22px;
-            color: #222;
-            margin: 30px 0 15px;
+            font-size: 19px;
+            color: var(--accent);
+            margin: 30px 0 12px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
         }
 
         p {
+            font-size: 15px;
+            color: var(--text);
+            opacity: 0.9;
+            margin-bottom: 16px;
+        }
+
+        .video-link {
+            display: inline-block;
+            background: #ff0000;
+            color: #fff;
+            padding: 12px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 15px;
+            margin: 15px 0 25px;
+            transition: 0.3s;
+        }
+
+        .video-link:hover {
+            background: #cc0000;
+            transform: translateY(-2px);
+        }
+
+        .video-icon {
+            margin-right: 8px;
             font-size: 17px;
-            color: #444;
-            margin-bottom: 20px;
-        }
-
-        ul {
-            margin-bottom: 20px;
-            padding-left: 20px;
-        }
-
-        ul li {
-            margin-bottom: 8px;
-            font-size: 16px;
-            color: #444;
         }
 
         .highlight {
-            background: #f9f9f9;
-            padding: 20px;
-            border-left: 4px solid #d4af37;
-            margin: 20px 0;
-        }
-
-        .practice {
-            background: #fdf8ec;
-            padding: 20px;
-            border-left: 4px solid #d4af37;
+            background: rgba(212, 175, 55, 0.12);
+            padding: 20px 25px;
+            border-left: 4px solid var(--accent);
             margin: 25px 0;
-            border-radius: 6px;
+            border-radius: 0 8px 8px 0;
         }
 
-        .practice p {
-            margin-bottom: 10px;
-            color: #555;
-            font-size: 16px;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 20px 0 30px;
-        }
-
-        table th {
-            background: #d4af37;
-            color: #fff;
-            padding: 12px;
-            text-align: left;
+        .highlight p {
+            margin-bottom: 8px;
             font-size: 15px;
         }
 
-        table td {
-            padding: 12px;
-            border-bottom: 1px solid #eee;
-            font-size: 15px;
-            color: #444;
+        .highlight p:last-child {
+            margin-bottom: 0;
         }
 
-        table tr:hover {
-            background: #f9f9f9;
-        }
-
-        a {
-            color: #d4af37;
+        .highlight a {
+            color: var(--accent) !important;
             text-decoration: none;
+            font-weight: 600;
         }
 
-        a:hover {
+        .highlight a:hover {
             text-decoration: underline;
         }
 
         .btn-link {
             display: inline-block;
-            background: #d4af37;
-            color: #fff;
+            background: var(--accent);
+            color: #111;
             padding: 14px 28px;
             text-decoration: none;
             font-weight: 700;
             border-radius: 6px;
-            margin: 20px 0;
+            margin: 10px 0 20px;
+            transition: 0.3s;
         }
 
         .btn-link:hover {
-            opacity: 0.9;
+            background: #e5c158;
+            transform: translateY(-1px);
         }
 
         .back-link {
-            display: inline-block;
-            margin-top: 30px;
-            color: #d4af37;
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: var(--accent);
             text-decoration: none;
             font-weight: 700;
+            font-size: 14px;
         }
 
         .back-link:hover {
             text-decoration: underline;
         }
 
-        @media (max-width:600px) {
+        @media (max-width: 600px) {
             .container {
-                padding: 25px 15px;
+                padding: 30px 20px;
             }
 
             h1 {
-                font-size: 22px;
-            }
-
-            table {
-                font-size: 13px;
-            }
-
-            table th,
-            table td {
-                padding: 8px;
+                font-size: 20px;
             }
         }
     </style>
@@ -228,7 +228,7 @@
 <body>
     <main>
         <article class="container">
-            <h1>Натяжные потолки: виды, плюсы и минусы, актуальные цены в Москве</h1>
+            <h1>Натяжные потолки: виды, особенности и выбор</h1>
             <div class="gold-line"></div>
 
             <p>Натяжной потолок — один из самых быстрых и предсказуемых этапов ремонта: его ставят, когда «мокрые»
@@ -250,7 +250,7 @@
 
             <h2>На что смотреть при выборе</h2>
             <ul>
-                <li><strong>Высота помещения.</strong> Глянцевые «поднимают» комнату, но в низких кухнях лучше матовые.
+                <li><strong>Высота помещения.</strong> Глянцевая поверхность отражает интерьер и свет, но не меняет фактическую высоту помещения. Выбор матовой или глянцевой фактуры зависит от освещения и желаемого визуального эффекта.
                 </li>
                 <li><strong>Влажность.</strong> В санузле и на кухне — ПВХ-плёнка. Тканевые — для сухих комнат.</li>
                 <li><strong>Швы и стыки.</strong> В больших комнатах (от 4 м) швы на глянце заметны. Тканевые —
@@ -259,43 +259,18 @@
             </ul>
 
             <div class="practice">
-                <p><strong>Из практики DOKA-TEAM:</strong> за последние годы большинство клиентов в Москве выбирают
-                    матовые потолки. Они не бликуют, скрывают неровности освещения и спустя годы выглядят так же
-                    аккуратно, как после установки.</p>
+                <p><strong>Из практики DOKA-TEAM:</strong> выбор зависит от освещения, высоты помещения, интерьера и личных предпочтений. Матовая поверхность даёт меньше бликов, глянцевая отражает свет; оценивать нужно конкретный материал и образец.</p>
             </div>
 
-            <h2>Сколько это стоит (Москва, актуальные цены)</h2>
-            <table>
-                <tr>
-                    <th>Вид потолка</th>
-                    <th>Цена «под ключ»</th>
-                    <th>Срок монтажа</th>
-                </tr>
-                <tr>
-                    <td>Матовый / глянцевый (ПВХ)</td>
-                    <td>от 18 000 ₽</td>
-                    <td>4–8 часов</td>
-                </tr>
-                <tr>
-                    <td>Сатиновый / тканевый</td>
-                    <td>от 25 000 ₽</td>
-                    <td>4–8 часов</td>
-                </tr>
-                <tr>
-                    <td>Световые линии / сложная геометрия</td>
-                    <td>от 45 000 ₽</td>
-                    <td>1–2 дня</td>
-                </tr>
-            </table>
-            <p>Факторы, влияющие на цену: площадь и геометрия комнаты, тип полотна, количество светильников и закладных,
-                состояние базового потолка.</p>
+            <h2>От чего зависит стоимость</h2>
+            <p>Стоимость натяжного потолка рассчитывают по замеру. На цену влияют площадь и геометрия помещения, тип полотна, количество светильников, обход труб, закладные и выбранный профиль. Универсальная цена без этих параметров будет неточной.</p>
 
             <h2>Сроки и этапы</h2>
             <ul>
-                <li>Замер и согласование: 1 день.</li>
-                <li>Изготовление полотна: 2–3 рабочих дня.</li>
-                <li>Монтаж в типовой комнате: 4–8 часов.</li>
-                <li>Уборка после монтажа: включена.</li>
+                <li>Срок замера и согласования зависит от доступности специалиста и готовности помещения.</li>
+                <li>Срок изготовления полотна подтверждает производитель после оформления заказа.</li>
+                <li>Продолжительность монтажа зависит от площади, геометрии помещения и сложности конструкции.</li>
+                <li>Состав уборки после монтажа уточняется при согласовании заказа.</li>
             </ul>
 
             <h2>Практические советы от мастера</h2>
@@ -308,8 +283,7 @@
             </ul>
 
             <div class="highlight">
-                <p><strong>Точную стоимость посчитает калькулятор</strong> — он учитывает площадь, тип полотна и
-                    особенности комнаты. Либо прораб бесплатно приедет на замер и даст смету под ваш проект.</p>
+                <p>Калькулятор позволяет получить предварительную оценку по площади, типу полотна и особенностям помещения. Итоговый расчёт выполняют после уточнения геометрии, светильников, обходов труб, закладных и выбранного профиля.</p>
             </div>
 
             <a href="price.html" class="btn-link">Рассчитать стоимость →</a>

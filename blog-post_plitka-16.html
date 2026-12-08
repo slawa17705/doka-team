@@ -2,296 +2,271 @@
 <html lang="ru">
 
 <head>
-    <link rel="icon" type="image/png" sizes="120x120" href="favicon-120x120.png">
+    <link rel="icon" href="favicon-32x32.png" sizes="32x32">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Плиточные работы: полный гайд по выбору и укладке | Блог Дока-Тим</title>
-    <meta name="description"
-        content="Плиточные работы в Москве: как выбрать плитку, клей и затирку. Этапы укладки от подготовки до затирки швов. Советы бригады Дока-Тим.">
+    <title>Плиточные работы: выбор плитки, подготовка и укладка | Дока-Тим</title>
+    <meta name="description" content="Как выбрать плитку, подготовить основание и выполнить укладку: этапы работ, подбор клея и затирки, контроль качества швов.">
     <link rel="canonical" href="https://doka-team.ru/blog-post_plitka-16.html">
 
     <style>
+
         :root {
-            --accent-color: #d4af37;
-            --text-color: #fff;
+            --accent: #d4af37;
+            --glass: rgba(255, 255, 255, 0.05);
+            --text: #fff;
         }
 
         * {
-            box-sizing: border-box;
             margin: 0;
             padding: 0;
+            box-sizing: border-box;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
         body {
-            color: var(--text-color);
-            background: url('image/photo8.webp') no-repeat center center fixed;
+            background: url('image/ice-crystals-fon1.webp') no-repeat center center fixed;
             background-size: cover;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
             line-height: 1.7;
+            color: var(--text);
         }
 
         .container {
+            max-width: 800px;
             width: 100%;
-            max-width: 900px;
             margin: 0 auto;
-            padding: 0 20px;
+            background: url('image/glass-bg1.webp') no-repeat center center;
+            background-size: cover;
+            padding: 45px 40px;
+            border-radius: 14px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
         }
 
-        /* Шапка */
-        .header {
-            padding: 20px 0 10px;
+        h1 {
             text-align: center;
-        }
-
-        .header .container {
-            background: transparent;
-            padding: 15px 0;
-        }
-
-        .header-logo {
-            height: 80px;
-            width: auto;
-            margin-bottom: 5px;
-        }
-
-        .header h1 {
-            font-size: 28px;
+            font-size: 24px;
             font-weight: 800;
-            margin: 10px 0 5px;
-            color: #fff;
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+            text-transform: uppercase;
+            color: var(--text);
+            margin-bottom: 10px;
+            line-height: 1.3;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
         }
 
-        .header p {
-            font-size: 14px;
-            color: #ddd;
-            margin-bottom: 10px;
+        .gold-line {
+            width: 50px;
+            height: 3px;
+            background: var(--accent);
+            margin: 0 auto 30px;
+        }
+
+        h2 {
+            font-size: 19px;
+            color: var(--accent);
+            margin: 30px 0 12px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        p {
+            font-size: 15px;
+            color: var(--text);
+            opacity: 0.9;
+            margin-bottom: 16px;
+        }
+
+        .video-link {
+            display: inline-block;
+            background: #ff0000;
+            color: #fff;
+            padding: 12px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 15px;
+            margin: 15px 0 25px;
+            transition: 0.3s;
+        }
+
+        .video-link:hover {
+            background: #cc0000;
+            transform: translateY(-2px);
+        }
+
+        .video-icon {
+            margin-right: 8px;
+            font-size: 17px;
+        }
+
+        .highlight {
+            background: rgba(212, 175, 55, 0.12);
+            padding: 20px 25px;
+            border-left: 4px solid var(--accent);
+            margin: 25px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .highlight p {
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+
+        .highlight p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight a {
+            color: var(--accent) !important;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .highlight a:hover {
+            text-decoration: underline;
+        }
+
+        .btn-link {
+            display: inline-block;
+            background: var(--accent);
+            color: #111;
+            padding: 14px 28px;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 6px;
+            margin: 10px 0 20px;
+            transition: 0.3s;
+        }
+
+        .btn-link:hover {
+            background: #e5c158;
+            transform: translateY(-1px);
         }
 
         .back-link {
-            display: inline-block;
-            color: var(--accent-color);
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: var(--accent);
             text-decoration: none;
-            font-weight: 600;
+            font-weight: 700;
             font-size: 14px;
-            margin-bottom: 15px;
-            transition: color 0.3s;
         }
 
         .back-link:hover {
-            color: #fff;
+            text-decoration: underline;
         }
 
-        /* Основной блок */
-        .main-content {
-            padding: 10px 0 40px;
-        }
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 20px;
+            }
 
-        .glass-block {
-            position: relative;
-            background-image: url('image/glass-bg.webp');
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            box-shadow: 0 15px 40px rgba(0, 20, 40, 0.5);
-            padding: 40px 45px;
-            border-radius: 0;
+            h1 {
+                font-size: 20px;
+            }
         }
-
-        /* Интро */
+    
+        /* Дополнительные правила аккордеона этой статьи */
+        body { flex-direction: column; }
+        .header, .main-content, .footer { width: 100%; }
+        .header .container, .footer .container {
+            background: transparent;
+            box-shadow: none;
+            padding: 15px 20px;
+        }
+        .header .container { text-align: center; }
+        .header h1 { margin: 10px 0 5px; }
+        .header p { color: #fff; opacity: 0.9; margin-bottom: 10px; }
+        .main-content { padding: 10px 0 20px; }
+        .main-content .container { padding: 40px; }
+        .glass-block { background: transparent; padding: 0; box-shadow: none; }
         .intro {
-            font-size: 17px;
-            margin-bottom: 35px;
-            border-left: 4px solid var(--accent-color);
-            padding-left: 20px;
-            text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+            font-size: 15px;
+            margin-bottom: 25px;
+            border-left: 4px solid var(--accent);
+            padding: 12px 18px;
+            background: rgba(212, 175, 55, 0.10);
+            border-radius: 0 8px 8px 0;
         }
-
-        /* Аккордеон */
-        .accordion-item {
-            margin-bottom: 15px;
-            overflow: hidden;
-        }
-
+        .accordion-item { margin-bottom: 15px; overflow: hidden; }
         .accordion-btn {
-            width: 100%;
-            text-align: left;
-            background: rgba(255, 255, 255, 0.08);
-            backdrop-filter: blur(4px);
-            -webkit-backdrop-filter: blur(4px);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            color: #fff;
-            padding: 18px 25px;
-            font-size: 18px;
-            font-weight: 700;
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            transition: all 0.3s;
-            letter-spacing: 0.3px;
+            width: 100%; text-align: left;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            color: #fff; padding: 16px 20px;
+            font-size: 17px; font-weight: 700;
+            cursor: pointer; display: flex;
+            justify-content: space-between; align-items: center;
+            transition: background .3s, border-color .3s;
         }
-
-        .accordion-btn:hover {
-            background: rgba(255, 255, 255, 0.15);
-            border-color: var(--accent-color);
+        .accordion-btn:hover, .accordion-btn.active {
+            background: rgba(212,175,55,0.12);
+            border-color: var(--accent);
         }
-
         .accordion-btn .arrow {
-            font-size: 22px;
-            transition: transform 0.3s;
-            color: var(--accent-color);
+            color: var(--accent); font-size: 20px;
+            transition: transform .3s;
         }
-
-        .accordion-btn.active .arrow {
-            transform: rotate(180deg);
-        }
-
+        .accordion-btn.active .arrow { transform: rotate(180deg); }
         .accordion-content {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.5s ease, padding 0.3s ease;
-            background: rgba(0, 0, 0, 0.25);
-            padding: 0 25px;
-            border-left: 1px solid rgba(255, 255, 255, 0.1);
-            border-right: 1px solid rgba(255, 255, 255, 0.1);
-            border-bottom: 1px solid transparent;
+            max-height: 0; overflow: hidden;
+            transition: max-height .5s ease, padding .3s ease;
+            background: rgba(0,0,0,0.22);
+            padding: 0 20px;
+            border: 1px solid rgba(255,255,255,0.10);
+            border-top: 0;
         }
-
         .accordion-content.open {
-            max-height: 8000px;
-            padding: 25px 25px;
-            border-bottom-color: rgba(255, 255, 255, 0.15);
+            max-height: 8000px; padding: 20px;
         }
-
         .accordion-content h3 {
-            font-size: 19px;
-            font-weight: 700;
-            margin: 20px 0 10px;
-            color: var(--accent-color);
+            font-size: 18px; color: var(--accent);
+            margin: 18px 0 10px;
         }
-
-        .accordion-content h3:first-child {
-            margin-top: 0;
+        .accordion-content h3:first-child { margin-top: 0; }
+        .accordion-content p, .accordion-content li {
+            font-size: 15px; color: var(--text);
+            opacity: .92; margin-bottom: 12px;
         }
-
-        .accordion-content p {
-            margin-bottom: 15px;
-            font-size: 15.5px;
-            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+        .accordion-content ul, .accordion-content ol {
+            margin: 10px 0 18px 24px;
         }
-
-        .accordion-content ul,
-        .accordion-content ol {
-            margin: 10px 0 20px 25px;
-        }
-
-        .accordion-content li {
-            margin-bottom: 8px;
-            font-size: 15.5px;
-            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
-        }
-
         .accordion-content table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 15px 0;
-            font-size: 14px;
+            width: 100%; border-collapse: collapse;
+            margin: 15px 0; font-size: 14px;
         }
-
         .accordion-content th {
-            background: rgba(212, 175, 55, 0.25);
-            padding: 10px;
-            text-align: left;
-            font-weight: 700;
+            background: rgba(212,175,55,.22);
+            padding: 10px; text-align: left;
         }
-
         .accordion-content td {
             padding: 10px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            border-bottom: 1px solid rgba(255,255,255,.2);
         }
-
         .highlight-box {
-            background: rgba(212, 175, 55, 0.15);
-            border-left: 4px solid var(--accent-color);
-            padding: 15px 20px;
-            margin: 20px 0;
-            font-weight: 600;
+            background: rgba(212,175,55,.12);
+            border-left: 4px solid var(--accent);
+            padding: 15px 20px; margin: 20px 0;
+        }
+        .footer .glass-block { padding: 20px; }
+        @media (max-width: 600px) {
+            .main-content .container { padding: 28px 20px; }
+            .accordion-btn { font-size: 15px; padding: 14px; }
+            .accordion-content.open { padding: 16px; }
+            .accordion-content table { font-size: 12px; }
+            .accordion-content td, .accordion-content th { padding: 6px; }
         }
 
-        /* Футер */
-        .footer {
-            padding: 10px 0 30px;
-            text-align: center;
-        }
-
-        .footer .glass-block {
-            padding: 25px 35px;
-            font-size: 14px;
-        }
-
-        .footer a {
-            color: var(--accent-color);
-            text-decoration: none;
-            font-weight: 600;
-        }
-
-        .footer a:hover {
-            color: #fff;
-        }
-
-        /* Мобилки */
-        @media (max-width: 768px) {
-            body {
-                background: url('image/bodyMob.webp') no-repeat center center fixed;
-                background-size: cover;
-            }
-
-            .glass-block {
-                padding: 20px 18px;
-            }
-
-            .header h1 {
-                font-size: 22px;
-            }
-
-            .accordion-btn {
-                font-size: 16px;
-                padding: 14px 16px;
-            }
-
-            .accordion-content {
-                padding: 0 16px;
-            }
-
-            .accordion-content.open {
-                padding: 18px 16px;
-            }
-
-            .accordion-content table {
-                font-size: 12px;
-            }
-
-            .accordion-content td,
-            .accordion-content th {
-                padding: 6px;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .header h1 {
-                font-size: 19px;
-            }
-
-            .accordion-btn {
-                font-size: 15px;
-            }
-        }
     </style>
     <link rel="icon" type="image/x-icon" href="favicon.ico">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-    <link rel="preload" as="image" href="image/glass-bg.webp" fetchpriority="high">
+    <link rel="preload" as="image" href="image/glass-bg1.webp" fetchpriority="high">
         <!-- Yandex.Metrika counter -->
     <script type="text/javascript">
         if (window.location.search.includes('im_admin=1')) {
@@ -330,7 +305,7 @@
     <header class="header">
         <div class="container">
             <a href="blog.html" class="back-link">← Назад в блог</a>
-            <h1>Плиточные работы: полный гайд</h1>
+            <h1>Плиточные работы: выбор плитки, подготовка и укладка</h1>
             <p>Выбор материала, подготовка основания, укладка — без воды и честно</p>
         </div>
     </header>
@@ -339,8 +314,8 @@
         <div class="container">
             <div class="glass-block">
                 <p class="intro">
-                    Плитка живёт в квартире 20–30 лет. Это не обои, которые можно переклеить за выходные.
-                    Ошибка на старте — кривые швы, трещины, плесень — аукнется дорогим демонтажём.
+                    Срок службы плиточной облицовки зависит от качества материала, основания, монтажа и условий эксплуатации. Это не обои, которые можно переклеить за выходные.
+                    Ошибки при выборе материала, подготовке основания или монтаже могут привести к дефектам облицовки и затратам на ремонт.
                     Разбираем всё по шагам: что купить, как подготовить, и что должен делать грамотный мастер.
                 </p>
 
@@ -351,48 +326,19 @@
                     </button>
                     <div class="accordion-content">
                         <h3>Керамогранит или кафель — в чём разница</h3>
-                        <table>
-                            <tr>
-                                <th>Характеристика</th>
-                                <th>Керамогранит</th>
-                                <th>Кафель</th>
-                            </tr>
-                            <tr>
-                                <td>Прочность</td>
-                                <td>Высокая</td>
-                                <td>Средняя</td>
-                            </tr>
-                            <tr>
-                                <td>Влагопоглощение</td>
-                                <td>Менее 0,5%</td>
-                                <td>До 10%</td>
-                            </tr>
-                            <tr>
-                                <td>Где класть</td>
-                                <td>Пол, стены, улица</td>
-                                <td>Только стены</td>
-                            </tr>
-                            <tr>
-                                <td>Цена за м²</td>
-                                <td>от 1200 ₽</td>
-                                <td>от 600 ₽</td>
-                            </tr>
-                        </table>
-                        <p><strong>Вывод:</strong> на пол — только керамогранит. На стены ванной — можно кафель, но
-                            керамогранит надёжнее. Для душевой и кухонного фартука — однозначно керамогранит.</p>
+                        <p>Керамогранит обычно отличается низким водопоглощением и высокой плотностью. Керамическая плитка включает разные виды: некоторые предназначены для стен, другие подходят и для пола. Сравнивайте технические характеристики конкретной коллекции, а не только общее название материала.</p>
+                        <p>Для выбора учитывают назначение помещения, допустимую нагрузку, водопоглощение, износостойкость, противоскользящие свойства и условия эксплуатации. Для улицы дополнительно проверяют пригодность материала к наружному применению и климатическим условиям.</p>
+                        <p><strong>Вывод:</strong> для пола выбирают керамогранит или напольную керамическую плитку с характеристиками, подходящими для конкретного помещения. Для стен ванной и кухонного фартука подходит плитка, предназначенная производителем для этих условий.</p>
 
                         <h3>Формат имеет значение</h3>
-                        <p>Мелкая плитка 10×10 или 20×20 см прощает неровные стены, но даёт много швов. Крупный формат
-                            60×60 или 120×60 см выглядит богато, но требует почти идеального основания. Оптимум для стен
-                            — <strong>30×60 см</strong>.</p>
-                        <div class="highlight-box">Если стены старые и кривые — не берите крупный формат. Либо
-                            закладывайте в бюджет полноценное выравнивание штукатуркой по маякам.</div>
+                        <p>Размер плитки влияет на количество швов, подрезок и требования к геометрии основания. Крупный формат
+                            60×60 или 120×60 см требует особенно тщательной подготовки плоскости и проверки допустимых перепадов по требованиям производителя. Универсального оптимального формата нет: размер выбирают с учётом геометрии помещения, раскладки и количества подрезок.</p>
+                        <div class="highlight-box">Если основание имеет заметные отклонения, сначала оцените возможность выравнивания и выбранную раскладку. Способ подготовки зависит от материала стены, величины перепадов и требований к облицовке.</div>
 
                         <h3>Глянец или мат</h3>
                         <p><strong>Глянец</strong> — красиво, расширяет пространство, но видны все разводы и царапины.
                             На полу — скользит.<br>
-                            <strong>Мат</strong> — практично, не бликует, не скользит. Для пола ванной и кухни — только
-                            матовый или структурированный.
+                            <strong>Мат</strong> — обычно меньше бликует, но сама по себе не гарантирует противоскольжение. Для пола ванной и кухни важно учитывать заявленные производителем характеристики противоскольжения. Матовая или структурированная поверхность часто практична, но ориентироваться нужно на маркировку конкретной плитки.
                         </p>
                     </div>
                 </div>
@@ -408,12 +354,9 @@
                         <ol>
                             <li><strong>Демонтаж.</strong> Старая плитка сбивается перфоратором. Обои, краска, побелка
                                 удаляются полностью.</li>
-                            <li><strong>Обеспыливание.</strong> Промышленный пылесос обязателен — пыль убивает сцепление
-                                клея.</li>
-                            <li><strong>Грунтовка.</strong> В 1–2 слоя. Рыхлые стены — грунт глубокого проникновения.
-                                Гладкий бетон — бетоноконтакт.</li>
-                            <li><strong>Выравнивание.</strong> Перепады больше 5 мм — штукатурка по маякам (стены) или
-                                наливной пол.</li>
+                            <li><strong>Обеспыливание.</strong> Основание тщательно очищают от пыли; способ обеспыливания выбирают с учётом объёма работ и состояния поверхности.</li>
+                            <li><strong>Грунтовка.</strong> Тип грунтовки и число слоёв выбирают по материалу основания и инструкции производителя. Для гладкого бетона используют совместимый состав, если это предусмотрено системой материалов.</li>
+                            <li><strong>Выравнивание.</strong> Способ выравнивания выбирают по величине перепадов, типу основания и требованиям к будущему покрытию; порог в 5 мм нельзя считать универсальным.</li>
                         </ol>
                         <div class="highlight-box">Плитка на кривом основании = перерасход клея + риск отслоения. Не
                             экономьте на подготовке.</div>
@@ -430,9 +373,9 @@
                         <p>Универсального клея «для всего» не существует:</p>
                         <ul>
                             <li><strong>Ванная, душевая</strong> — влагостойкий эластичный клей.</li>
-                            <li><strong>Крупный формат</strong> — усиленный состав с повышенной адгезией.</li>
-                            <li><strong>Тёплый пол</strong> — термостойкий эластичный.</li>
-                            <li><strong>Улица</strong> — морозостойкий.</li>
+                            <li><strong>Крупный формат</strong> — проверяют допустимый размер плитки, адгезию, деформативность и рекомендации производителя клея.</li>
+                            <li><strong>Тёплый пол</strong> — состав должен быть совместим с системой подогрева и предусмотрен производителем для таких условий.</li>
+                            <li><strong>Улица</strong> — важны морозостойкость, водостойкость и допустимость применения в конкретных климатических условиях.</li>
                         </ul>
                         <p>Экономия на клее — самая дорогая ошибка. Плитка отваливается не потому что плохая, а потому
                             что клей не держит.</p>
@@ -440,13 +383,11 @@
                         <h3>Затирка</h3>
                         <p><strong>Цементная</strong> — дёшево, просто, но со временем темнеет и впитывает влагу. Только
                             для сухих помещений.<br>
-                            <strong>Эпоксидная</strong> — дороже, сложнее в работе, но не боится воды, не плесневеет и
-                            не желтеет. Для ванной, душевой и фартука — только она.
+                            <strong>Эпоксидная</strong> — отличается низким водопоглощением и химической стойкостью, но требует точного соблюдения технологии. Цементные и эпоксидные составы подбирают по условиям эксплуатации и рекомендациям производителя.
                         </p>
 
                         <h3>СВП (системы выравнивания плитки)</h3>
-                        <p>При крупном формате и ректифицированной плитке — обязательны. Убирают «ступеньки» между
-                            плитками, которые неизбежны при укладке на глаз.</p>
+                        <p>СВП может облегчить выравнивание соседних плиток, но не заменяет ровное основание, правильное нанесение клея и контроль плоскости. Необходимость системы зависит от формата плитки и технологии монтажа.</p>
                     </div>
                 </div>
 
@@ -459,16 +400,14 @@
                         <ol>
                             <li><strong>Разметка и сухая раскладка.</strong> Плитку раскладывают на полу, чтобы подрезки
                                 ушли под ванну или в незаметный угол.</li>
-                            <li><strong>Нанесение клея.</strong> Гребёнка 8–10 мм, клей на стену и на плитку — без
-                                пустот.</li>
+                            <li><strong>Нанесение клея.</strong> Размер зуба шпателя и необходимость нанесения клея на основание и плитку выбирают по формату плитки, рельефу тыльной стороны и рекомендациям производителя. Важно обеспечить требуемую площадь контакта без пустот.</li>
                             <li><strong>Укладка.</strong> Плитку прижимают, выравнивают по уровню, вставляют крестики
-                                или клинья СВП. Шов — 2–3 мм. Каждые 3–4 плитки проверяют правилом.</li>
+                                или клинья СВП. Ширину шва выбирают с учётом калибра, ректификации, формата плитки и рекомендаций производителя; универсального значения для всех коллекций нет. Каждые 3–4 плитки проверяют правилом.</li>
                             <li><strong>Подрезка.</strong> Прямые резы — плиткорезом, отверстия под розетки и трубы —
                                 болгаркой с алмазным диском.</li>
-                            <li><strong>Затирка.</strong> Через сутки после укладки. Швы очищают, заполняют затиркой
+                            <li><strong>Затирка.</strong> Выполняется после выдержки, указанной производителем клея с учётом температуры, влажности и толщины слоя. Швы очищают, заполняют затиркой
                                 резиновым шпателем, через 15–20 минут смывают излишки.</li>
-                            <li><strong>Герметизация.</strong> Примыкания к ванне, душевому поддону, трубам — только
-                                санитарный силикон, не затирка.</li>
+                            <li><strong>Герметизация.</strong> Деформационные и примыкающие швы заполняют эластичным герметиком, совместимым с материалами и условиями эксплуатации; жёсткая затирка для таких узлов обычно не подходит.</li>
                         </ol>
                     </div>
                 </div>
@@ -481,10 +420,10 @@
                     <div class="accordion-content">
                         <ul>
                             <li><strong>Портфолио.</strong> Просите фото швов и углов, а не общие планы.</li>
-                            <li><strong>Смета.</strong> Твёрдая цена после замера, а не «потом посчитаем».</li>
+                            <li><strong>Смета.</strong> Понятная смета после замера с описанием состава работ, материалов и порядка согласования скрытых работ.</li>
                             <li><strong>Знание материалов.</strong> Мастер должен сразу сказать, какой клей и затирку
                                 берёт и почему.</li>
-                            <li><strong>Гарантия.</strong> Минимум 12 месяцев на плиточные работы — стандарт для профи.
+                            <li><strong>Гарантия.</strong> Гарантийный срок и перечень гарантийных обязательств должны быть указаны в договоре.
                             </li>
                         </ul>
                     </div>

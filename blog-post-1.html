@@ -5,9 +5,15 @@
     <meta charset="UTF-8">
     <link rel="canonical" href="https://doka-team.ru/blog-post-1.html">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Вы платите за ремонт дважды: почему ремонт без проекта дороже | Блог Дока-Тим</title>
-  <meta name="description" content="Как выбрать проект дома для постоянного проживания — советы инженера Дока-Тим. Разбираем планировку, материалы, фундамент и коммуникации. Москва и МО.">
+    <title>Ремонт без проекта: откуда берутся переделки и лишние расходы | Дока-Тим</title>
+  <meta name="description" content="Почему ремонт без проекта приводит к перерасходу и переделкам. Что дают замеры, инженерные решения, ведомость материалов и план работ до начала отделки.">
     <style>
+        :root {
+            --accent: #d4af37;
+            --glass: rgba(255, 255, 255, 0.05);
+            --text: #fff;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -16,56 +22,150 @@
         }
 
         body {
-            background-color: #9b9b92;
+            background: url('image/ice-crystals-fon1.webp') no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
             padding: 40px 20px;
-            line-height: 1.8;
+            line-height: 1.7;
+            color: var(--text);
         }
 
         .container {
-            max-width: 900px;
+            max-width: 800px;
+            width: 100%;
             margin: 0 auto;
-            background: #fff;
-            padding: 50px;
-            border-radius: 8px;
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+            background: url('image/glass-bg1.webp') no-repeat center center;
+            background-size: cover;
+            padding: 45px 40px;
+            border-radius: 14px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
         }
 
         h1 {
-            font-size: 28px;
-            color: #222;
-            margin-bottom: 20px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--text);
+            margin-bottom: 10px;
+            line-height: 1.3;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
         }
 
         .gold-line {
-            width: 60px;
+            width: 50px;
             height: 3px;
-            background: #d4af37;
-            margin-bottom: 30px;
+            background: var(--accent);
+            margin: 0 auto 30px;
+        }
+
+        h2 {
+            font-size: 19px;
+            color: var(--accent);
+            margin: 30px 0 12px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
         }
 
         p {
+            font-size: 15px;
+            color: var(--text);
+            opacity: 0.9;
+            margin-bottom: 16px;
+        }
+
+        .video-link {
+            display: inline-block;
+            background: #ff0000;
+            color: #fff;
+            padding: 12px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 15px;
+            margin: 15px 0 25px;
+            transition: 0.3s;
+        }
+
+        .video-link:hover {
+            background: #cc0000;
+            transform: translateY(-2px);
+        }
+
+        .video-icon {
+            margin-right: 8px;
             font-size: 17px;
-            color: #444;
-            margin-bottom: 20px;
         }
 
         .highlight {
-            background: #f9f9f9;
-            padding: 20px;
-            border-left: 4px solid #d4af37;
-            margin: 20px 0;
+            background: rgba(212, 175, 55, 0.12);
+            padding: 20px 25px;
+            border-left: 4px solid var(--accent);
+            margin: 25px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .highlight p {
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+
+        .highlight p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight a {
+            color: var(--accent) !important;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .highlight a:hover {
+            text-decoration: underline;
+        }
+
+        .btn-link {
+            display: inline-block;
+            background: var(--accent);
+            color: #111;
+            padding: 14px 28px;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 6px;
+            margin: 10px 0 20px;
+            transition: 0.3s;
+        }
+
+        .btn-link:hover {
+            background: #e5c158;
+            transform: translateY(-1px);
         }
 
         .back-link {
-            display: inline-block;
-            margin-top: 30px;
-            color: #d4af37;
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: var(--accent);
             text-decoration: none;
             font-weight: 700;
+            font-size: 14px;
         }
 
         .back-link:hover {
             text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 20px;
+            }
         }
     </style>
     <script type="application/ld+json">
@@ -146,52 +246,41 @@
 
 <body>
     <div class="container">
-        <h1>Вы платите за ремонт дважды. И даже не знаете об этом</h1>
+        <h1>Ремонт без проекта: откуда берутся переделки и дополнительные расходы</h1>
         <div class="gold-line"></div>
 
-        <p>Первый раз — когда начинаете <a href="service-repair.html" style="color:#d4af37;">ремонт квартиры</a> без проекта. Второй — когда переделываете за кривыми руками. Это
-            не преувеличение, а реальность 90% ремонтов в Москве и Московской области.</p>
+        <p>Дополнительные расходы часто появляются, когда до начала ремонта не оценили состояние квартиры, не согласовали решения и не определили полный объём работ. Предварительное обследование и проект помогают снизить этот риск, хотя скрытые дефекты могут обнаружиться только после вскрытия конструкций.</p>
 
         <h2>Как это происходит при ремонте квартир</h2>
-        <p>Вы находите бригаду, обговариваете цену на отделку, ударяете по рукам. Через неделю выясняется, что стены
-            кривые — надо <a href="service-repair.html" style="color:#d4af37;">штукатурить.</a> Ещё через неделю — проводка старая, надо менять <a href="service-engineering.html" style="color:#d4af37;"> электрику.</a> А потом плитка
-            «поплыла», потому что стяжка была без маяков. Каждый такой сюрприз — это деньги сверху.</p>
+        <p>Если состояние стен, пола и инженерных систем не проверили заранее, после начала работ могут выявиться дополнительные объёмы: выравнивание оснований, замена изношенной проводки или корректировка стяжки. Необходимость таких работ подтверждают осмотром и согласуют до выполнения.</p>
 
         <div class="highlight">
-            <p><strong>Результат:</strong> капитальный ремонт, который должен был стоить <a href="price.html" style="color:#d4af37;">500 тысяч, </a>  обходится в  <a href="price.html" style="color:#d4af37;">900 тысяч. </a> А
-                сроки сдвигаются на месяцы.</p>
+            <p><strong>Результат:</strong> если не обследовать объект и не согласовать объём работ заранее, первоначальная оценка может заметно отличаться от итоговой сметы, а сроки — сдвинуться. Для предварительного расчёта используйте <a href="price.html" style="color:#d4af37;">калькулятор стоимости</a>.</p>
         </div>
 
-        <h2>Почему проект решает всё</h2>
-        <p><a href="service-design.html" style="color:#d4af37;">Проект</a> — это не просто картинка. Это инженерный расчёт: где розетки, где стены, сколько материалов, какие
-            сроки. Для косметического ремонта, евроремонта или капитального — проект нужен всегда.</p>
-        <p>Без проекта <a href="service-repair.html" style="color:#d4af37;">Шпаклевка</a> ложится на неподготовленные стены, плитка — на неровный пол, обои — на кривые углы. С
-            проектом всё иначе: геометрия, нагрузки, материалы — всё считается заранее.</p>
+        <h2>Как проект помогает спланировать ремонт</h2>
+        <p><a href="service-design.html" style="color:#d4af37;">Проект</a> — это комплект согласованных решений. В зависимости от задачи он может включать планировку, расположение розеток и сантехнических выводов, ведомость материалов и последовательность работ. Для простого косметического ремонта иногда достаточно подробного плана и сметы.</p>
+        <p>Без обследования и подготовки основания дефекты могут проявиться уже после чистовой отделки. Проект помогает согласовать решения и требования к результату, но не заменяет проверку фактического состояния конструкций и контроль технологии.</p>
 
         <div class="highlight">
-            <p><strong>В Дока-Тим (DOKA-TEAM) проект — бесплатный для клиента.</strong> Мы включаем его в смету, но вы
-                не платите за него ни рубля сверху.</p>
+            <p>Проект предоставляется бесплатно при заказе ремонта или строительства. Состав проекта и условия его предоставления согласуют с клиентом и фиксируют в договоре.</p>
         </div>
 
-        <h2>Отделка без переделок</h2>
-        <p>Когда материалы считаются по проекту, а не на глаз, вы не переплачиваете за лишний клей, лишнюю штукатурку,
-            лишнюю плитку. Бригада работает по плану, без простоев. Отделка стен, полов, потолков — всё по графику.</p>
-        <p> <a href="service-repair.html" style="color:#d4af37;">Шпаклевка</a> , покраска, укладка ламината, натяжные потолки, керамогранит — каждая операция расписана. Никаких
-            «ой, а мы забыли».</p>
+        <h2>Планирование отделочных работ</h2>
+        <p>Ведомость материалов помогает планировать закупки и сопоставлять их с объёмами работ. Фактический расход зависит от состояния основания, раскладки, технологических потерь и изменений на объекте. Согласованный график упрощает координацию этапов, но может корректироваться по ходу работ.</p>
+        <p>Перечень операций — подготовка поверхностей, шпаклёвка, окраска, укладка покрытий и монтаж потолков — определяется состоянием квартиры и согласованным объёмом ремонта.</p>
 
         <h2>Что вы получаете с проектом</h2>
         <ul style="margin-bottom:20px; padding-left:20px;">
-            <li style="margin-bottom:8px;">Фиксированную смету — без скрытых платежей и допов</li>
-            <li style="margin-bottom:8px;">Ровные стены, правильную геометрию</li>
-            <li style="margin-bottom:8px;">Ремонт под ключ, который не надо переделывать</li>
-            <li style="margin-bottom:8px;">Гарантию на все виды отделочных работ</li>
-            <li style="margin-bottom:8px;">Экономию до 20% бюджета</li>
+            <li style="margin-bottom:8px;">Смету с согласованными объёмами и порядком оформления дополнительных работ</li>
+            <li style="margin-bottom:8px;">Согласованные требования к геометрии и подготовке оснований</li>
+            <li style="margin-bottom:8px;">Снижение риска ошибок и переделок за счёт согласованных решений</li>
+            <li style="margin-bottom:8px;">Гарантийные условия, зафиксированные в договоре</li>
+            <li style="margin-bottom:8px;">Возможность снизить риск лишних закупок и переделок</li>
         </ul>
 
-        <p>Не платите дважды. Сделайте ремонт квартиры один раз и правильно. Косметический, капитальный, евроремонт —
-            любой формат под ключ.</p>
-        <p><strong>Дока-Тим (DOKA-TEAM)</strong> — ремонт квартир под ключ в Москве и Московской области. Проект
-            бесплатно, смета фиксированная, гарантия.</p>
+        <p>Планирование помогает контролировать состав работ и бюджет ремонта. Для косметической и капитальной отделки объём проекта и подготовки различается.</p>
+        <p><strong>Дока-Тим (DOKA-TEAM)</strong> выполняет ремонт квартир под ключ в Москве и Московской области. Проект предоставляется бесплатно при заказе ремонта или строительства; состав работ, стоимость и гарантийные условия закрепляются в договоре.</p>
 
         <a href="blog.html" class="back-link">← Все статьи</a>
         <a href="index.html" class="back-link">← На главную</a>

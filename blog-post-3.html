@@ -5,9 +5,15 @@
     <meta charset="UTF-8">
     <link rel="canonical" href="https://doka-team.ru/blog-post-3.html">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Почему ваш ремонт дорожает, а наш — нет: фиксированная смета vs доплаты | Блог Дока-Тим</title>
-  <meta name="description" content="Штукатурка или гипсокартон — что лучше для стен? Сравнение от строителей Дока-Тим. Плюсы, минусы, цены, сроки. Выбирайте с умом.">
+    <title>Смета на ремонт квартиры: почему появляются доплаты | Дока-Тим</title>
+  <meta name="description" content="Почему смета меняется во время ремонта: неполные замеры, состояние оснований и неучтённые инженерные работы. Что проверить до подписания договора.">
     <style>
+        :root {
+            --accent: #d4af37;
+            --glass: rgba(255, 255, 255, 0.05);
+            --text: #fff;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -16,56 +22,150 @@
         }
 
         body {
-            background-color: #9b9b92;
+            background: url('image/ice-crystals-fon1.webp') no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
             padding: 40px 20px;
-            line-height: 1.8;
+            line-height: 1.7;
+            color: var(--text);
         }
 
         .container {
-            max-width: 900px;
+            max-width: 800px;
+            width: 100%;
             margin: 0 auto;
-            background: #fff;
-            padding: 50px;
-            border-radius: 8px;
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+            background: url('image/glass-bg1.webp') no-repeat center center;
+            background-size: cover;
+            padding: 45px 40px;
+            border-radius: 14px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
         }
 
         h1 {
-            font-size: 28px;
-            color: #222;
-            margin-bottom: 20px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--text);
+            margin-bottom: 10px;
+            line-height: 1.3;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
         }
 
         .gold-line {
-            width: 60px;
+            width: 50px;
             height: 3px;
-            background: #d4af37;
-            margin-bottom: 30px;
+            background: var(--accent);
+            margin: 0 auto 30px;
+        }
+
+        h2 {
+            font-size: 19px;
+            color: var(--accent);
+            margin: 30px 0 12px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
         }
 
         p {
+            font-size: 15px;
+            color: var(--text);
+            opacity: 0.9;
+            margin-bottom: 16px;
+        }
+
+        .video-link {
+            display: inline-block;
+            background: #ff0000;
+            color: #fff;
+            padding: 12px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 15px;
+            margin: 15px 0 25px;
+            transition: 0.3s;
+        }
+
+        .video-link:hover {
+            background: #cc0000;
+            transform: translateY(-2px);
+        }
+
+        .video-icon {
+            margin-right: 8px;
             font-size: 17px;
-            color: #444;
-            margin-bottom: 20px;
         }
 
         .highlight {
-            background: #f9f9f9;
-            padding: 20px;
-            border-left: 4px solid #d4af37;
-            margin: 20px 0;
+            background: rgba(212, 175, 55, 0.12);
+            padding: 20px 25px;
+            border-left: 4px solid var(--accent);
+            margin: 25px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .highlight p {
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+
+        .highlight p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight a {
+            color: var(--accent) !important;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .highlight a:hover {
+            text-decoration: underline;
+        }
+
+        .btn-link {
+            display: inline-block;
+            background: var(--accent);
+            color: #111;
+            padding: 14px 28px;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 6px;
+            margin: 10px 0 20px;
+            transition: 0.3s;
+        }
+
+        .btn-link:hover {
+            background: #e5c158;
+            transform: translateY(-1px);
         }
 
         .back-link {
-            display: inline-block;
-            margin-top: 30px;
-            color: #d4af37;
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: var(--accent);
             text-decoration: none;
             font-weight: 700;
+            font-size: 14px;
         }
 
         .back-link:hover {
             text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 20px;
+            }
         }
     </style>
     <script type="application/ld+json">
@@ -147,48 +247,37 @@
 
 <body>
     <div class="container">
-        <h1>Почему ваш ремонт дорожает, а наш — нет</h1><a href="price.html" style="color:#d4af37;">80 тысяч</a>
+        <h1>Смета на ремонт квартиры: почему появляются доплаты</h1>
         <div class="gold-line"></div>
 
-        <p>Знаете эту историю? «Иван Петрович, тут неожиданность — надо ещё <a href="price.html" style="color:#d4af37;">80 тысяч</a>  на <a href="service-repair.html" style="color:#d4af37;">стяжку</a>». Или: «Плитка, которую
-            вы выбрали, не влезает в бюджет, давайте добавим». Знакомая фраза? Это классика ремонта без проекта.</p>
+        <p>Во время ремонта могут обнаружиться скрытые дефекты основания, изношенные коммуникации или дополнительные объёмы демонтажа. Такие обстоятельства влияют на смету, поэтому важно заранее определить порядок обследования и согласования изменений.</p>
 
         <h2>Откуда берутся «допы»</h2>
-        <p>При ремонте квартир в Москве смета часто составляется «на глаз». Бригадир приходит, смотрит, называет
-            примерную цену за отделку. А потом начинаются сюрпризы: стены кривые — надо больше штукатурки, пол неровный
-            — надо больше стяжки, проводка старая — надо менять <a href="service-engineering.html" style="color:#d4af37;">электрику.</a></p>
-        <p>Каждый такой сюрприз — это дополнительные деньги. И отказаться нельзя: если не сделать, плитка отвалится,
-            обои пойдут пузырями, ламинат заскрипит.</p>
+        <p>Если смету составили без подробных замеров и обследования, часть объёмов может оказаться неучтённой. Например, после демонтажа иногда требуется дополнительное выравнивание или замена отдельных участков коммуникаций. Эти работы нельзя автоматически считать необходимыми: их объём подтверждают после осмотра.</p>
+        <p>Если дополнительные работы действительно необходимы, подрядчик должен объяснить причину, показать объём и стоимость. Заказчик должен получить возможность согласовать изменения до их выполнения.</p>
 
         <div class="highlight">
-            <p><strong>В Дока-Тим (DOKA-TEAM) такого нет.</strong> Потому что до начала работ мы делаем <a href="service-design.html" style="color:#d4af37;">проект.</a> И смета
-                становится фиксированной.</p>
+            <p>Замеры и согласование решений до начала работ помогают определить объёмы и составить смету. Скрытые работы, выявленные после демонтажа, оформляются отдельно и согласуются с заказчиком до выполнения.</p>
         </div>
 
         <h2>Как работает фиксированная смета</h2>
-        <p>Мы приезжаем на объект, делаем замеры, составляем проект. В нём прописано всё: сколько нужно шпаклевки,
-            сколько плитки, сколько кабеля, сколько дней работы. На основе проекта считаем точную смету — до копейки.
-        </p>
-        <p>И эта цифра не меняется. Никаких «допов», никаких «неожиданностей», никаких «давайте добавим». Сколько
-            сказали в начале — столько и платите.</p>
+        <p>После замеров и согласования решений формируют перечень работ, объёмы и расценки. Ведомость материалов и календарный план составляют в том объёме, который предусмотрен проектом и договором.</p>
+        <p>Если после вскрытия конструкций обнаруживаются скрытые работы или заказчик меняет решения, подрядчик должен показать расчёт и согласовать изменения до их выполнения.</p>
 
-        <h2>Почему другие так не делают</h2>
-        <p>Потому что проект — это работа инженера. Это время, знания, ответственность. Многие бригады не хотят этим
-            заниматься — проще назвать примерную цену, а потом добирать по ходу.</p>
-        <p>Мы в Дока-Тим (DOKA-TEAM) включили проект в стоимость. Для вас он бесплатный. Зато смета становится твёрдой.
-        </p>
+        <h2>Что даёт проектирование до начала работ</h2>
+        <p>Проектирование требует времени на замеры, анализ исходных условий и согласование решений. Его состав зависит от сложности объекта и объёма работ.</p>
+        <p>На сайте Дока-Тим указано, что проект предоставляется бесплатно при заказе ремонта или строительства. Он помогает точнее определить первоначальный объём работ, но скрытые дефекты и изменения заказчика оформляются отдельно.</p>
 
         <h2>Что вы получаете</h2>
         <ul style="margin-bottom:20px; padding-left:20px;">
-            <li style="margin-bottom:8px;">Точную стоимость ремонта квартиры до начала работ</li>
-            <li style="margin-bottom:8px;">Никаких скрытых платежей и доплат</li>
-            <li style="margin-bottom:8px;">Капитальный, косметический ремонт или евроремонт — цена не меняется</li>
-            <li style="margin-bottom:8px;">Все материалы посчитаны заранее — штукатурка, шпаклевка, плитка, обои</li>
+            <li style="margin-bottom:8px;">Предварительный расчёт стоимости на основе замеров и согласованного перечня работ</li>
+            <li style="margin-bottom:8px;">Понятный порядок расчёта и согласования дополнительных работ</li>
+            <li style="margin-bottom:8px;">Стоимость и состав работ фиксируются в договоре в пределах согласованного объёма</li>
+            <li style="margin-bottom:8px;">Ведомость материалов с расчётными объёмами и допусками на технологические потери</li>
             <li style="margin-bottom:8px;">Работаем в Москве и Московской области под ключ</li>
         </ul>
 
-        <p>Хотите ремонт без сюрпризов? <a href="price.html" style="color:#d4af37;">Рассчитайте стоимость. </a>Дока-Тим (DOKA-TEAM) — ремонт квартир под ключ с фиксированной сметой и
-            гарантией.</p>
+        <p>Хотите предварительно оценить стоимость ремонта? Используйте <a href="price.html" style="color:#d4af37;">калькулятор</a> или обсудите состав работ с Дока-Тим (DOKA-TEAM). Компания выполняет <a href="service-repair.html" style="color:#d4af37;">ремонт квартир под ключ</a> в Москве и Московской области; стоимость и гарантийные условия закрепляются в договоре.</p>
         <a href="index.html" class="back-link">← На главную</a>
         <a href="blog.html" class="back-link">← Все статьи</a>
     </div>
