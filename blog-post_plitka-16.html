@@ -322,30 +322,6 @@
     </noscript>
     <!-- /Yandex.Metrika counter -->
 
-    <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "headline": "Плиточные работы: полный гайд",
-  "description": "Плиточные работы в Москве: как выбрать плитку, клей и затирку. Этапы укладки от подготовки до затирки швов. Советы бригады Дока-Тим.",
-  "mainEntityOfPage": {
-    "@type": "WebPage",
-    "@id": "https://doka-team.ru/blog-post_plitka-16.html"
-  },
-  "dateModified": "2026-12-08",
-  "inLanguage": "ru-RU",
-  "author": {
-    "@type": "Organization",
-    "name": "Дока-Тим",
-    "url": "https://doka-team.ru/"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "Дока-Тим",
-    "url": "https://doka-team.ru/"
-  }
-}
-    </script>
 </head>
 
 <body><div class="container">
@@ -368,6 +344,30 @@
 <ul><li>Проверьте соответствие раскладки согласованному плану.</li><li>Осмотрите поверхность при обычном освещении и под разными углами.</li><li>Проверьте целостность плитки, равномерность швов и качество заполнения.</li><li>Осмотрите углы, торцы, примыкания и отверстия.</li><li>Уточните сроки до начала эксплуатации и правила ухода по инструкции материалов.</li></ul>
 <p>О стоимости и составе ремонта санузла читайте в статье <a href="blog-post-9.html">«Ремонт ванной под ключ в Москве»</a>. Технологии подготовки стен разобраны в материалах о <a href="blog-post-shpatlevka.html">шпаклёвке</a> и <a href="blog-post-stekloholst.html">стеклохолсте</a>.</p>
 <div class="highlight"><p><strong>Нужны плиточные работы в составе ремонта?</strong> Посмотрите <a href="service-repair.html">ремонт квартир под ключ</a> и <a href="remont-zelenograd.html">ремонт квартир в Зеленограде</a>. Стоимость зависит от материала, подготовки и сложности раскладки.</p></div>
-<a href="price.html" class="btn-link">Рассчитать стоимость ремонта →</a><br><a href="blog.html" class="back-link">← Все статьи блога</a></div></body>
+<a href="price.html" class="btn-link">Рассчитать стоимость ремонта →</a><br><a href="blog.html" class="back-link">← Все статьи блога</a></div>
+<script defer>
+        document.querySelectorAll('.accordion-btn').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var content = this.nextElementSibling;
+                var isOpen = content.classList.contains('open');
+
+                // Закрываем все
+                document.querySelectorAll('.accordion-content').forEach(function (c) {
+                    c.classList.remove('open');
+                });
+                document.querySelectorAll('.accordion-btn').forEach(function (b) {
+                    b.classList.remove('active');
+                    b.setAttribute('aria-expanded', 'false');
+                });
+
+                // Открываем текущий, если был закрыт
+                if (!isOpen) {
+                    content.classList.add('open');
+                    this.classList.add('active');
+                    this.setAttribute('aria-expanded', 'true');
+                }
+            });
+        });
+    </script></body>
 
 </html>
