@@ -4,74 +4,116 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Расчёт гипсокартона — DOKA-TEAM</title>
+<title>Калькулятор гипсокартона — DOKA-TEAM</title>
 <meta name="description" content="Расчёт гипсокартона, профилей, подвесов, крепежа и комплектующих для стен и потолков.">
 
 <style>
 :root {
-    --bg: #17191d;
-    --panel: #202329;
-    --panel2: #191c21;
-    --border: rgba(255,255,255,.12);
-    --text: #f2f2f2;
-    --muted: #aeb3bd;
-    --gold: #c5a45e;
-    --gold-light: #dfc17d;
+    --gold: #d4af37;
+    --gold-light: #e5c158;
+    --text: #fff;
+    --muted: rgba(255,255,255,.76);
+    --glass: rgba(255,255,255,.05);
+    --border: rgba(255,255,255,.13);
 }
 
-* { box-sizing: border-box; }
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
 
 body {
     margin: 0;
     padding: 22px;
-    background: var(--bg);
     color: var(--text);
-    font-family: Arial, sans-serif;
-    line-height: 1.5;
+    background: url('image/ice-crystals-fon1.webp') no-repeat center center fixed;
+    background-size: cover;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
 }
 
 .calc {
+    width: 100%;
     max-width: 1000px;
     margin: 0 auto;
+    padding: 35px;
+    background: url('image/glass-bg1.webp') no-repeat center center;
+    background-size: cover;
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 14px;
+    box-shadow: 0 25px 60px rgba(0,0,0,.5);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
 }
 
 h1 {
-    margin: 0 0 10px;
-    font-size: clamp(24px, 4vw, 32px);
+    margin: 0 0 12px;
+    color: #fff;
+    font-size: 24px;
+    line-height: 1.35;
+    font-weight: 800;
+    text-transform: uppercase;
+    text-align: center;
 }
 
 h2 {
-    margin: 0 0 14px;
-    font-size: 20px;
+    margin: 0 0 15px;
+    padding-bottom: 10px;
+    color: var(--gold);
+    border-bottom: 1px solid rgba(255,255,255,.12);
+    font-size: 19px;
+    line-height: 1.4;
 }
 
-p { margin-top: 0; }
+h3 {
+    margin: 0 0 10px;
+    color: var(--gold-light);
+    font-size: 15px;
+}
+
+p {
+    margin-top: 0;
+}
+
+.intro {
+    max-width: 800px;
+    margin: 15px auto 0;
+    color: var(--muted);
+    font-size: 14px;
+    text-align: center;
+}
+
+.gold-line {
+    width: 50px;
+    height: 3px;
+    margin: 22px auto 30px;
+    background: var(--gold);
+    border-radius: 2px;
+}
+
+.panel {
+    padding: 22px;
+    margin-bottom: 20px;
+    background: rgba(255,255,255,.045);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
 
 .muted {
     color: var(--muted);
     font-size: 13px;
 }
 
-.gold-line {
-    width: 65px;
-    height: 2px;
-    background: var(--gold);
-    margin: 18px 0 24px;
-}
-
-.panel {
-    padding: 20px;
-    margin-bottom: 18px;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-}
-
 .mode-list {
     display: flex;
     flex-wrap: wrap;
-    gap: 18px;
-    margin: 12px 0 20px;
+    gap: 20px;
+    margin: 15px 0 20px;
 }
 
 .mode-list label,
@@ -80,38 +122,49 @@ p { margin-top: 0; }
     align-items: center;
     gap: 9px;
     cursor: pointer;
+    color: #fff;
+    font-size: 14px;
 }
 
 input[type="radio"],
 input[type="checkbox"] {
-    accent-color: var(--gold);
     width: 17px;
     height: 17px;
+    flex: 0 0 17px;
+    margin: 0;
+    accent-color: var(--gold);
+    cursor: pointer;
 }
 
 .fields {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
+    gap: 15px;
 }
 
 .field label {
     display: block;
-    margin-bottom: 6px;
-    font-size: 13px;
+    margin-bottom: 7px;
     color: var(--muted);
+    font-size: 13px;
 }
 
 .field input,
 .field select {
     width: 100%;
-    min-height: 44px;
+    min-height: 45px;
     padding: 10px 12px;
-    color: var(--text);
-    background: var(--panel2);
-    border: 1px solid var(--border);
+    color: #fff;
+    background: rgba(0,0,0,.3);
+    border: 1px solid rgba(255,255,255,.2);
     border-radius: 7px;
+    font-family: inherit;
     font-size: 15px;
+}
+
+.field select option {
+    color: #fff;
+    background: #202329;
 }
 
 .field input:focus,
@@ -124,127 +177,29 @@ input[type="checkbox"] {
     display: flex;
     flex-wrap: wrap;
     gap: 18px;
-    margin-top: 17px;
-}
-
-.result-top {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
-    margin-bottom: 20px;
-}
-
-.metric {
-    padding: 15px;
-    background: var(--panel2);
-    border: 1px solid var(--border);
-    border-radius: 9px;
-}
-
-.metric span {
-    display: block;
-    color: var(--muted);
-    font-size: 12px;
-}
-
-.metric strong {
-    display: block;
-    margin-top: 5px;
-    color: var(--gold-light);
-    font-size: 23px;
-}
-
-.table-wrap {
-    overflow-x: auto;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 14px;
-}
-
-th, td {
-    padding: 11px 9px;
-    text-align: left;
-    border-bottom: 1px solid var(--border);
-}
-
-th {
-    color: var(--gold-light);
-    font-weight: 600;
-}
-
-td:last-child,
-th:last-child {
-    text-align: right;
-    white-space: nowrap;
-}
-
-.note {
-    margin-top: 14px;
-    padding: 12px 14px;
-    color: var(--muted);
-    background: var(--panel2);
-    border-left: 3px solid var(--gold);
-    font-size: 12px;
-}
-
-button {
-    min-height: 45px;
-    padding: 11px 20px;
-    color: #17191d;
-    background: var(--gold);
-    border: 0;
-    border-radius: 7px;
-    font-size: 14px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: .2s ease;
-}
-
-button:hover {
-    background: var(--gold-light);
-}
-
-button:disabled {
-    opacity: .5;
-    cursor: not-allowed;
-}
-
-.actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
     margin-top: 18px;
 }
 
-.secondary-button {
-    color: var(--text);
-    background: #353a43;
+.parameters-note {
+    margin: 14px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
 }
 
-.secondary-button:hover {
-    background: #454c57;
-}
-
-.status {
-    min-height: 20px;
-    margin-top: 10px;
-    color: var(--gold-light);
-    font-size: 13px;
-}
+/* СХЕМЫ КАРКАСА */
 
 .diagram {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 14px;
-    margin-top: 18px;
+    gap: 15px;
+    margin-top: 15px;
 }
 
 .diagram-item {
-    padding: 12px;
-    background: var(--panel2);
+    min-width: 0;
+    padding: 15px;
+    background: rgba(0,0,0,.2);
     border: 1px solid var(--border);
     border-radius: 9px;
 }
@@ -257,32 +212,248 @@ button:disabled {
 }
 
 .diagram-item p {
-    margin: 8px 0 0;
+    margin: 10px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.diagram-label {
+    margin-bottom: 8px;
+    color: var(--gold-light);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* РЕЗУЛЬТАТЫ */
+
+.result-top {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.metric {
+    min-width: 0;
+    padding: 15px;
+    background: rgba(0,0,0,.23);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+}
+
+.metric span {
+    display: block;
     color: var(--muted);
     font-size: 12px;
 }
 
-@media (max-width: 650px) {
-    body { padding: 14px; }
-    .panel { padding: 15px; }
-    .fields { grid-template-columns: 1fr; }
-    .result-top { grid-template-columns: 1fr; }
-    .diagram { grid-template-columns: 1fr; }
+.metric strong {
+    display: block;
+    margin-top: 6px;
+    color: var(--gold-light);
+    font-size: 23px;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+th,
+td {
+    padding: 12px 10px;
+    text-align: left;
+    border-bottom: 1px solid rgba(255,255,255,.12);
+}
+
+th {
+    color: var(--gold-light);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+td {
+    color: #fff;
+}
+
+td:last-child,
+th:last-child {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.note {
+    margin-top: 16px;
+    padding: 13px 15px;
+    color: var(--muted);
+    background: rgba(212,175,55,.09);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 7px 7px 0;
+    font-size: 12px;
+    line-height: 1.65;
+}
+
+.result-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 20px;
+}
+
+button {
+    min-height: 45px;
+    padding: 11px 22px;
+    color: #171717;
+    background: var(--gold);
+    border: 1px solid var(--gold);
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s ease, transform .2s ease;
+}
+
+button:hover {
+    background: var(--gold-light);
+    border-color: var(--gold-light);
+    transform: translateY(-1px);
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.status {
+    min-height: 20px;
+    margin-top: 12px;
+    color: var(--gold-light);
+    font-size: 13px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* МОБИЛЬНАЯ ВЕРСИЯ */
+
+@media (max-width: 767px) {
+    body {
+        padding: 12px;
+        background: url('image/bodyMob.webp') no-repeat center center fixed;
+        background-size: cover;
+    }
+
+    .calc {
+        padding: 25px 18px;
+        border-radius: 10px;
+    }
+
+    h1 {
+        font-size: 20px;
+    }
+
+    h2 {
+        font-size: 18px;
+    }
+
+    .panel {
+        padding: 17px;
+    }
+
+    .fields {
+        grid-template-columns: 1fr;
+    }
+
+    .result-top {
+        grid-template-columns: 1fr;
+    }
+
+    .diagram {
+        grid-template-columns: 1fr;
+    }
+
+    .mode-list {
+        flex-direction: column;
+        gap: 13px;
+    }
+
+    .result-actions button {
+        width: 100%;
+    }
+}
+
+@media print {
+    body {
+        padding: 0;
+        color: #111;
+        background: #fff;
+    }
+
+    .calc {
+        max-width: none;
+        padding: 0;
+        color: #111;
+        background: #fff;
+        border: 0;
+        box-shadow: none;
+    }
+
+    .panel,
+    .metric,
+    .diagram-item {
+        color: #111;
+        background: #fff;
+        border: 1px solid #ccc;
+        break-inside: avoid;
+    }
+
+    h1,
+    h2,
+    h3,
+    .metric strong,
+    th,
+    td {
+        color: #111;
+    }
+
+    .result-actions,
+    .status {
+        display: none;
+    }
 }
 </style>
 </head>
 
 <body>
+
 <main class="calc">
 
     <header>
         <h1>Калькулятор гипсокартона</h1>
-        <p class="muted">
-            Расчёт листов ГКЛ, металлического каркаса и основных комплектующих
-            для обшивки стен и устройства подвесного потолка.
+
+        <p class="intro">
+            Рассчитайте количество листов ГКЛ, металлического каркаса,
+            подвесов, крепежа и основных комплектующих для стен или потолка.
+            Расчёт обновляется автоматически при изменении параметров.
         </p>
+
         <div class="gold-line"></div>
     </header>
+
+    <!-- 1. КОНСТРУКЦИЯ -->
 
     <section class="panel">
         <h2>1. Выберите конструкцию</h2>
@@ -301,6 +472,7 @@ button:disabled {
 
         <div id="wallFields">
             <div class="fields">
+
                 <div class="field">
                     <label for="wallLength">Общая длина стен, м</label>
                     <input id="wallLength" type="number" min="0.1" step="0.1" value="12">
@@ -315,11 +487,18 @@ button:disabled {
                     <label for="openings">Площадь окон и дверей, м²</label>
                     <input id="openings" type="number" min="0" step="0.1" value="2">
                 </div>
+
             </div>
+
+            <p class="parameters-note">
+                Укажите суммарную длину стен помещения. Площадь окон и дверей
+                вычитается из общей площади обшивки.
+            </p>
         </div>
 
         <div id="ceilingFields" hidden>
             <div class="fields">
+
                 <div class="field">
                     <label for="ceilingLength">Длина потолка, м</label>
                     <input id="ceilingLength" type="number" min="0.1" step="0.1" value="5">
@@ -329,14 +508,22 @@ button:disabled {
                     <label for="ceilingWidth">Ширина потолка, м</label>
                     <input id="ceilingWidth" type="number" min="0.1" step="0.1" value="4">
                 </div>
+
             </div>
+
+            <p class="parameters-note">
+                Укажите длину и ширину потолка. Площадь будет рассчитана автоматически.
+            </p>
         </div>
     </section>
+
+    <!-- 2. ПАРАМЕТРЫ МАТЕРИАЛОВ -->
 
     <section class="panel">
         <h2>2. Параметры материалов</h2>
 
         <div class="fields">
+
             <div class="field">
                 <label for="profileStep">Шаг профилей</label>
                 <select id="profileStep">
@@ -359,6 +546,7 @@ button:disabled {
                 <label for="reserve">Запас материала, %</label>
                 <input id="reserve" type="number" min="0" max="50" step="1" value="10">
             </div>
+
         </div>
 
         <div class="option-list">
@@ -368,62 +556,90 @@ button:disabled {
             </label>
         </div>
 
-        <p class="muted" style="margin:12px 0 0">
-            Расчёт предполагает стандартный лист шириной 1,2 м.
-            При необходимости размеры можно изменить.
+        <p class="parameters-note">
+            Стандартный шаг — 60 см. Для более частого расположения профилей
+            выберите 40 см. Количество листов и комплектующих пересчитывается
+            автоматически. Фактический шаг зависит от выбранной системы ГКЛ,
+            толщины листа и требований производителя.
         </p>
     </section>
+
+    <!-- 3. СХЕМЫ -->
 
     <section class="panel">
         <h2>3. Схема каркаса</h2>
 
         <div class="diagram">
+
             <div class="diagram-item">
+                <div class="diagram-label">Каркас для стен</div>
+
                 <svg viewBox="0 0 300 145" role="img" aria-label="Схема вертикальных профилей стены">
-                    <rect x="22" y="12" width="256" height="112" fill="none" stroke="#aeb3bd" stroke-width="2"/>
-                    <g stroke="#c5a45e" stroke-width="5">
+                    <rect x="22" y="12" width="256" height="112"
+                          fill="none" stroke="#aeb3bd" stroke-width="2"/>
+
+                    <g stroke="#d4af37" stroke-width="5">
                         <line x1="30" y1="14" x2="30" y2="122"/>
                         <line x1="90" y1="14" x2="90" y2="122"/>
                         <line x1="150" y1="14" x2="150" y2="122"/>
                         <line x1="210" y1="14" x2="210" y2="122"/>
                         <line x1="270" y1="14" x2="270" y2="122"/>
                     </g>
+
                     <g stroke="#aeb3bd" stroke-width="2">
                         <line x1="22" y1="12" x2="278" y2="12"/>
                         <line x1="22" y1="124" x2="278" y2="124"/>
                     </g>
                 </svg>
-                <p>Стена: вертикальные стойки и направляющие сверху и снизу.</p>
+
+                <p>
+                    Вертикальные стойки с направляющими по полу и потолку.
+                    Шаг стоек выбирается в параметрах расчёта.
+                </p>
             </div>
 
             <div class="diagram-item">
+                <div class="diagram-label">Каркас для потолка</div>
+
                 <svg viewBox="0 0 300 145" role="img" aria-label="Схема профилей потолка">
-                    <rect x="22" y="12" width="256" height="112" fill="none" stroke="#aeb3bd" stroke-width="2"/>
-                    <g stroke="#c5a45e" stroke-width="5">
+                    <rect x="22" y="12" width="256" height="112"
+                          fill="none" stroke="#aeb3bd" stroke-width="2"/>
+
+                    <g stroke="#d4af37" stroke-width="5">
                         <line x1="30" y1="35" x2="270" y2="35"/>
                         <line x1="30" y1="75" x2="270" y2="75"/>
                         <line x1="30" y1="115" x2="270" y2="115"/>
                     </g>
+
                     <g stroke="#aeb3bd" stroke-width="2" stroke-dasharray="4 4">
                         <line x1="75" y1="12" x2="75" y2="124"/>
                         <line x1="150" y1="12" x2="150" y2="124"/>
                         <line x1="225" y1="12" x2="225" y2="124"/>
                     </g>
                 </svg>
-                <p>Потолок: параллельные профили с подвесами к основанию.</p>
+
+                <p>
+                    Параллельные потолочные профили с подвесами к основанию
+                    и направляющими по периметру.
+                </p>
             </div>
+
         </div>
 
         <p class="note">
-            Схемы условные. Фактическая конструкция зависит от высоты помещения,
-            нагрузки, типа основания, числа слоёв и требований производителя системы.
+            Схемы условные. Расчёт показывает предварительное количество основных
+            материалов. Перемычки, усиления проёмов, дополнительные уровни потолка,
+            сложные узлы и специальные подвесы рассчитываются отдельно по выбранной системе.
         </p>
     </section>
+
+    <!-- 4. РЕЗУЛЬТАТЫ -->
 
     <section class="panel">
         <h2>4. Результат расчёта</h2>
 
         <div class="result-top">
+
             <div class="metric">
                 <span>Площадь конструкции</span>
                 <strong id="areaResult">0 м²</strong>
@@ -438,6 +654,7 @@ button:disabled {
                 <span>Шаг профилей</span>
                 <strong id="stepResult">60 см</strong>
             </div>
+
         </div>
 
         <div class="table-wrap">
@@ -449,6 +666,7 @@ button:disabled {
                         <th>Количество</th>
                     </tr>
                 </thead>
+
                 <tbody id="materialsResult">
                     <tr>
                         <td colspan="3">Введите параметры для расчёта.</td>
@@ -458,17 +676,13 @@ button:disabled {
         </div>
 
         <p class="note" id="calculationNote">
-            Расчёт является предварительной оценкой. Он не заменяет проект
+            Расчёт является предварительной оценкой и не заменяет проект
             каркаса и проверку требований выбранной системы.
         </p>
 
-        <div class="actions">
-            <button type="button" id="addEstimate">
-                Добавить в общую смету
-            </button>
-
-            <button type="button" class="secondary-button" id="printResult">
-                Распечатать расчёт
+        <div class="result-actions">
+            <button type="button" id="saveEstimate">
+                Сохранить
             </button>
         </div>
 
@@ -481,20 +695,41 @@ button:disabled {
 (function () {
     "use strict";
 
-    const $ = id => document.getElementById(id);
+    const $ = function (id) {
+        return document.getElementById(id);
+    };
 
-    const inputs = [
-        "wallLength", "wallHeight", "openings",
-        "ceilingLength", "ceilingWidth",
-        "profileStep", "sheetWidth", "sheetHeight",
-        "reserve", "doubleLayer"
+    const inputIds = [
+        "wallLength",
+        "wallHeight",
+        "openings",
+        "ceilingLength",
+        "ceilingWidth",
+        "profileStep",
+        "sheetWidth",
+        "sheetHeight",
+        "reserve",
+        "doubleLayer"
     ];
 
     let currentItems = [];
-    let currentTitle = "";
+    let currentMode = "wall";
+    let calculationValid = false;
 
     function number(id) {
-        const value = Number($(id).value);
+        const element = $(id);
+
+        if (!element) return 0;
+
+        const raw = String(element.value || "")
+            .trim()
+            .replace(/\s/g, "")
+            .replace(",", ".");
+
+        if (raw === "") return 0;
+
+        const value = Number(raw);
+
         return Number.isFinite(value) ? value : 0;
     }
 
@@ -502,9 +737,17 @@ button:disabled {
         return Math.ceil(value);
     }
 
-    function round(value, digits = 1) {
-        const factor = Math.pow(10, digits);
-        return Math.ceil(value * factor) / factor;
+    function round(value, digits) {
+        const precision = digits == null ? 2 : digits;
+        const factor = Math.pow(10, precision);
+
+        return Math.round((value + Number.EPSILON) * factor) / factor;
+    }
+
+    function format(value, digits) {
+        return new Intl.NumberFormat("ru-RU", {
+            maximumFractionDigits: digits == null ? 2 : digits
+        }).format(value);
     }
 
     function addReserve(value, reserve) {
@@ -512,9 +755,34 @@ button:disabled {
     }
 
     function getMode() {
-        return document.querySelector(
+        const selected = document.querySelector(
             'input[name="construction"]:checked'
-        ).value;
+        );
+
+        return selected ? selected.value : "wall";
+    }
+
+    function setStatus(message) {
+        $("status").textContent = message || "";
+    }
+
+    function invalidateResults(message) {
+        calculationValid = false;
+        currentItems = [];
+
+        $("areaResult").textContent = "—";
+        $("sheetsResult").textContent = "—";
+        $("stepResult").textContent = "—";
+
+        $("materialsResult").innerHTML =
+            '<tr><td colspan="3">' +
+            (message || "Проверьте введённые параметры.") +
+            '</td></tr>';
+
+        $("calculationNote").textContent =
+            "Расчёт будет обновлён автоматически после исправления параметров.";
+
+        setStatus(message || "");
     }
 
     function addItem(name, quantity, unit, category, specification) {
@@ -522,7 +790,7 @@ button:disabled {
 
         currentItems.push({
             name: name,
-            quantity: quantity,
+            quantity: round(quantity),
             unit: unit,
             category: category || "Гипсокартон",
             specification: specification || ""
@@ -530,7 +798,11 @@ button:disabled {
     }
 
     function calculate() {
-        const mode = getMode();
+        currentMode = getMode();
+
+        $("wallFields").hidden = currentMode !== "wall";
+        $("ceilingFields").hidden = currentMode !== "ceiling";
+
         const step = number("profileStep");
         const sheetWidth = number("sheetWidth");
         const sheetHeight = number("sheetHeight");
@@ -538,13 +810,20 @@ button:disabled {
         const layers = $("doubleLayer").checked ? 2 : 1;
 
         if (
-            step <= 0 ||
+            step !== 0.4 &&
+            step !== 0.6
+        ) {
+            invalidateResults("Выберите шаг профилей 40 или 60 см.");
+            return;
+        }
+
+        if (
             sheetWidth <= 0 ||
             sheetHeight <= 0 ||
             reserve < 0 ||
             reserve > 50
         ) {
-            $("status").textContent = "Проверьте параметры материалов.";
+            invalidateResults("Проверьте размеры листа и процент запаса.");
             return;
         }
 
@@ -556,71 +835,89 @@ button:disabled {
         let jointTape = 0;
         let putty = 0;
         let primer = 0;
-        let frameDescription = "";
 
-        if (mode === "wall") {
+        let profileCount = 0;
+        let hangerRows = 0;
+        let constructionName = "";
+
+        if (currentMode === "wall") {
             const length = number("wallLength");
             const height = number("wallHeight");
             const openings = number("openings");
 
             if (length <= 0 || height <= 0 || openings < 0) {
-                $("status").textContent = "Проверьте размеры стен и проёмов.";
+                invalidateResults("Проверьте длину, высоту стен и площадь проёмов.");
                 return;
             }
 
-            area = Math.max(0, length * height - openings);
+            const grossArea = length * height;
 
-            if (area <= 0) {
-                $("status").textContent = "Площадь стен должна быть больше площади проёмов.";
+            if (openings >= grossArea) {
+                invalidateResults("Площадь проёмов должна быть меньше общей площади стен.");
                 return;
             }
 
-            const profileCount = ceil(length / step) + 1;
+            area = grossArea - openings;
+
+            // Вертикальные стойки по выбранному шагу.
+            profileCount = ceil(length / step) + 1;
 
             profileLength = profileCount * height;
+
+            // Направляющие по полу и потолку.
             guideLength = length * 2;
 
-            // Подвесы: ориентировочно через 0,8 м по высоте каждой стойки.
-            hangers = profileCount * (ceil(height / 0.8) + 1);
+            // Ориентировочно по одному подвесу через 80 см по высоте стойки.
+            hangerRows = ceil(height / 0.8) + 1;
+            hangers = profileCount * hangerRows;
 
+            // Предварительные нормы расхода комплектующих.
             screws = area * 30 * layers;
             jointTape = area * 1.2 * layers;
             putty = area * 0.3 * layers;
             primer = area * 0.1;
 
-            frameDescription = "Вертикальные стойки и направляющие";
-            currentTitle = "Гипсокартон — обшивка стен";
+            constructionName = "Обшивка стен";
 
         } else {
             const length = number("ceilingLength");
             const width = number("ceilingWidth");
 
             if (length <= 0 || width <= 0) {
-                $("status").textContent = "Проверьте размеры потолка.";
+                invalidateResults("Проверьте длину и ширину потолка.");
                 return;
             }
 
             area = length * width;
 
-            // Количество параллельных профилей по ширине потолка.
-            const profileCount = ceil(width / step) + 1;
+            // Параллельные профили по ширине потолка.
+            profileCount = ceil(width / step) + 1;
 
             profileLength = profileCount * length;
+
+            // Направляющий профиль по периметру.
             guideLength = 2 * (length + width);
 
-            // Подвесы ориентировочно через 0,6 м вдоль профиля.
-            hangers = profileCount * (ceil(length / 0.6) + 1);
+            // Ориентировочное расположение подвесов вдоль профиля через 60 см.
+            hangerRows = ceil(length / 0.6) + 1;
+            hangers = profileCount * hangerRows;
 
             screws = area * 20 * layers;
             jointTape = area * 1.2 * layers;
             putty = area * 0.3 * layers;
             primer = area * 0.1;
 
-            frameDescription = "Потолочные профили и периметральные направляющие";
-            currentTitle = "Гипсокартон — подвесной потолок";
+            constructionName = "Подвесной потолок";
         }
 
         const sheetArea = sheetWidth * sheetHeight;
+
+        if (sheetArea <= 0 || area <= 0) {
+            invalidateResults("Не удалось определить площадь конструкции.");
+            return;
+        }
+
+        // Листы считаются по общей площади с учётом количества слоёв и запаса.
         const sheets = ceil(
             addReserve((area * layers) / sheetArea, reserve)
         );
@@ -643,7 +940,9 @@ button:disabled {
             sheets,
             "шт.",
             "Листовые материалы",
-            sheetWidth + " × " + sheetHeight + " м, " + layers + " слой(я)"
+            format(sheetWidth, 2) + " × " +
+            format(sheetHeight, 2) + " м; " +
+            layers + " слой(я); " + constructionName
         );
 
         addItem(
@@ -651,7 +950,9 @@ button:disabled {
             round(profileWithReserve),
             "пог. м",
             "Металлический каркас",
-            frameDescription + ", шаг " + Math.round(step * 100) + " см"
+            constructionName + "; шаг " +
+            Math.round(step * 100) + " см; ориентировочно " +
+            profilePieces + " профилей по 3 м"
         );
 
         addItem(
@@ -659,7 +960,8 @@ button:disabled {
             round(guideWithReserve),
             "пог. м",
             "Металлический каркас",
-            "Периметр и направляющие"
+            "Направляющие по периметру; ориентировочно " +
+            guidePieces + " профилей по 3 м"
         );
 
         addItem(
@@ -667,7 +969,9 @@ button:disabled {
             hangersWithReserve,
             "шт.",
             "Крепёж каркаса",
-            mode === "wall" ? "Прямые подвесы, ориентировочный расчёт" : "Подвесы потолочного каркаса"
+            currentMode === "wall"
+                ? "Ориентировочно через 80 см по высоте стоек"
+                : "Ориентировочно через 60 см вдоль профилей"
         );
 
         addItem(
@@ -675,7 +979,7 @@ button:disabled {
             screwsWithReserve,
             "шт.",
             "Крепёж",
-            "Предварительный расход"
+            "Предварительный расход; " + layers + " слой(я)"
         );
 
         addItem(
@@ -702,32 +1006,48 @@ button:disabled {
             "Ориентировочный расход"
         );
 
-        $("areaResult").textContent = round(area, 2) + " м²";
+        $("areaResult").textContent = format(area, 2) + " м²";
         $("sheetsResult").textContent = sheets + " шт.";
         $("stepResult").textContent = Math.round(step * 100) + " см";
 
-        $("materialsResult").innerHTML = currentItems.map(item => {
+        $("materialsResult").innerHTML = currentItems.map(function (item) {
             return `
                 <tr>
-                    <td>${item.name}</td>
-                    <td>${item.unit}</td>
-                    <td>${item.quantity}</td>
+                    <td>${escapeHTML(item.name)}</td>
+                    <td>${escapeHTML(item.unit)}</td>
+                    <td>${format(item.quantity)}</td>
                 </tr>
             `;
         }).join("");
 
         $("calculationNote").textContent =
-            "Площадь: " + round(area, 2) + " м². " +
+            "Конструкция: " + constructionName + ". " +
+            "Площадь: " + format(area, 2) + " м². " +
+            "Количество слоёв: " + layers + ". " +
+            "Шаг профилей: " + Math.round(step * 100) + " см. " +
             "Запас: " + reserve + "%. " +
-            "Количество профилей в расчёте округлено до стандартных трёхметровых элементов: " +
-            profilePieces + " шт. стоечного/потолочного профиля и " +
-            guidePieces + " шт. направляющего профиля. " +
-            "Это предварительная оценка без учёта сложных узлов, усилений, " +
-            "перемычек, дверных проёмов и особенностей конкретной системы.";
+            "В расчёте ориентировочно предусмотрено " +
+            profileCount + " стоек/линий профиля и " +
+            hangersWithReserve + " подвесов. " +
+            "Не включены перемычки, усиления проёмов, дополнительные уровни, " +
+            "сложные узлы и специальные крепления.";
 
-        $("status").textContent = "";
+        calculationValid = currentItems.length > 0;
+        setStatus("");
 
         sendResize();
+    }
+
+    function escapeHTML(value) {
+        return String(value == null ? "" : value).replace(/[&<>"']/g, function (char) {
+            return {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            }[char];
+        });
     }
 
     function sendResize() {
@@ -742,67 +1062,68 @@ button:disabled {
     }
 
     function sendEstimate() {
-        if (!currentItems.length) {
-            $("status").textContent = "Сначала выполните расчёт.";
+        if (!calculationValid || !currentItems.length) {
+            setStatus("Сначала проверьте параметры расчёта.");
             return;
         }
 
-        const payload = {
+        if (window.parent === window) {
+            setStatus("Откройте калькулятор через страницу черновых материалов DOKA-TEAM.");
+            return;
+        }
+
+        window.parent.postMessage({
             type: "doka:estimate-save",
             section: {
                 id: "gipsokarton",
-                title: currentTitle,
-                items: currentItems
+                title: "Гипсокартон",
+                items: currentItems.map(function (item) {
+                    return {
+                        name: item.name,
+                        quantity: item.quantity,
+                        unit: item.unit,
+                        category: item.category,
+                        specification: item.specification,
+                        pack: item.pack || "",
+                        image: item.image || "",
+                        url: item.url || "",
+                        store: item.store || ""
+                    };
+                })
             }
-        };
+        }, window.location.origin);
 
-        if (window.parent === window) {
-            $("status").textContent = "Модуль открыт отдельно. Добавление в общую смету доступно через главную страницу калькулятора.";
-            return;
-        }
-
-        window.parent.postMessage(payload, window.location.origin);
-
-        $("status").textContent =
-            "Расчёт передан в общую смету.";
+        setStatus("Команда сохранения отправлена.");
     }
 
-    function switchMode() {
-        const mode = getMode();
-
-        $("wallFields").hidden = mode !== "wall";
-        $("ceilingFields").hidden = mode !== "ceiling";
-
-        calculate();
-    }
-
-    document.querySelectorAll('input[name="construction"]').forEach(el => {
-        el.addEventListener("change", switchMode);
+    // Переключение стен и потолка
+    document.querySelectorAll('input[name="construction"]').forEach(function (element) {
+        element.addEventListener("change", calculate);
     });
 
-    inputs.forEach(id => {
+    // Автоматический пересчёт при изменении параметров
+    inputIds.forEach(function (id) {
         const element = $(id);
+
         element.addEventListener("input", calculate);
         element.addEventListener("change", calculate);
     });
 
-    $("addEstimate").addEventListener("click", sendEstimate);
+    $("saveEstimate").addEventListener("click", sendEstimate);
 
-    $("printResult").addEventListener("click", function () {
-        window.print();
-    });
-
-    calculate();
-
+    // Изменение высоты iframe
     if (window.ResizeObserver) {
         const observer = new ResizeObserver(sendResize);
         observer.observe(document.body);
     }
 
     window.addEventListener("load", sendResize);
+
+    calculate();
     sendResize();
 
 })();
 </script>
+
 </body>
 </html>
