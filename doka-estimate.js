@@ -152,13 +152,20 @@
         }).format(value);
     }
 
+
 function renderSummary() {
     const container = document.getElementById("doka-estimate-summary");
     if (!container) return;
 
-    // Запоминаем состояние блока при обновлении сметы.
-    // При первом отображении блок будет закрыт.
-    const wasOpen = container.querySelector("details.doka-estimate")?.open || false;
+    // Запоминаем раскрытые разделы по их ID.
+    // При обновлении сметы их состояние сохранится.
+    const openSections = new Set(
+        Array.from(
+            container.querySelectorAll("details.doka-estimate-section[open]")
+        ).map(function (section) {
+            return section.dataset.sectionId;
+        })
+    );
 
     const sections = Object.values(getSections());
     const materials = getAggregated();
@@ -167,10 +174,11 @@ function renderSummary() {
         return sum + (section.items || []).length;
     }, 0);
 
-    // Подробные расчёты каждого калькулятора.
+    // Каждый калькулятор — отдельная раскрывающаяся строка.
     const sectionHTML = sections.length
         ? sections.map(function (section) {
             const items = section.items || [];
+            const isOpen = openSections.has(section.id);
 
             const rows = items.map(function (item) {
                 return `
@@ -188,37 +196,51 @@ function renderSummary() {
             }).join("");
 
             return `
-                <div class="doka-estimate-section">
-                    <div class="doka-estimate-section-heading">
-                        <div>
+                <details
+                    class="doka-estimate-section"
+                    data-section-id="${escapeHTML(section.id)}"
+                    ${isOpen ? "open" : ""}>
+
+                    <summary class="doka-estimate-section-summary">
+                        <div class="doka-estimate-section-title">
                             <strong>${escapeHTML(section.title)}</strong>
                             <small>${items.length} позиций</small>
                         </div>
+                        <span class="doka-estimate-section-toggle"
+                              aria-hidden="true"></span>
+                    </summary>
 
-                        <button
-                            type="button"
-                            class="doka-estimate-remove"
-                            data-remove-section="${escapeHTML(section.id)}"
-                            aria-label="Удалить раздел ${escapeHTML(section.title)}">
-                            Удалить
-                        </button>
-                    </div>
+                    <div class="doka-estimate-section-content">
 
-                    <div class="doka-estimate-table-wrap">
-                        <table class="doka-estimate-table">
-                            <thead>
-                                <tr>
-                                    <th>Материал</th>
-                                    <th>Количество</th>
-                                    <th>Ед.</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                ${rows}
-                            </tbody>
-                        </table>
+                        <div class="doka-estimate-section-heading">
+                            <strong>Материалы раздела</strong>
+
+                            <button
+                                type="button"
+                                class="doka-estimate-remove"
+                                data-remove-section="${escapeHTML(section.id)}"
+                                aria-label="Удалить раздел ${escapeHTML(section.title)}">
+                                Удалить раздел
+                            </button>
+                        </div>
+
+                        <div class="doka-estimate-table-wrap">
+                            <table class="doka-estimate-table">
+                                <thead>
+                                    <tr>
+                                        <th>Материал</th>
+                                        <th>Количество</th>
+                                        <th>Ед.</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${rows}
+                                </tbody>
+                            </table>
+                        </div>
+
                     </div>
-                </div>
+                </details>
             `;
         }).join("")
         : `
@@ -265,10 +287,12 @@ function renderSummary() {
             </p>
         `;
 
+    // Общая смета всегда видна.
+    // Раскрываются только отдельные разделы.
     container.innerHTML = `
-        <details class="doka-estimate" ${wasOpen ? "open" : ""}>
+        <div class="doka-estimate">
 
-            <summary class="doka-estimate-summary">
+            <div class="doka-estimate-summary">
                 <div class="doka-estimate-summary-text">
                     <h2>Общая смета черновых материалов</h2>
                     <p>
@@ -277,9 +301,7 @@ function renderSummary() {
                         ${materials.length} материалов в сводном списке
                     </p>
                 </div>
-
-                <span class="doka-estimate-toggle" aria-hidden="true"></span>
-            </summary>
+            </div>
 
             <div class="doka-estimate-content">
 
@@ -308,11 +330,12 @@ function renderSummary() {
                 ${materialsHTML}
 
             </div>
-        </details>
+        </div>
     `;
 
     addStyles();
 }
+
 
 
 function addStyles() {
