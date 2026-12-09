@@ -7,43 +7,51 @@
 <meta name="theme-color" content="#17191d">
 
 <title>Калькулятор штукатурки — DOKA-TEAM</title>
-<meta name="description" content="Расчёт штукатурки стен по размерам помещений: площадь стен, толщина слоя, расход смеси, количество мешков, грунтовка, маяки и армирующая сетка.">
+<meta name="description" content="Расчёт штукатурки стен по размерам помещений: площадь стен, расход смеси, количество мешков, грунтовка, маяки и армирующая сетка.">
 
 <style>
-/* =====================================================
-   DOKA-TEAM — CALC-SHTUKATURKA
-   Самостоятельный модуль. Локальные стили.
-===================================================== */
-
-#doka-plaster {
-  --bg: #17191d;
-  --panel: #202329;
-  --panel-2: #272b32;
-  --border: rgba(255,255,255,.12);
-  --text: #f2f2f2;
-  --muted: #aeb3bd;
-  --gold: #c5a45e;
-  --gold-light: #dfc17d;
-  --danger: #d66b6b;
-  --success: #77b58a;
-
-  color: var(--text);
-  background: var(--bg);
-  padding: 28px 16px 54px;
-  font-family: inherit;
-  line-height: 1.55;
+:root {
+  --doka-gold: #d4af37;
+  --doka-gold-light: #e5c76d;
+  --doka-text: #fff;
+  --doka-muted: rgba(255,255,255,.72);
+  --doka-border: rgba(255,255,255,.16);
+  --doka-glass: rgba(255,255,255,.055);
 }
 
-#doka-plaster *,
-#doka-plaster *::before,
-#doka-plaster *::after {
+* {
   box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--doka-text);
+  background: url('/image/ice-crystals-fon1.webp') center center / cover fixed no-repeat;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+#doka-plaster {
+  width: 100%;
+  min-height: 100vh;
+  padding: 28px 16px 48px;
+  color: var(--doka-text);
+  line-height: 1.55;
 }
 
 #doka-plaster .dp-container {
   width: 100%;
-  max-width: 1080px;
+  max-width: 1000px;
   margin: 0 auto;
+  padding: 38px 34px;
+  background: url('/image/glass-bg1.webp') center center / cover no-repeat;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 14px;
+  box-shadow: 0 25px 60px rgba(0,0,0,.5);
+  backdrop-filter: blur(12px);
+}
+
+#doka-plaster * {
+  box-sizing: border-box;
 }
 
 #doka-plaster h1,
@@ -54,40 +62,52 @@
 }
 
 #doka-plaster h1 {
-  font-size: clamp(26px, 4vw, 38px);
-  line-height: 1.2;
   margin-bottom: 12px;
+  color: #fff;
+  text-align: center;
+  text-transform: uppercase;
+  font-size: clamp(20px, 3vw, 24px);
+  font-weight: 800;
+  line-height: 1.3;
+  text-shadow: 0 2px 8px rgba(0,0,0,.5);
 }
 
 #doka-plaster h2 {
-  font-size: clamp(19px, 3vw, 25px);
   margin-bottom: 8px;
+  padding-bottom: 9px;
+  color: var(--doka-gold);
+  border-bottom: 1px solid rgba(255,255,255,.12);
+  font-size: 19px;
+  font-weight: 700;
 }
 
 #doka-plaster h3 {
-  font-size: 16px;
   margin-bottom: 12px;
-}
-
-#doka-plaster .dp-intro {
-  color: var(--muted);
-  max-width: 850px;
-  margin-bottom: 22px;
+  font-size: 16px;
 }
 
 #doka-plaster .dp-gold-line {
-  height: 2px;
-  width: 74px;
-  background: var(--gold);
-  margin: 18px 0 24px;
+  width: 50px;
+  height: 3px;
+  margin: 16px auto 24px;
+  background: var(--doka-gold);
+}
+
+#doka-plaster .dp-intro {
+  max-width: 850px;
+  margin: 0 auto 20px;
+  color: rgba(255,255,255,.9);
+  font-size: 15px;
+  text-align: center;
 }
 
 #doka-plaster .dp-panel {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 13px;
-  padding: 22px;
   margin-bottom: 18px;
+  padding: 22px;
+  background: rgba(255,255,255,.045);
+  border: 1px solid var(--doka-border);
+  border-radius: 12px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.035);
 }
 
 #doka-plaster .dp-panel-head {
@@ -95,13 +115,13 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 14px;
-  margin-bottom: 18px;
+  margin-bottom: 17px;
 }
 
 #doka-plaster .dp-panel-head p {
-  color: var(--muted);
+  margin: 5px 0 0;
+  color: var(--doka-muted);
   font-size: 13px;
-  margin: 4px 0 0;
 }
 
 #doka-plaster .dp-grid {
@@ -122,29 +142,34 @@
 
 #doka-plaster .dp-field label {
   display: block;
-  color: var(--muted);
-  font-size: 13px;
   margin-bottom: 6px;
+  color: var(--doka-muted);
+  font-size: 13px;
 }
 
 #doka-plaster .dp-field input,
 #doka-plaster .dp-field select {
   display: block;
   width: 100%;
-  min-height: 45px;
+  min-height: 44px;
   padding: 10px 12px;
-  color: var(--text);
-  background: #17191d;
-  border: 1px solid var(--border);
+  color: #fff;
+  background: rgba(0,0,0,.38);
+  border: 1px solid rgba(255,255,255,.2);
   border-radius: 8px;
   font: inherit;
   outline: none;
 }
 
+#doka-plaster .dp-field select option {
+  color: #fff;
+  background: #22252b;
+}
+
 #doka-plaster .dp-field input:focus,
 #doka-plaster .dp-field select:focus {
-  border-color: var(--gold);
-  box-shadow: 0 0 0 2px rgba(197,164,94,.12);
+  border-color: var(--doka-gold);
+  box-shadow: 0 0 0 2px rgba(212,175,55,.15);
 }
 
 #doka-plaster .dp-field input:disabled {
@@ -154,53 +179,46 @@
 
 #doka-plaster .dp-field small {
   display: block;
-  color: var(--muted);
-  font-size: 11px;
   margin-top: 5px;
+  color: var(--doka-muted);
+  font-size: 11px;
 }
 
 #doka-plaster .dp-muted {
-  color: var(--muted);
+  color: var(--doka-muted);
 }
 
 #doka-plaster .dp-hint {
-  padding: 13px 15px;
-  border-left: 3px solid var(--gold);
-  background: rgba(197,164,94,.08);
-  border-radius: 0 8px 8px 0;
-  color: var(--muted);
-  font-size: 13px;
   margin: 16px 0 0;
+  padding: 15px 18px;
+  color: rgba(255,255,255,.86);
+  background: rgba(212,175,55,.1);
+  border-left: 4px solid var(--doka-gold);
+  border-radius: 0 9px 9px 0;
+  font-size: 13px;
 }
 
 #doka-plaster .dp-check {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  color: var(--text);
+  gap: 9px;
+  color: #fff;
   font-size: 13px;
   cursor: pointer;
 }
 
 #doka-plaster .dp-check input {
-  accent-color: var(--gold);
   width: 17px;
   height: 17px;
-}
-
-#doka-plaster .dp-checks {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 18px;
-  margin-top: 14px;
+  accent-color: var(--doka-gold);
 }
 
 #doka-plaster .dp-wall {
-  border: 1px solid var(--border);
-  background: var(--panel-2);
-  border-radius: 10px;
-  padding: 17px;
   margin-bottom: 13px;
+  padding: 17px;
+  background: rgba(0,0,0,.22);
+  border: 1px solid var(--doka-border);
+  border-radius: 10px;
 }
 
 #doka-plaster .dp-wall-head {
@@ -216,32 +234,32 @@
 }
 
 #doka-plaster .dp-wall-area {
-  color: var(--gold-light);
-  font-size: 12px;
   margin-top: 4px;
+  color: var(--doka-gold-light);
+  font-size: 12px;
 }
 
 #doka-plaster .dp-remove {
-  border: 1px solid rgba(214,107,107,.45);
-  color: #e69b9b;
-  background: transparent;
-  border-radius: 7px;
   padding: 6px 10px;
-  cursor: pointer;
+  color: #f0aaaa;
+  background: transparent;
+  border: 1px solid rgba(220,100,100,.45);
+  border-radius: 7px;
   font-size: 12px;
+  cursor: pointer;
 }
 
 #doka-plaster .dp-btn {
   display: inline-flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  min-height: 43px;
-  padding: 10px 17px;
-  border-radius: 8px;
-  border: 1px solid var(--gold);
-  background: var(--gold);
+  min-height: 44px;
+  padding: 10px 19px;
   color: #17191d;
+  background: var(--doka-gold);
+  border: 1px solid var(--doka-gold);
+  border-radius: 8px;
   font: inherit;
   font-size: 14px;
   font-weight: 700;
@@ -250,22 +268,26 @@
 }
 
 #doka-plaster .dp-btn:hover {
-  background: var(--gold-light);
-  border-color: var(--gold-light);
+  background: var(--doka-gold-light);
+  border-color: var(--doka-gold-light);
+  transform: translateY(-1px);
 }
 
 #doka-plaster .dp-btn-secondary {
-  color: var(--gold-light);
-  background: transparent;
+  color: var(--doka-gold-light);
+  background: rgba(0,0,0,.18);
+  border-color: rgba(212,175,55,.65);
 }
 
 #doka-plaster .dp-btn-secondary:hover {
   color: #17191d;
+  background: var(--doka-gold-light);
 }
 
 #doka-plaster .dp-btn:disabled {
-  opacity: .45;
+  opacity: .4;
   cursor: not-allowed;
+  transform: none;
 }
 
 #doka-plaster .dp-actions {
@@ -276,11 +298,11 @@
 }
 
 #doka-plaster .dp-diagram {
-  background: rgba(255,255,255,.025);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 12px;
   margin-top: 16px;
+  padding: 12px;
+  background: rgba(0,0,0,.2);
+  border: 1px solid var(--doka-border);
+  border-radius: 10px;
 }
 
 #doka-plaster .dp-diagram svg {
@@ -290,12 +312,12 @@
 }
 
 #doka-plaster .dp-results {
-  border: 1px solid rgba(197,164,94,.45);
-  background: linear-gradient(145deg, #24262b, #1d2025);
+  border-color: rgba(212,175,55,.45);
+  background: rgba(0,0,0,.3);
 }
 
 #doka-plaster .dp-results h2 {
-  color: var(--gold-light);
+  color: var(--doka-gold-light);
 }
 
 #doka-plaster .dp-result-summary {
@@ -306,85 +328,80 @@
 }
 
 #doka-plaster .dp-stat {
-  background: rgba(255,255,255,.045);
-  border: 1px solid var(--border);
+  padding: 14px;
+  background: rgba(255,255,255,.055);
+  border: 1px solid var(--doka-border);
   border-radius: 9px;
-  padding: 13px;
 }
 
 #doka-plaster .dp-stat span {
   display: block;
-  color: var(--muted);
+  color: var(--doka-muted);
   font-size: 12px;
 }
 
 #doka-plaster .dp-stat strong {
   display: block;
-  font-size: 23px;
   margin-top: 4px;
-  color: var(--gold-light);
+  color: var(--doka-gold-light);
+  font-size: 22px;
 }
 
 #doka-plaster .dp-table-wrap {
   width: 100%;
-  overflow-x: auto;
   margin-top: 15px;
+  overflow-x: auto;
 }
 
 #doka-plaster table {
   width: 100%;
+  min-width: 540px;
   border-collapse: collapse;
-  min-width: 590px;
   font-size: 13px;
 }
 
 #doka-plaster th,
 #doka-plaster td {
-  border-bottom: 1px solid var(--border);
   padding: 11px 10px;
+  border-bottom: 1px solid var(--doka-border);
   text-align: left;
   vertical-align: top;
 }
 
 #doka-plaster th {
-  color: var(--muted);
+  color: var(--doka-muted);
   font-weight: 600;
 }
 
 #doka-plaster td strong {
-  color: var(--gold-light);
+  color: var(--doka-gold-light);
+}
+
+#doka-plaster .dp-error,
+#doka-plaster .dp-success {
+  display: none;
+  margin: 14px 0;
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 13px;
 }
 
 #doka-plaster .dp-error {
-  display: none;
-  padding: 12px 14px;
-  margin: 14px 0;
   color: #f0b0b0;
   background: rgba(214,107,107,.1);
   border: 1px solid rgba(214,107,107,.35);
-  border-radius: 8px;
-  font-size: 13px;
 }
 
 #doka-plaster .dp-success {
-  display: none;
-  padding: 12px 14px;
-  margin-top: 14px;
-  color: #a9d8b5;
+  color: #b7e0c1;
   background: rgba(119,181,138,.1);
   border: 1px solid rgba(119,181,138,.35);
-  border-radius: 8px;
-  font-size: 13px;
 }
 
 #doka-plaster .dp-footer-note {
-  font-size: 12px;
-  color: var(--muted);
   margin-top: 18px;
-}
-
-#doka-plaster .dp-hidden {
-  display: none !important;
+  color: var(--doka-muted);
+  font-size: 12px;
 }
 
 #doka-plaster .dp-links {
@@ -395,14 +412,31 @@
 }
 
 #doka-plaster .dp-links a {
-  color: var(--gold-light);
+  color: var(--doka-gold-light);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
+#doka-plaster .dp-empty {
+  padding: 15px;
+  color: var(--doka-muted);
+  background: rgba(0,0,0,.18);
+  border: 1px dashed rgba(255,255,255,.2);
+  border-radius: 9px;
+  font-size: 13px;
+}
+
 @media (max-width: 700px) {
+  body {
+    background-image: url('/image/bodyMob.webp');
+  }
+
   #doka-plaster {
-    padding: 20px 12px 38px;
+    padding: 16px 10px 30px;
+  }
+
+  #doka-plaster .dp-container {
+    padding: 27px 16px;
   }
 
   #doka-plaster .dp-panel {
@@ -418,48 +452,12 @@
     grid-template-columns: 1fr;
   }
 
-  #doka-plaster .dp-stat strong {
-    font-size: 20px;
-  }
-
   #doka-plaster .dp-actions .dp-btn {
     width: 100%;
   }
-}
 
-@media print {
-  body {
-    background: #fff !important;
-  }
-
-  #doka-plaster {
-    background: #fff !important;
-    color: #111 !important;
-    padding: 0 !important;
-  }
-
-  #doka-plaster .dp-panel {
-    background: #fff !important;
-    color: #111 !important;
-    border: 1px solid #ccc !important;
-    break-inside: avoid;
-  }
-
-  #doka-plaster .dp-muted,
-  #doka-plaster .dp-field label,
-  #doka-plaster .dp-stat span {
-    color: #555 !important;
-  }
-
-  #doka-plaster .dp-actions,
-  #doka-plaster .dp-no-print {
-    display: none !important;
-  }
-
-  #doka-plaster table,
-  #doka-plaster td strong,
-  #doka-plaster .dp-results h2 {
-    color: #111 !important;
+  #doka-plaster .dp-stat strong {
+    font-size: 20px;
   }
 }
 </style>
@@ -470,36 +468,39 @@
 <main id="doka-plaster">
 <div class="dp-container">
 
-  <header>
-    <h1>Калькулятор штукатурки стен</h1>
-    <div class="dp-gold-line"></div>
+<header>
+  <h1>Калькулятор штукатурки стен</h1>
+  <div class="dp-gold-line"></div>
 
-<p class="dp-intro">
-  Рассчитайте площадь стен и примерное количество штукатурной смеси
-  и сопутствующих материалов. Укажите длину, ширину и высоту помещений.
-  Калькулятор автоматически определит необходимые площади и объёмы.
-</p>
+  <p class="dp-intro">
+    Рассчитайте площадь стен и примерное количество штукатурной смеси,
+    грунтовки, маяков и армирующей сетки. Добавьте помещения и укажите
+    их размеры — результаты будут обновляться автоматически.
+  </p>
 
-<div class="dp-hint">
-  <strong>Принцип расчёта:</strong> площадь стен определяется автоматически
-  по периметру помещения и его высоте. Оконные и дверные проёмы не вычитаются.
-  Расчёт предназначен для предварительной оценки расходов на материалы.
-</div>
-  </header>
-
-<!-- 1. ПОМЕЩЕНИЯ -->
+  <div class="dp-hint">
+    <strong>Принцип расчёта:</strong>
+    площадь стен определяется по периметру помещения и его высоте.
+    Оконные и дверные проёмы не вычитаются. Результат предназначен
+    для предварительной оценки закупки материалов.
+  </div>
+</header>
 
 <section class="dp-panel">
   <div class="dp-panel-head">
     <div>
       <h2>1. Помещения</h2>
-      <p>Добавляйте комнаты, которые планируется оштукатурить.</p>
+      <p>Добавьте комнаты, которые планируется оштукатурить.</p>
     </div>
   </div>
 
-  <div id="dpRooms"></div>
+  <div id="dpRooms">
+    <div class="dp-empty">
+      Пока помещения не добавлены. Нажмите «Добавить помещение».
+    </div>
+  </div>
 
-  <div class="dp-actions dp-no-print">
+  <div class="dp-actions">
     <button type="button" class="dp-btn dp-btn-secondary" id="dpAddRoom">
       + Добавить помещение
     </button>
@@ -507,8 +508,7 @@
 
   <div class="dp-hint">
     Для каждого помещения укажите длину, ширину и высоту.
-    Площадь пола, периметр и площадь стен калькулятор определит автоматически.
-    Проёмы не вычитаются. Можно добавить любое количество помещений.
+    Площадь пола, периметр и площадь стен определятся автоматически.
   </div>
 
   <div class="dp-diagram">
@@ -516,354 +516,302 @@
          aria-label="Схема помещения с длиной, шириной и высотой">
 
       <rect x="110" y="35" width="270" height="115"
-            fill="#272b32" stroke="#c5a45e" stroke-width="2"/>
+            fill="rgba(255,255,255,.04)"
+            stroke="#d4af37" stroke-width="2"/>
 
-      <g fill="#dfc17d" font-size="13">
-        <text x="245" y="23" text-anchor="middle">
-          Длина помещения
-        </text>
-        <text x="245" y="96" text-anchor="middle">
-          Площадь пола
-        </text>
-        <text x="88" y="96" text-anchor="middle">
-          Ширина
-        </text>
-        <text x="505" y="82" text-anchor="middle">
-          Высота помещения
-        </text>
+      <g fill="#e5c76d" font-size="13">
+        <text x="245" y="23" text-anchor="middle">Длина помещения</text>
+        <text x="245" y="96" text-anchor="middle">Площадь пола</text>
+        <text x="88" y="96" text-anchor="middle">Ширина</text>
+        <text x="505" y="82" text-anchor="middle">Высота помещения</text>
       </g>
 
-      <g stroke="#c5a45e" stroke-width="1.5" fill="none">
+      <g stroke="#d4af37" stroke-width="1.5" fill="none">
         <line x1="110" y1="29" x2="380" y2="29"/>
         <line x1="110" y1="25" x2="110" y2="33"/>
         <line x1="380" y1="25" x2="380" y2="33"/>
-
         <line x1="100" y1="35" x2="100" y2="150"/>
         <line x1="96" y1="35" x2="104" y2="35"/>
         <line x1="96" y1="150" x2="104" y2="150"/>
-
         <line x1="470" y1="35" x2="470" y2="150"/>
         <line x1="466" y1="35" x2="474" y2="35"/>
         <line x1="466" y1="150" x2="474" y2="150"/>
       </g>
 
-      <g fill="#aeb3bd" font-size="11">
+      <g fill="#fff" opacity=".7" font-size="11">
         <text x="245" y="171" text-anchor="middle">
           Длина × ширина = площадь пола
         </text>
-        <text x="560" y="108" text-anchor="middle">
-          Периметр × высота
-        </text>
-        <text x="560" y="124" text-anchor="middle">
-          = площадь стен
-        </text>
+        <text x="560" y="108" text-anchor="middle">Периметр × высота</text>
+        <text x="560" y="124" text-anchor="middle">= площадь стен</text>
       </g>
     </svg>
   </div>
 </section>
 
-<!-- 2. СМЕСЬ -->
-
-  <!-- 2. СМЕСЬ -->
-
-  <section class="dp-panel">
-    <div class="dp-panel-head">
-      <div>
-        <h2>2. Штукатурная смесь</h2>
-        <p>Параметры материала и условия нанесения.</p>
-      </div>
+<section class="dp-panel">
+  <div class="dp-panel-head">
+    <div>
+      <h2>2. Штукатурная смесь</h2>
+      <p>Укажите характеристики выбранного материала.</p>
     </div>
-
-    <div class="dp-grid">
-
-      <div class="dp-field">
-        <label for="dpMaterial">Тип штукатурки</label>
-        <select id="dpMaterial">
-          <option value="gypsum">Гипсовая штукатурка</option>
-          <option value="cement">Цементная штукатурка</option>
-          <option value="custom">Другая смесь / свой расход</option>
-        </select>
-      </div>
-
-      <div class="dp-field">
-        <label for="dpBrand">Название смеси (необязательно)</label>
-        <input id="dpBrand" type="text"
-               placeholder="Например, название производителя и смеси">
-        <small>Название попадёт в общую смету.</small>
-      </div>
-
-      <div class="dp-field">
-        <label for="dpConsumption">Расход на 1 м² при слое 10 мм, кг</label>
-        <input id="dpConsumption" type="number"
-               min="0.1" max="50" step="0.1" value="8.5">
-        <small>Укажите расход из технической карты выбранной смеси.</small>
-      </div>
-
-      <div class="dp-field">
-        <label for="dpThickness">Средняя толщина слоя, мм</label>
-        <input id="dpThickness" type="number"
-               min="1" max="100" step="1" value="15">
-        <small>Среднее значение по результатам замеров стен.</small>
-      </div>
-
-      <div class="dp-field">
-        <label for="dpBag">Масса одного мешка, кг</label>
-        <input id="dpBag" type="number"
-               min="1" max="50" step="1" value="30">
-      </div>
-
-      <div class="dp-field">
-        <label for="dpReserve">Запас смеси, %</label>
-        <input id="dpReserve" type="number"
-               min="0" max="30" step="1" value="5">
-      </div>
-
-    </div>
-
-    <div class="dp-hint">
-      Не следует автоматически считать гипсовую и цементную штукатурку
-      по одному расходу. Значение зависит от состава и должно соответствовать
-      технической карте конкретного продукта.
-    </div>
-  </section>
-
-  <!-- 3. ГРУНТОВКА -->
-
-  <section class="dp-panel">
-    <div class="dp-panel-head">
-      <div>
-        <h2>3. Грунтовка</h2>
-        <p>Дополнительный материал для подготовки основания.</p>
-      </div>
-    </div>
-
-    <label class="dp-check">
-      <input type="checkbox" id="dpPrimerEnabled" checked>
-      Добавить грунтовку в расчёт
-    </label>
-
-    <div class="dp-grid" style="margin-top:16px">
-
-      <div class="dp-field">
-        <label for="dpPrimerName">Тип грунтовки</label>
-        <select id="dpPrimerName">
-          <option value="Грунтовка глубокого проникновения">Глубокого проникновения</option>
-          <option value="Бетоноконтакт">Бетоноконтакт</option>
-          <option value="Универсальная грунтовка">Универсальная</option>
-          <option value="Грунтовка по технической карте">Другая</option>
-        </select>
-      </div>
-
-      <div class="dp-field">
-        <label for="dpPrimerConsumption">Покрытие, м² на 1 литр</label>
-        <input id="dpPrimerConsumption" type="number"
-               min="0.1" max="100" step="0.1" value="10">
-        <small>Укажите покрытие из технической карты.</small>
-      </div>
-
-      <div class="dp-field">
-        <label for="dpPrimerCoats">Количество слоёв</label>
-        <input id="dpPrimerCoats" type="number"
-               min="1" max="5" step="1" value="1">
-      </div>
-
-      <div class="dp-field">
-        <label for="dpPrimerPack">Объём одной упаковки, л</label>
-        <input id="dpPrimerPack" type="number"
-               min="0.5" max="50" step="0.5" value="10">
-      </div>
-
-      <div class="dp-field">
-        <label for="dpPrimerReserve">Запас грунтовки, %</label>
-        <input id="dpPrimerReserve" type="number"
-               min="0" max="30" step="1" value="5">
-      </div>
-
-    </div>
-  </section>
-
-  <!-- 4. МАЯКИ -->
-
-  <section class="dp-panel">
-    <div class="dp-panel-head">
-      <div>
-        <h2>4. Штукатурные маяки</h2>
-        <p>Расчёт направляющих по длине стен и выбранному шагу установки.</p>
-      </div>
-    </div>
-
-    <label class="dp-check">
-      <input type="checkbox" id="dpBeaconsEnabled">
-      Учитывать штукатурные маяки
-    </label>
-
-    <div class="dp-grid" style="margin-top:16px">
-
-      <div class="dp-field">
-        <label for="dpBeaconSpacing">Шаг установки, см</label>
-        <select id="dpBeaconSpacing">
-          <option value="100">100 см</option>
-          <option value="120" selected>120 см</option>
-          <option value="150">150 см</option>
-        </select>
-      </div>
-
-      <div class="dp-field">
-        <label for="dpBeaconLength">Длина одного маяка, м</label>
-        <select id="dpBeaconLength">
-          <option value="2.5">2,5 м</option>
-          <option value="3" selected>3 м</option>
-          <option value="3.5">3,5 м</option>
-        </select>
-      </div>
-
-    </div>
-
-    <div class="dp-hint">
-      Количество рассчитывается отдельно для каждой стены: шаг между маяками
-      не должен превышать выбранное значение. Ведомость показывает количество
-      целых направляющих с округлением вверх. Фактическая схема установки
-      зависит от геометрии и технологии работ.
-    </div>
-  </section>
-
-  <!-- 5. СЕТКА -->
-
-  <section class="dp-panel">
-    <div class="dp-panel-head">
-      <div>
-        <h2>5. Армирующая сетка</h2>
-        <p>Для участков, где армирование предусмотрено технологией или проектом.</p>
-      </div>
-    </div>
-
-    <label class="dp-check">
-      <input type="checkbox" id="dpMeshEnabled">
-      Учитывать армирующую сетку
-    </label>
-
-    <div class="dp-grid" style="margin-top:16px">
-
-      <div class="dp-field">
-        <label for="dpMeshPercent">Площадь армирования от общей площади, %</label>
-        <input id="dpMeshPercent" type="number"
-               min="1" max="100" step="1" value="100">
-        <small>Например, 30% — если армируются только отдельные участки.</small>
-      </div>
-
-      <div class="dp-field">
-        <label for="dpMeshRoll">Площадь одного рулона, м²</label>
-        <input id="dpMeshRoll" type="number"
-               min="1" max="200" step="1" value="50">
-      </div>
-
-      <div class="dp-field">
-        <label for="dpMeshReserve">Запас сетки, %</label>
-        <input id="dpMeshReserve" type="number"
-               min="0" max="30" step="1" value="10">
-      </div>
-
-    </div>
-
-    <div class="dp-hint">
-      Сетка не является обязательным материалом для каждой оштукатуриваемой
-      поверхности. Её применение определяется основанием, конструкцией,
-      толщиной слоя и требованиями выбранной системы.
-    </div>
-  </section>
-
-  <!-- 6. РЕЗУЛЬТАТ -->
-
-  <div class="dp-error" id="dpError" role="alert"></div>
-
-  <section class="dp-panel dp-results" id="dpResults" aria-live="polite">
-    <h2>6. Результат расчёта</h2>
-
-    <p class="dp-muted">
-      После заполнения параметров нажмите «Рассчитать материалы».
-      Все позиции можно передать в общую смету черновых материалов.
-    </p>
-
-<div class="dp-result-summary">
-
-  <div class="dp-stat">
-    <span>Общая площадь пола</span>
-    <strong id="dpFloorArea">0 м²</strong>
   </div>
 
-  <div class="dp-stat">
-    <span>Общий периметр помещений</span>
-    <strong id="dpPerimeter">0 м</strong>
+  <div class="dp-grid">
+    <div class="dp-field">
+      <label for="dpMaterial">Тип штукатурки</label>
+      <select id="dpMaterial">
+        <option value="gypsum">Гипсовая штукатурка</option>
+        <option value="cement">Цементная штукатурка</option>
+        <option value="custom">Другая смесь / свой расход</option>
+      </select>
+    </div>
+
+    <div class="dp-field">
+      <label for="dpBrand">Название смеси (необязательно)</label>
+      <input id="dpBrand" type="text"
+             placeholder="Например, название производителя">
+      <small>Если указано, это название будет отображаться в смете.</small>
+    </div>
+
+    <div class="dp-field">
+      <label for="dpConsumption">Расход на 1 м² при слое 10 мм, кг</label>
+      <input id="dpConsumption" type="number"
+             min="0.1" max="50" step="0.1" value="8.5">
+      <small>Укажите расход из технической карты смеси.</small>
+    </div>
+
+    <div class="dp-field">
+      <label for="dpThickness">Средняя толщина слоя, мм</label>
+      <input id="dpThickness" type="number"
+             min="1" max="100" step="1" value="15">
+    </div>
+
+    <div class="dp-field">
+      <label for="dpBag">Масса одного мешка, кг</label>
+      <input id="dpBag" type="number"
+             min="1" max="50" step="1" value="30">
+    </div>
+
+    <div class="dp-field">
+      <label for="dpReserve">Запас смеси, %</label>
+      <input id="dpReserve" type="number"
+             min="0" max="30" step="1" value="5">
+    </div>
   </div>
 
-  <div class="dp-stat">
-    <span>Общая площадь стен</span>
-    <strong id="dpWallArea">0 м²</strong>
+  <div class="dp-hint">
+    Расход зависит от состава конкретной смеси. Для точного расчёта
+    используйте значение из технической карты производителя.
+  </div>
+</section>
+
+<section class="dp-panel">
+  <div class="dp-panel-head">
+    <div>
+      <h2>3. Грунтовка</h2>
+      <p>Материал для подготовки основания.</p>
+    </div>
   </div>
 
-</div>
+  <label class="dp-check">
+    <input type="checkbox" id="dpPrimerEnabled" checked>
+    Учитывать грунтовку
+  </label>
 
-    <div class="dp-table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Материал</th>
-            <th>Расчётная потребность</th>
-            <th>К закупке</th>
-            <th>Ед.</th>
-          </tr>
-        </thead>
-
-        <tbody id="dpResultRows">
-          <tr>
-            <td colspan="4" class="dp-muted">
-              Расчёт ещё не выполнен.
-            </td>
-          </tr>
-        </tbody>
-      </table>
+  <div class="dp-grid" style="margin-top:16px">
+    <div class="dp-field">
+      <label for="dpPrimerName">Тип грунтовки</label>
+      <select id="dpPrimerName">
+        <option value="Грунтовка глубокого проникновения">
+          Глубокого проникновения
+        </option>
+        <option value="Бетоноконтакт">Бетоноконтакт</option>
+        <option value="Универсальная грунтовка">Универсальная</option>
+        <option value="Грунтовка по технической карте">Другая</option>
+      </select>
     </div>
 
-    <p class="dp-footer-note">
-      Результаты являются расчётной оценкой по введённым данным. Перед закупкой
-      необходимо сверить объёмы с фактическими замерами, техническими картами
-      производителей и условиями объекта.
-    </p>
-
-    <div class="dp-error" id="dpSaveError" role="alert"></div>
-    <div class="dp-success" id="dpSaveSuccess" role="status"></div>
-
-    <div class="dp-actions dp-no-print">
-      <button type="button" class="dp-btn" id="dpCalculate">
-        Рассчитать материалы
-      </button>
-
-      <button type="button" class="dp-btn dp-btn-secondary" id="dpSend" disabled>
-        Передать в общую смету
-      </button>
-
-      <button type="button" class="dp-btn dp-btn-secondary" id="dpPrint">
-        Печать / PDF
-      </button>
-
-      <button type="button" class="dp-btn dp-btn-secondary" id="dpReset">
-        Сбросить расчёт
-      </button>
+    <div class="dp-field">
+      <label for="dpPrimerConsumption">Покрытие, м² на 1 литр</label>
+      <input id="dpPrimerConsumption" type="number"
+             min="0.1" max="100" step="0.1" value="10">
     </div>
-  </section>
 
-  <section class="dp-panel">
-    <h2>Инструменты DOKA-TEAM</h2>
-    <p class="dp-muted">
-      Этот модуль рассчитывает потребность в штукатурных материалах.
-      Для других этапов черновых работ используйте соответствующие разделы
-      общего калькулятора.
-    </p>
-    <div class="dp-links">
-      <a href="/calc-chernovye.html">Общий калькулятор черновых материалов</a>
-      <a href="/blog.html">Статьи о ремонте</a>
+    <div class="dp-field">
+      <label for="dpPrimerCoats">Количество слоёв</label>
+      <input id="dpPrimerCoats" type="number"
+             min="1" max="5" step="1" value="1">
     </div>
-  </section>
+
+    <div class="dp-field">
+      <label for="dpPrimerPack">Объём упаковки, л</label>
+      <input id="dpPrimerPack" type="number"
+             min="0.5" max="50" step="0.5" value="10">
+    </div>
+
+    <div class="dp-field">
+      <label for="dpPrimerReserve">Запас грунтовки, %</label>
+      <input id="dpPrimerReserve" type="number"
+             min="0" max="30" step="1" value="5">
+    </div>
+  </div>
+</section>
+
+<section class="dp-panel">
+  <div class="dp-panel-head">
+    <div>
+      <h2>4. Штукатурные маяки</h2>
+      <p>Расчёт направляющих по периметру стен.</p>
+    </div>
+  </div>
+
+  <label class="dp-check">
+    <input type="checkbox" id="dpBeaconsEnabled">
+    Учитывать штукатурные маяки
+  </label>
+
+  <div class="dp-grid" style="margin-top:16px">
+    <div class="dp-field">
+      <label for="dpBeaconSpacing">Шаг установки, см</label>
+      <select id="dpBeaconSpacing">
+        <option value="100">100 см</option>
+        <option value="120" selected>120 см</option>
+        <option value="150">150 см</option>
+      </select>
+    </div>
+
+    <div class="dp-field">
+      <label for="dpBeaconLength">Длина одного маяка, м</label>
+      <select id="dpBeaconLength">
+        <option value="2.5">2,5 м</option>
+        <option value="3" selected>3 м</option>
+        <option value="3.5">3,5 м</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="dp-hint">
+    Количество направляющих определяется отдельно для каждой стены.
+    Расчёт приблизительный: фактическая схема зависит от геометрии
+    помещения и технологии выполнения работ.
+  </div>
+</section>
+
+<section class="dp-panel">
+  <div class="dp-panel-head">
+    <div>
+      <h2>5. Армирующая сетка</h2>
+      <p>Для участков, где армирование предусмотрено технологией или проектом.</p>
+    </div>
+  </div>
+
+  <label class="dp-check">
+    <input type="checkbox" id="dpMeshEnabled">
+    Учитывать армирующую сетку
+  </label>
+
+  <div class="dp-grid" style="margin-top:16px">
+    <div class="dp-field">
+      <label for="dpMeshPercent">Площадь армирования, %</label>
+      <input id="dpMeshPercent" type="number"
+             min="1" max="100" step="1" value="100">
+      <small>Например, 30% — если армируются отдельные участки.</small>
+    </div>
+
+    <div class="dp-field">
+      <label for="dpMeshRoll">Площадь одного рулона, м²</label>
+      <input id="dpMeshRoll" type="number"
+             min="1" max="200" step="1" value="50">
+    </div>
+
+    <div class="dp-field">
+      <label for="dpMeshReserve">Запас сетки, %</label>
+      <input id="dpMeshReserve" type="number"
+             min="0" max="30" step="1" value="10">
+    </div>
+  </div>
+
+  <div class="dp-hint">
+    Сетка не обязательна для каждой поверхности. Её применение
+    определяется основанием, толщиной слоя и требованиями выбранной системы.
+  </div>
+</section>
+
+<div class="dp-error" id="dpError" role="alert"></div>
+
+<section class="dp-panel dp-results" id="dpResults" aria-live="polite">
+  <h2>6. Результат расчёта</h2>
+
+  <p class="dp-muted">
+    Результаты обновляются автоматически при изменении параметров.
+    Сохраните готовый расчёт, чтобы добавить его в общую смету.
+  </p>
+
+  <div class="dp-result-summary">
+    <div class="dp-stat">
+      <span>Общая площадь пола</span>
+      <strong id="dpFloorArea">0 м²</strong>
+    </div>
+
+    <div class="dp-stat">
+      <span>Общий периметр помещений</span>
+      <strong id="dpPerimeter">0 м</strong>
+    </div>
+
+    <div class="dp-stat">
+      <span>Общая площадь стен</span>
+      <strong id="dpWallArea">0 м²</strong>
+    </div>
+  </div>
+
+  <div class="dp-table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Материал</th>
+          <th>Расчётная потребность</th>
+          <th>К закупке</th>
+          <th>Ед.</th>
+        </tr>
+      </thead>
+      <tbody id="dpResultRows">
+        <tr>
+          <td colspan="4" class="dp-muted">
+            Добавьте помещение, чтобы увидеть расчёт.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="dp-footer-note">
+    Результаты являются предварительной оценкой по введённым данным.
+    Перед закупкой сверьте объёмы с фактическими замерами и техническими
+    картами производителей.
+  </p>
+
+  <div class="dp-error" id="dpSaveError" role="alert"></div>
+  <div class="dp-success" id="dpSaveSuccess" role="status"></div>
+
+  <div class="dp-actions">
+    <button type="button" class="dp-btn" id="dpSave" disabled>
+      Сохранить
+    </button>
+  </div>
+</section>
+
+<section class="dp-panel">
+  <h2>Инструменты DOKA-TEAM</h2>
+  <p class="dp-muted">
+    Для расчёта других этапов черновых работ используйте соответствующие
+    разделы общего калькулятора.
+  </p>
+  <div class="dp-links">
+    <a href="/calc-chernovye.html">Общий калькулятор черновых материалов</a>
+    <a href="/blog.html">Статьи о ремонте</a>
+  </div>
+</section>
 
 </div>
 </main>
@@ -876,28 +824,34 @@
   if (!root) return;
 
   const $ = (id) => root.querySelector("#" + id);
+  const roomsContainer = $("dpRooms");
 
-  const number = (id, fallback = 0) => {
-    const el = $(id);
-    if (!el) return fallback;
-
-    const value = Number(String(el.value).replace(",", "."));
-    return Number.isFinite(value) ? value : fallback;
-  };
-
-  const checked = (id) => Boolean($(id) && $(id).checked);
+  let roomCounter = 0;
+  let lastCalculation = null;
+  let estimateSaved = false;
 
   const ceil = (value) => Math.ceil(Math.max(0, value));
 
   const round = (value, digits = 2) => {
-    const p = Math.pow(10, digits);
-    return Math.round((value + Number.EPSILON) * p) / p;
+    const factor = Math.pow(10, digits);
+    return Math.round((value + Number.EPSILON) * factor) / factor;
   };
 
   const fmt = (value, digits = 2) =>
     round(value, digits).toLocaleString("ru-RU", {
       maximumFractionDigits: digits
     });
+
+  const numberFrom = (element, fallback = NaN) => {
+    if (!element) return fallback;
+    const value = Number(String(element.value).trim().replace(",", "."));
+    return Number.isFinite(value) ? value : fallback;
+  };
+
+  const number = (id, fallback = NaN) =>
+    numberFrom($(id), fallback);
+
+  const checked = (id) => Boolean($(id) && $(id).checked);
 
   const escapeHTML = (value) =>
     String(value ?? "").replace(/[&<>"']/g, (char) => ({
@@ -908,15 +862,15 @@
       "'": "&#039;"
     }[char]));
 
-  const roomsContainer = $("dpRooms");
+  function showError(message) {
+    $("dpError").textContent = message;
+    $("dpError").style.display = "block";
+  }
 
-  let roomCounter = 0;
-  let lastCalculation = null;
-  let estimateSaved = false;
-
-  /* =====================================================
-     УДАЛЕНИЕ УСТАРЕВШЕГО РАСЧЁТА ИЗ ОБЩЕЙ СМЕТЫ
-  ===================================================== */
+  function clearError() {
+    $("dpError").textContent = "";
+    $("dpError").style.display = "none";
+  }
 
   function removeSavedEstimate() {
     if (!estimateSaved) return;
@@ -931,82 +885,69 @@
     estimateSaved = false;
   }
 
-  /* =====================================================
-     ПОМЕЩЕНИЯ
-  ===================================================== */
+  function setSaveMessage(message, type) {
+    $("dpSaveError").style.display = "none";
+    $("dpSaveSuccess").style.display = "none";
+
+    const element = type === "error" ? $("dpSaveError") : $("dpSaveSuccess");
+    element.textContent = message;
+    element.style.display = "block";
+  }
 
   function createRoom() {
     roomCounter++;
 
-    const id = roomCounter;
     const room = document.createElement("div");
-
     room.className = "dp-wall dp-room";
-    room.dataset.roomId = id;
+    room.dataset.roomId = String(roomCounter);
 
     room.innerHTML = `
       <div class="dp-wall-head">
         <div>
-          <strong class="dp-room-title">Помещение ${id}</strong>
-
+          <strong class="dp-room-title">Помещение ${roomCounter}</strong>
           <div class="dp-wall-area" data-room-area>
             Укажите размеры помещения
           </div>
         </div>
 
-        <button type="button"
-                class="dp-remove"
-                data-remove-room="${id}">
+        <button type="button" class="dp-remove" data-remove-room>
           Удалить
         </button>
       </div>
 
       <div class="dp-grid-3">
-
         <div class="dp-field">
           <label>Название помещения</label>
-          <input type="text"
-                 data-room-name
+          <input type="text" data-room-name
                  placeholder="Например, кухня">
         </div>
 
         <div class="dp-field">
           <label>Длина помещения, м</label>
-          <input type="number"
-                 data-room-length
-                 min="0.1"
-                 max="100"
-                 step="0.01"
-                 value="4">
+          <input type="number" data-room-length
+                 min="0.1" max="100" step="0.01" value="4">
         </div>
 
         <div class="dp-field">
           <label>Ширина помещения, м</label>
-          <input type="number"
-                 data-room-width
-                 min="0.1"
-                 max="100"
-                 step="0.01"
-                 value="3">
+          <input type="number" data-room-width
+                 min="0.1" max="100" step="0.01" value="3">
         </div>
 
         <div class="dp-field">
           <label>Высота помещения, м</label>
-          <input type="number"
-                 data-room-height
-                 min="0.1"
-                 max="20"
-                 step="0.01"
-                 value="2.7">
+          <input type="number" data-room-height
+                 min="0.1" max="20" step="0.01" value="2.7">
         </div>
-
       </div>
     `;
 
-    roomsContainer.appendChild(room);
+    const empty = roomsContainer.querySelector(".dp-empty");
+    if (empty) empty.remove();
 
+    roomsContainer.appendChild(room);
     updateRoomNumbers();
-    invalidateCalculation();
+    updateCalculation();
   }
 
   function updateRoomNumbers() {
@@ -1014,59 +955,42 @@
 
     rooms.forEach((room, index) => {
       const title = room.querySelector(".dp-room-title");
-
-      if (title) {
-        title.textContent = "Помещение " + (index + 1);
-      }
+      if (title) title.textContent = "Помещение " + (index + 1);
     });
   }
 
   function getRooms() {
-    const roomElements = [...roomsContainer.querySelectorAll(".dp-room")];
+    const elements = [...roomsContainer.querySelectorAll(".dp-room")];
 
-    if (!roomElements.length) {
+    if (!elements.length) {
       throw new Error("Добавьте хотя бы одно помещение.");
     }
 
-    return roomElements.map((room, index) => {
-      const length = Number(
-        String(room.querySelector("[data-room-length]").value).replace(",", ".")
-      );
+    return elements.map((room, index) => {
+      const length = numberFrom(room.querySelector("[data-room-length]"));
+      const width = numberFrom(room.querySelector("[data-room-width]"));
+      const height = numberFrom(room.querySelector("[data-room-height]"));
 
-      const width = Number(
-        String(room.querySelector("[data-room-width]").value).replace(",", ".")
-      );
-
-      const height = Number(
-        String(room.querySelector("[data-room-height]").value).replace(",", ".")
-      );
-
-      const name = room.querySelector("[data-room-name]").value.trim();
-
-      if (!Number.isFinite(length) || length <= 0) {
-        throw new Error(
-          "Укажите корректную длину помещения " + (index + 1) + "."
-        );
+      if (!(length > 0)) {
+        throw new Error("Укажите корректную длину помещения " + (index + 1) + ".");
       }
 
-      if (!Number.isFinite(width) || width <= 0) {
-        throw new Error(
-          "Укажите корректную ширину помещения " + (index + 1) + "."
-        );
+      if (!(width > 0)) {
+        throw new Error("Укажите корректную ширину помещения " + (index + 1) + ".");
       }
 
-      if (!Number.isFinite(height) || height <= 0) {
-        throw new Error(
-          "Укажите корректную высоту помещения " + (index + 1) + "."
-        );
+      if (!(height > 0)) {
+        throw new Error("Укажите корректную высоту помещения " + (index + 1) + ".");
       }
 
       const floorArea = length * width;
       const perimeter = 2 * (length + width);
       const wallArea = perimeter * height;
+      const roomName =
+        room.querySelector("[data-room-name]").value.trim();
 
       return {
-        name: name || ("Помещение " + (index + 1)),
+        name: roomName || ("Помещение " + (index + 1)),
         length,
         width,
         height,
@@ -1081,30 +1005,14 @@
     const rooms = [...roomsContainer.querySelectorAll(".dp-room")];
 
     rooms.forEach((room) => {
-      const length = Number(
-        String(room.querySelector("[data-room-length]").value).replace(",", ".")
-      );
-
-      const width = Number(
-        String(room.querySelector("[data-room-width]").value).replace(",", ".")
-      );
-
-      const height = Number(
-        String(room.querySelector("[data-room-height]").value).replace(",", ".")
-      );
-
+      const length = numberFrom(room.querySelector("[data-room-length]"));
+      const width = numberFrom(room.querySelector("[data-room-width]"));
+      const height = numberFrom(room.querySelector("[data-room-height]"));
       const label = room.querySelector("[data-room-area]");
 
       if (!label) return;
 
-      if (
-        !Number.isFinite(length) ||
-        !Number.isFinite(width) ||
-        !Number.isFinite(height) ||
-        length <= 0 ||
-        width <= 0 ||
-        height <= 0
-      ) {
+      if (!(length > 0) || !(width > 0) || !(height > 0)) {
         label.textContent = "Проверьте введённые размеры";
         return;
       }
@@ -1120,35 +1028,8 @@
     });
   }
 
-  /* =====================================================
-     ОШИБКИ И СОСТОЯНИЕ
-  ===================================================== */
-
-  function showError(message) {
-    const box = $("dpError");
-    box.textContent = message;
-    box.style.display = "block";
-  }
-
-  function clearError() {
-    $("dpError").textContent = "";
-    $("dpError").style.display = "none";
-  }
-
-  function invalidateCalculation() {
-    removeSavedEstimate();
-
-    lastCalculation = null;
-    $("dpSend").disabled = true;
-
-    $("dpSaveSuccess").style.display = "none";
-    $("dpSaveError").style.display = "none";
-
-    updateRoomAreaLabels();
-  }
-
   function validatePositive(id, label) {
-    const value = number(id, NaN);
+    const value = number(id);
 
     if (!Number.isFinite(value) || value <= 0) {
       throw new Error("Проверьте поле «" + label + "».");
@@ -1158,13 +1039,9 @@
   }
 
   function validateRange(id, label, min, max) {
-    const value = number(id, NaN);
+    const value = number(id);
 
-    if (
-      !Number.isFinite(value) ||
-      value < min ||
-      value > max
-    ) {
+    if (!Number.isFinite(value) || value < min || value > max) {
       throw new Error(
         "Поле «" + label + "» должно быть в диапазоне от " +
         min + " до " + max + "."
@@ -1174,355 +1051,291 @@
     return value;
   }
 
-  /* =====================================================
-     РАСЧЁТ
-  ===================================================== */
+  function addItem(items, item) {
+    items.push({
+      name: item.name,
+      quantity: item.quantity,
+      unit: item.unit,
+      category: item.category,
+      specification: item.specification
+    });
+  }
 
   function calculate() {
+    const rooms = getRooms();
+
+    const floorArea = rooms.reduce((sum, room) => sum + room.floorArea, 0);
+    const totalPerimeter = rooms.reduce((sum, room) => sum + room.perimeter, 0);
+    const wallArea = rooms.reduce((sum, room) => sum + room.wallArea, 0);
+
+    if (!(wallArea > 0)) {
+      throw new Error("Площадь стен равна нулю. Проверьте размеры помещений.");
+    }
+
+    const consumption = validatePositive(
+      "dpConsumption", "Расход штукатурной смеси"
+    );
+
+    const thickness = validatePositive(
+      "dpThickness", "Средняя толщина слоя"
+    );
+
+    const bagWeight = validatePositive(
+      "dpBag", "Масса мешка"
+    );
+
+    const reserve = validateRange(
+      "dpReserve", "Запас смеси", 0, 30
+    );
+
+    const materialType = $("dpMaterial").value;
+
+    const materialLabels = {
+      gypsum: "Гипсовая штукатурка",
+      cement: "Цементная штукатурка",
+      custom: "Штукатурная смесь"
+    };
+
+    const plasterName =
+      $("dpBrand").value.trim() || materialLabels[materialType];
+
+    const plasterBaseKg =
+      wallArea * (thickness / 10) * consumption;
+
+    const plasterWithReserve =
+      plasterBaseKg * (1 + reserve / 100);
+
+    const plasterBags = ceil(plasterWithReserve / bagWeight);
+
+    const items = [];
+
+    addItem(items, {
+      name: plasterName,
+      quantity: plasterBags,
+      unit: "мешок",
+      category: "Штукатурка",
+      specification: "Мешок " + fmt(bagWeight, 0) + " кг"
+    });
+
+    const rows = [{
+      name: plasterName,
+      calculated: fmt(plasterWithReserve) + " кг",
+      quantity: plasterBags,
+      unit: "мешок"
+    }];
+
+    const details = {
+      floorArea,
+      totalPerimeter,
+      wallArea,
+      rooms,
+      items
+    };
+
+    if (checked("dpPrimerEnabled")) {
+      const coverage = validatePositive(
+        "dpPrimerConsumption", "Покрытие грунтовки"
+      );
+
+      const coats = validateRange(
+        "dpPrimerCoats", "Количество слоёв грунтовки", 1, 5
+      );
+
+      const pack = validatePositive(
+        "dpPrimerPack", "Объём упаковки грунтовки"
+      );
+
+      const primerReserve = validateRange(
+        "dpPrimerReserve", "Запас грунтовки", 0, 30
+      );
+
+      const litres =
+        (wallArea / coverage) * coats * (1 + primerReserve / 100);
+
+      const packs = ceil(litres / pack);
+      const primerName = $("dpPrimerName").value;
+
+      addItem(items, {
+        name: primerName,
+        quantity: packs,
+        unit: "канистра",
+        category: "Грунтовка",
+        specification: "Упаковка " + fmt(pack) + " л"
+      });
+
+      rows.push({
+        name: primerName,
+        calculated: fmt(litres) + " л",
+        quantity: packs,
+        unit: "канистра"
+      });
+
+      details.primerLitres = litres;
+    }
+
+    if (checked("dpBeaconsEnabled")) {
+      const spacingCm = validatePositive(
+        "dpBeaconSpacing", "Шаг установки маяков"
+      );
+
+      const beaconLength = validatePositive(
+        "dpBeaconLength", "Длина маяка"
+      );
+
+      const spacing = spacingCm / 100;
+      let totalLines = 0;
+      let totalLength = 0;
+      let totalPieces = 0;
+
+      rooms.forEach((room) => {
+        const longWallLines = Math.ceil(room.length / spacing) + 1;
+        const shortWallLines = Math.ceil(room.width / spacing) + 1;
+        const lines = 2 * longWallLines + 2 * shortWallLines;
+
+        totalLines += lines;
+        totalLength += lines * room.height;
+
+        // Каждая вертикальная линия требует целого маяка
+        // либо нескольких частей, если высота выше длины изделия.
+        totalPieces += lines * Math.ceil(room.height / beaconLength);
+      });
+
+      addItem(items, {
+        name: "Штукатурный маяк",
+        quantity: totalPieces,
+        unit: "шт.",
+        category: "Маяки",
+        specification: "Длина " + fmt(beaconLength) + " м"
+      });
+
+      rows.push({
+        name: "Штукатурный маяк",
+        calculated: fmt(totalLength) + " пог. м",
+        quantity: totalPieces,
+        unit: "шт."
+      });
+
+      details.beaconLines = totalLines;
+      details.beaconLengthTotal = totalLength;
+    }
+
+    if (checked("dpMeshEnabled")) {
+      const percent = validateRange(
+        "dpMeshPercent", "Площадь армирования", 1, 100
+      );
+
+      const rollArea = validatePositive(
+        "dpMeshRoll", "Площадь рулона сетки"
+      );
+
+      const meshReserve = validateRange(
+        "dpMeshReserve", "Запас сетки", 0, 30
+      );
+
+      const meshArea = wallArea * percent / 100;
+      const meshWithReserve = meshArea * (1 + meshReserve / 100);
+      const rolls = ceil(meshWithReserve / rollArea);
+
+      addItem(items, {
+        name: "Армирующая штукатурная сетка",
+        quantity: rolls,
+        unit: "рулон",
+        category: "Армирование",
+        specification: "Рулон " + fmt(rollArea, 0) + " м²"
+      });
+
+      rows.push({
+        name: "Армирующая штукатурная сетка",
+        calculated: fmt(meshWithReserve) + " м²",
+        quantity: rolls,
+        unit: "рулон"
+      });
+
+      details.meshArea = meshWithReserve;
+    }
+
+    details.items = items;
+    details.rows = rows;
+
+    return details;
+  }
+
+  function renderResults(data) {
+    $("dpFloorArea").textContent = fmt(data.floorArea) + " м²";
+    $("dpPerimeter").textContent = fmt(data.totalPerimeter) + " м";
+    $("dpWallArea").textContent = fmt(data.wallArea) + " м²";
+
+    $("dpResultRows").innerHTML = data.rows.map((row) => `
+      <tr>
+        <td><strong>${escapeHTML(row.name)}</strong></td>
+        <td>${escapeHTML(row.calculated)}</td>
+        <td><strong>${fmt(row.quantity, 0)}</strong></td>
+        <td>${escapeHTML(row.unit)}</td>
+      </tr>
+    `).join("");
+  }
+
+  function resetResultDisplay(message) {
+    $("dpFloorArea").textContent = "0 м²";
+    $("dpPerimeter").textContent = "0 м";
+    $("dpWallArea").textContent = "0 м²";
+
+    $("dpResultRows").innerHTML = `
+      <tr>
+        <td colspan="4" class="dp-muted">
+          ${escapeHTML(message)}
+        </td>
+      </tr>
+    `;
+  }
+
+  function updateCalculation() {
+    removeSavedEstimate();
+
+    lastCalculation = null;
+    $("dpSave").disabled = true;
+    $("dpSaveError").style.display = "none";
+    $("dpSaveSuccess").style.display = "none";
     clearError();
 
-    $("dpSaveSuccess").style.display = "none";
-    $("dpSaveError").style.display = "none";
+    updateRoomAreaLabels();
+
+    if (!roomsContainer.querySelector(".dp-room")) {
+      resetResultDisplay("Добавьте помещение, чтобы увидеть расчёт.");
+      return;
+    }
 
     try {
-      const rooms = getRooms();
-
-      const floorArea = rooms.reduce(
-        (sum, room) => sum + room.floorArea, 0
-      );
-
-      const totalPerimeter = rooms.reduce(
-        (sum, room) => sum + room.perimeter, 0
-      );
-
-      const wallArea = rooms.reduce(
-        (sum, room) => sum + room.wallArea, 0
-      );
-
-      if (wallArea <= 0) {
-        throw new Error("Площадь стен равна нулю. Проверьте размеры помещений.");
-      }
-
-      const consumption = validatePositive(
-        "dpConsumption",
-        "Расход смеси на 1 м² при слое 10 мм"
-      );
-
-      const thickness = validatePositive(
-        "dpThickness",
-        "Средняя толщина слоя"
-      );
-
-      const bagWeight = validatePositive(
-        "dpBag",
-        "Масса мешка"
-      );
-
-      const reserve = validateRange(
-        "dpReserve",
-        "Запас смеси",
-        0,
-        30
-      );
-
-      const materialType = $("dpMaterial").value;
-
-      const materialLabels = {
-        gypsum: "Гипсовая штукатурка",
-        cement: "Цементная штукатурка",
-        custom: "Штукатурная смесь"
-      };
-
-      const customName = $("dpBrand").value.trim();
-
-      const plasterName = customName ||
-        materialLabels[materialType];
-
-      const plasterBaseKg =
-        wallArea * (thickness / 10) * consumption;
-
-      const plasterWithReserve =
-        plasterBaseKg * (1 + reserve / 100);
-
-      const plasterBags = ceil(
-        plasterWithReserve / bagWeight
-      );
-
-      const items = [];
-
-      items.push({
-        name: plasterName,
-        quantity: plasterBags,
-        unit: "мешок",
-        category: "Штукатурка",
-        calculatedQuantity: plasterWithReserve,
-        calculatedUnit: "кг",
-        specification:
-          bagWeight + " кг; средняя толщина " +
-          fmt(thickness) + " мм; расход " +
-          fmt(consumption) + " кг/м² на 10 мм; запас " +
-          fmt(reserve) + "%; площадь стен " +
-          fmt(wallArea) + " м²"
-      });
-
-      const details = {
-        floorArea,
-        totalPerimeter,
-        wallArea,
-        plasterBaseKg,
-        plasterWithReserve,
-        plasterBags,
-        bagWeight,
-        thickness,
-        consumption,
-        items,
-        rooms
-      };
-
-      /* ГРУНТОВКА */
-
-      if (checked("dpPrimerEnabled")) {
-        const primerCoverage = validatePositive(
-          "dpPrimerConsumption",
-          "Покрытие грунтовки"
-        );
-
-        const primerCoats = validateRange(
-          "dpPrimerCoats",
-          "Количество слоёв грунтовки",
-          1,
-          5
-        );
-
-        const primerPack = validatePositive(
-          "dpPrimerPack",
-          "Объём упаковки грунтовки"
-        );
-
-        const primerReserve = validateRange(
-          "dpPrimerReserve",
-          "Запас грунтовки",
-          0,
-          30
-        );
-
-        const primerLitres =
-          (wallArea / primerCoverage) *
-          primerCoats *
-          (1 + primerReserve / 100);
-
-        const primerPacks = ceil(
-          primerLitres / primerPack
-        );
-
-        const primerName = $("dpPrimerName").value;
-
-        items.push({
-          name: primerName,
-          quantity: primerPacks,
-          unit: "канистра",
-          category: "Грунтовка",
-          calculatedQuantity: primerLitres,
-          calculatedUnit: "л",
-          specification:
-            primerPack + " л; расчётная потребность " +
-            fmt(primerLitres) + " л; " +
-            primerCoats + " сл.; запас " +
-            fmt(primerReserve) + "%"
-        });
-
-        details.primerLitres = primerLitres;
-        details.primerPacks = primerPacks;
-      }
-
-      /* МАЯКИ */
-
-      if (checked("dpBeaconsEnabled")) {
-        const spacingCm = validatePositive(
-          "dpBeaconSpacing",
-          "Шаг установки маяков"
-        );
-
-        const beaconLength = validatePositive(
-          "dpBeaconLength",
-          "Длина маяка"
-        );
-
-        const spacingM = spacingCm / 100;
-
-        let beaconPiecesNeeded = 0;
-        let beaconTotalLength = 0;
-
-        rooms.forEach((room) => {
-          const lengthLines =
-            Math.ceil(room.length / spacingM) + 1;
-
-          const widthLines =
-            Math.ceil(room.width / spacingM) + 1;
-
-          const count = 2 * lengthLines + 2 * widthLines;
-
-          beaconPiecesNeeded += count;
-          beaconTotalLength += count * room.height;
-        });
-
-        const beaconPurchase = ceil(
-          beaconTotalLength / beaconLength
-        );
-
-        items.push({
-          name: "Штукатурный маяк",
-          quantity: beaconPurchase,
-          unit: "шт.",
-          category: "Маяки",
-          calculatedQuantity: beaconTotalLength,
-          calculatedUnit: "пог. м",
-          specification:
-            beaconLength + " м; шаг до " +
-            spacingCm + " см; расчётная длина " +
-            fmt(beaconTotalLength) + " пог. м"
-        });
-
-        details.beaconPiecesNeeded = beaconPiecesNeeded;
-        details.beaconTotalLength = beaconTotalLength;
-        details.beaconPurchase = beaconPurchase;
-      }
-
-      /* АРМИРУЮЩАЯ СЕТКА */
-
-      if (checked("dpMeshEnabled")) {
-        const meshPercent = validateRange(
-          "dpMeshPercent",
-          "Площадь армирования",
-          1,
-          100
-        );
-
-        const meshRoll = validatePositive(
-          "dpMeshRoll",
-          "Площадь рулона сетки"
-        );
-
-        const meshReserve = validateRange(
-          "dpMeshReserve",
-          "Запас сетки",
-          0,
-          30
-        );
-
-        const meshArea =
-          wallArea * (meshPercent / 100);
-
-        const meshWithReserve =
-          meshArea * (1 + meshReserve / 100);
-
-        const meshRolls = ceil(
-          meshWithReserve / meshRoll
-        );
-
-        items.push({
-          name: "Армирующая штукатурная сетка",
-          quantity: meshRolls,
-          unit: "рулон",
-          category: "Армирование",
-          calculatedQuantity: meshWithReserve,
-          calculatedUnit: "м²",
-          specification:
-            meshRoll + " м²; армирование " +
-            fmt(meshPercent) + "% площади; расчётная площадь " +
-            fmt(meshWithReserve) + " м² с запасом"
-        });
-
-        details.meshArea = meshArea;
-        details.meshWithReserve = meshWithReserve;
-        details.meshRolls = meshRolls;
-      }
-
-      details.items = items;
-
-      lastCalculation = details;
-
-      renderResults(details);
-
-      $("dpSend").disabled = false;
-
-      $("dpResults").scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-      });
-
+      const result = calculate();
+      lastCalculation = result;
+      renderResults(result);
+      $("dpSave").disabled = false;
     } catch (error) {
-      lastCalculation = null;
-      $("dpSend").disabled = true;
-
-      showError(
-        error.message || "Не удалось выполнить расчёт."
-      );
+      resetResultDisplay("Проверьте параметры расчёта.");
+      showError(error.message || "Не удалось выполнить расчёт.");
     }
   }
 
-  /* =====================================================
-     ВЫВОД РЕЗУЛЬТАТОВ
-  ===================================================== */
-
-  function renderResults(data) {
-    $("dpFloorArea").textContent =
-      fmt(data.floorArea) + " м²";
-
-    $("dpPerimeter").textContent =
-      fmt(data.totalPerimeter) + " м";
-
-    $("dpWallArea").textContent =
-      fmt(data.wallArea) + " м²";
-
-    const rows = data.items.map((item) => `
-      <tr>
-        <td>
-          <strong>${escapeHTML(item.name)}</strong>
-          <br>
-          <span class="dp-muted">
-            ${escapeHTML(item.specification)}
-          </span>
-        </td>
-
-        <td>
-          ${fmt(item.calculatedQuantity)}
-          ${escapeHTML(item.calculatedUnit)}
-        </td>
-
-        <td>
-          <strong>${fmt(item.quantity, 0)}</strong>
-        </td>
-
-        <td>
-          ${escapeHTML(item.unit)}
-        </td>
-      </tr>
-    `);
-
-    $("dpResultRows").innerHTML = rows.join("");
-  }
-
-  /* =====================================================
-     ПЕРЕДАЧА В ОБЩУЮ СМЕТУ
-  ===================================================== */
-
-  function sendToEstimate() {
+  function saveToEstimate() {
     $("dpSaveError").style.display = "none";
     $("dpSaveSuccess").style.display = "none";
 
     if (!lastCalculation) {
-      $("dpSaveError").textContent =
-        "Сначала выполните расчёт материалов.";
+      setSaveMessage("Сначала заполните параметры и дождитесь расчёта.", "error");
+      return;
+    }
 
-      $("dpSaveError").style.display = "block";
+    if (window.parent === window) {
+      setSaveMessage(
+        "Сохранение доступно при открытии калькулятора внутри общего калькулятора DOKA-TEAM.",
+        "error"
+      );
       return;
     }
 
     const section = {
       id: "shtukaturka",
       title: "Штукатурка стен",
-
       items: lastCalculation.items.map((item) => ({
         name: item.name,
         quantity: item.quantity,
@@ -1539,73 +1352,11 @@
 
     estimateSaved = true;
 
-    $("dpSaveSuccess").textContent =
-      "Расчёт передан в общую смету.";
-
-    $("dpSaveSuccess").style.display = "block";
+    setSaveMessage(
+      "Запрос на сохранение отправлен в общую смету.",
+      "success"
+    );
   }
-
-  /* =====================================================
-     СБРОС
-  ===================================================== */
-
-  function resetCalculator() {
-    removeSavedEstimate();
-
-    roomsContainer.innerHTML = "";
-    roomCounter = 0;
-
-    $("dpMaterial").value = "gypsum";
-    $("dpBrand").value = "";
-    $("dpConsumption").value = "8.5";
-    $("dpThickness").value = "15";
-    $("dpBag").value = "30";
-    $("dpReserve").value = "5";
-
-    $("dpPrimerEnabled").checked = true;
-    $("dpPrimerName").value =
-      "Грунтовка глубокого проникновения";
-
-    $("dpPrimerConsumption").value = "10";
-    $("dpPrimerCoats").value = "1";
-    $("dpPrimerPack").value = "10";
-    $("dpPrimerReserve").value = "5";
-
-    $("dpBeaconsEnabled").checked = false;
-    $("dpBeaconSpacing").value = "120";
-    $("dpBeaconLength").value = "3";
-
-    $("dpMeshEnabled").checked = false;
-    $("dpMeshPercent").value = "100";
-    $("dpMeshRoll").value = "50";
-    $("dpMeshReserve").value = "10";
-
-    $("dpFloorArea").textContent = "0 м²";
-    $("dpPerimeter").textContent = "0 м";
-    $("dpWallArea").textContent = "0 м²";
-
-    $("dpResultRows").innerHTML = `
-      <tr>
-        <td colspan="4" class="dp-muted">
-          Добавьте помещения и выполните расчёт.
-        </td>
-      </tr>
-    `;
-
-    $("dpSaveSuccess").style.display = "none";
-    $("dpSaveError").style.display = "none";
-
-    lastCalculation = null;
-    estimateSaved = false;
-
-    $("dpSend").disabled = true;
-
-    clearError();
-  }
-
-  /* =====================================================
-     СОБЫТИЯ
-  ===================================================== */
 
   $("dpAddRoom").addEventListener("click", createRoom);
 
@@ -1614,59 +1365,38 @@
     if (!button) return;
 
     const room = button.closest(".dp-room");
-
     if (room) {
       room.remove();
-
       updateRoomNumbers();
-      invalidateCalculation();
+
+      if (!roomsContainer.querySelector(".dp-room")) {
+        roomsContainer.innerHTML = `
+          <div class="dp-empty">
+            Помещения удалены. Нажмите «Добавить помещение».
+          </div>
+        `;
+      }
+
+      updateCalculation();
     }
   });
 
-  roomsContainer.addEventListener("input", () => {
-    invalidateCalculation();
-  });
+  roomsContainer.addEventListener("input", updateCalculation);
+  roomsContainer.addEventListener("change", updateCalculation);
 
   root.addEventListener("input", (event) => {
     if (roomsContainer.contains(event.target)) return;
-
-    if (event.target.matches("input")) {
-      invalidateCalculation();
-    }
+    if (event.target.matches("input")) updateCalculation();
   });
 
   root.addEventListener("change", (event) => {
     if (roomsContainer.contains(event.target)) return;
-
-    if (event.target.matches("input, select")) {
-      invalidateCalculation();
-    }
+    if (event.target.matches("input, select")) updateCalculation();
   });
 
-  $("dpCalculate").addEventListener("click", calculate);
+  $("dpSave").addEventListener("click", saveToEstimate);
 
-  $("dpSend").addEventListener("click", sendToEstimate);
-
-  $("dpPrint").addEventListener("click", () => {
-    if (!lastCalculation) {
-      showError("Сначала выполните расчёт материалов.");
-      return;
-    }
-
-    window.print();
-  });
-
-  $("dpReset").addEventListener("click", resetCalculator);
-
-  /* При открытии страницы список помещений пустой */
-
-  $("dpResultRows").innerHTML = `
-    <tr>
-      <td colspan="4" class="dp-muted">
-        Добавьте помещения и выполните расчёт.
-      </td>
-    </tr>
-  `;
+  resetResultDisplay("Добавьте помещение, чтобы увидеть расчёт.");
 
 })();
 </script>
