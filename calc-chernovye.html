@@ -711,11 +711,11 @@
           </select>
         </div>
 
-        <div class="rc-field">
-          <label for="rcScreedConsumption">Расход, кг/м² на 1 мм</label>
-          <input id="rcScreedConsumption" type="number" min="0.1" max="5" step="0.05" value="1.8">
-          <small>Задаётся по конкретной смеси или проектной рецептуре.</small>
-        </div>
+<div class="rc-field">
+  <label for="rcScreedConsumption">Расход на 1 м² при толщине слоя 10 мм, кг</label>
+  <input id="rcScreedConsumption" type="number" min="1" max="50" step="0.1" value="18">
+  <small>Указывайте расход согласно техническим данным смеси или проектной рецептуре.</small>
+</div>
 
         <div class="rc-field">
           <label for="rcScreedThickness">Средняя толщина, мм</label>
@@ -1679,7 +1679,7 @@
       if (area > 0 && thickness > 0 && consumption > 0 && bag > 0) {
         addCategory("СТЯЖКА ПОЛА");
 
-        const exactKg = area * thickness * consumption;
+        const exactKg = area * thickness * consumption / 10;
         const purchaseKg = withReserve(exactKg, reserve);
 
         addRow(
