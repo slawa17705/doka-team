@@ -338,6 +338,49 @@ body{
     .rc-total-line{align-items:flex-start;flex-direction:column}
 }
 
+
+/* Явно фиксируем белую типографику на тёмном мобильном фоне.
+   Золотые акценты и тёмный текст на золотых кнопках сохраняются. */
+@media(max-width:767px){
+    body{color:#fff!important}
+    .rc-wrap{color:#fff!important}
+    .rc-description,
+    .rc-field label,
+    .rc-field small,
+    .rc-check,
+    .rc-room,
+    .rc-room-head,
+    .rc-measure span,
+    .rc-measure strong,
+    .rc-table td,
+    .rc-product-meta,
+    .rc-product-total,
+    .rc-result-note,
+    .rc-empty,
+    .rc-save-status{
+        color:#fff!important;
+    }
+    .rc-section h2,
+    .rc-section h3,
+    .rc-room-head strong,
+    .rc-table th,
+    .rc-total-line strong,
+    .rc-offer-name,
+    .rc-product-total strong,
+    .rc-save-status{
+        color:#d4af37!important;
+    }
+    .rc-field input,
+    .rc-field select,
+    .rc-offer input{
+        color:#fff!important;
+    }
+    .rc-field select option{color:#222!important;background:#fff!important}
+    .rc-btn{color:#111!important}
+    .rc-btn-secondary{color:#fff!important}
+    .rc-btn-danger{color:#fff!important}
+    .rc-home-link,.rc-offer a{color:#e5c158!important}
+}
 </style>
 </head>
 
