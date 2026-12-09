@@ -3,6 +3,10 @@
 
     const STORAGE_KEY = "dokaTeamMaterialsEstimate_v1";
     const EVENT_NAME = "doka:estimate-updated";
+    // Активные расчёты текущего сеанса.
+// Сохранённые в localStorage старые данные сами по себе
+// не включаются в новую общую смету после перезагрузки.
+const activeSections = new Set();
 
     function readStorage() {
         try {
@@ -54,9 +58,18 @@
         });
     }
 
-    function getSections() {
-        return readStorage().sections;
-    }
+function getSections() {
+    const storedSections = readStorage().sections;
+    const active = {};
+
+    activeSections.forEach(function (id) {
+        if (storedSections[id]) {
+            active[id] = storedSections[id];
+        }
+    });
+
+    return active;
+}
 
     /*
      * Сохраняет результаты одного калькулятора.
@@ -86,25 +99,34 @@
 
         const data = readStorage();
 
-        data.sections[id] = {
-            id: id,
-            title: cleanText(section.title || id),
-            updatedAt: new Date().toISOString(),
-            items: items
-        };
+data.sections[id] = {
+    id: id,
+    title: cleanText(section.title || id),
+    updatedAt: new Date().toISOString(),
+    items: items
+};
 
-        return writeStorage(data);
+// Раздел включается в текущую смету только после передачи расчёта.
+activeSections.add(id);
+
+return writeStorage(data);
     }
 
-    function removeSection(id) {
-        const data = readStorage();
-        delete data.sections[cleanText(id)];
-        return writeStorage(data);
-    }
+function removeSection(id) {
+    const data = readStorage();
+    const sectionId = cleanText(id);
 
-    function clearAll() {
-        return writeStorage({ sections: {} });
-    }
+    activeSections.delete(sectionId);
+    delete data.sections[sectionId];
+
+    return writeStorage(data);
+}
+
+function clearAll() {
+    activeSections.clear();
+
+    return writeStorage({ sections: {} });
+}
 
     /*
      * Объединяем только одинаковые материалы:
@@ -244,9 +266,10 @@ function renderSummary() {
             `;
         }).join("")
         : `
-            <p class="doka-estimate-empty">
-                Пока нет сохранённых расчётов. Добавьте материалы из любого калькулятора.
-            </p>
+<p class="doka-estimate-empty">
+    Пока нет активных расчётов. Выполните расчёт в нужном калькуляторе
+    и передайте его в общую смету.
+</p>
         `;
 
     // Общий объединённый список материалов.
@@ -474,7 +497,13 @@ function addStyles() {
 .doka-estimate-section-summary::-webkit-details-marker {
     display: none;
 }
+.doka-estimate-section:not([open]) > .doka-estimate-section-content {
+    display: none;
+}
 
+.doka-estimate-section[open] > .doka-estimate-section-content {
+    display: block;
+}
 .doka-estimate-section-summary:hover {
     background: rgba(214, 179, 106, .07);
 }
