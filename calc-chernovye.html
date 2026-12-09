@@ -281,9 +281,29 @@ body {
 @media (max-width: 767px) {
     #doka-raw-calc {
         padding: 30px 20px;
+        color: #17191d;
+        font-size: 16px;
         background: url('image/bodyMob.webp') no-repeat center center fixed;
         background-size: cover;
         border-radius: 10px;
+    }
+
+    /* На светлом мобильном фоне весь текст — тёмный и читаемый. */
+    #doka-raw-calc :is(h1, h2, p, span, strong, small, label, .rc-choice) {
+        color: #17191d !important;
+        text-shadow: none;
+    }
+
+    #doka-raw-calc .rc-intro {
+        font-size: 16px;
+    }
+
+    #doka-raw-calc .rc-section-title p {
+        font-size: 14px;
+    }
+
+    #doka-raw-calc .rc-choice strong {
+        font-size: 16px;
     }
 
     #doka-raw-calc h1 {
@@ -333,7 +353,7 @@ body {
     }
 
     #doka-raw-calc .rc-intro {
-        font-size: 14px;
+        font-size: 16px;
     }
 
     #doka-raw-calc .rc-home-button {
