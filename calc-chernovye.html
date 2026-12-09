@@ -543,54 +543,72 @@ body {
             return;
         }
 
- // Сохранение результатов дочернего калькулятора
-if (data.type === "doka:estimate-save") {
+        // Сохранение результатов дочернего калькулятора
+        if (data.type === "doka:estimate-save") {
 
-    const section = data.section && typeof data.section === "object"
-        ? data.section
-        : {
-            id: data.sectionId,
-            title: data.title || data.sectionTitle,
-            subtitle: data.subtitle || "",
-            items: data.items
-        };
+            // Поддержка двух форматов:
+            // 1. data.section — старый формат;
+            // 2. data.sectionId + data.title + data.items — новый формат.
 
-    if (!Array.isArray(section.items)) {
-        console.error("Некорректный список материалов.");
-        return;
-    }
+            const section = data.section && typeof data.section === "object"
+                ? data.section
+                : {
+                    id: data.sectionId,
+                    title: data.title || data.sectionTitle,
+                    subtitle: data.subtitle || "",
+                    items: data.items
+                };
 
-    const sectionId = String(section.id || "").trim();
-    const sectionTitle = String(section.title || "").trim();
+            if (!Array.isArray(section.items)) {
+                console.error("Некорректный список материалов.");
+                return;
+            }
 
-    if (!/^[a-z0-9_-]+$/i.test(sectionId)) return;
-    if (!sectionTitle || sectionTitle.length > 150) return;
-    if (section.items.length > 200) return;
+            const sectionId = String(section.id || "").trim();
+            const sectionTitle = String(section.title || "").trim();
 
-    if (
-        !window.DOKAEstimate ||
-        typeof window.DOKAEstimate.saveSection !== "function"
-    ) {
-        console.error("DOKAEstimate не загружен.");
-        return;
-    }
+            if (!/^[a-z0-9_-]+$/i.test(sectionId)) return;
+            if (!sectionTitle || sectionTitle.length > 150) return;
+            if (section.items.length > 200) return;
 
-    const saved = window.DOKAEstimate.saveSection({
-        id: sectionId,
-        title: sectionTitle,
-        subtitle: section.subtitle || "",
-        items: section.items
+            if (
+                !window.DOKAEstimate ||
+                typeof window.DOKAEstimate.saveSection !== "function"
+            ) {
+                console.error("DOKAEstimate не загружен.");
+                return;
+            }
+
+            const saved = window.DOKAEstimate.saveSection({
+                id: sectionId,
+                title: sectionTitle,
+                subtitle: section.subtitle || "",
+                items: section.items
+            });
+
+            if (saved) {
+
+                // Обновляем отображение сохранённых разделов
+                if (
+                    typeof window.DOKAEstimate.refresh === "function"
+                ) {
+                    window.DOKAEstimate.refresh();
+                }
+
+            } else {
+                console.error(
+                    "Не удалось сохранить раздел:",
+                    sectionTitle
+                );
+            }
+
+            return;
+        }
+
     });
 
-    if (!saved) {
-        console.error(
-            "Не удалось сохранить раздел:",
-            sectionTitle
-        );
-    }
-}
+})();
 </script>
-
 </body>
 </html>
 
