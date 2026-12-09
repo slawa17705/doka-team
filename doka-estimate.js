@@ -152,23 +152,49 @@
         }).format(value);
     }
 
-    function renderSummary() {
-        const container = document.getElementById("doka-estimate-summary");
-        if (!container) return;
+function renderSummary() {
+    const container = document.getElementById("doka-estimate-summary");
+    if (!container) return;
 
-        const sections = Object.values(getSections());
-        const materials = getAggregated();
+    // Запоминаем состояние блока при обновлении сметы.
+    // При первом отображении блок будет закрыт.
+    const wasOpen = container.querySelector("details.doka-estimate")?.open || false;
 
-        const sectionHTML = sections.length
-            ? sections.map(function (section) {
-                const count = (section.items || []).length;
+    const sections = Object.values(getSections());
+    const materials = getAggregated();
 
+    const totalPositions = sections.reduce(function (sum, section) {
+        return sum + (section.items || []).length;
+    }, 0);
+
+    // Подробные расчёты каждого калькулятора.
+    const sectionHTML = sections.length
+        ? sections.map(function (section) {
+            const items = section.items || [];
+
+            const rows = items.map(function (item) {
                 return `
-                    <div class="doka-estimate-section">
+                    <tr>
+                        <td>
+                            <strong>${escapeHTML(item.name)}</strong>
+                            ${item.specification
+                                ? `<small>${escapeHTML(item.specification)}</small>`
+                                : ""}
+                        </td>
+                        <td>${formatQuantity(item.quantity)}</td>
+                        <td>${escapeHTML(item.unit)}</td>
+                    </tr>
+                `;
+            }).join("");
+
+            return `
+                <div class="doka-estimate-section">
+                    <div class="doka-estimate-section-heading">
                         <div>
                             <strong>${escapeHTML(section.title)}</strong>
-                            <small>${count} позиций</small>
+                            <small>${items.length} позиций</small>
                         </div>
+
                         <button
                             type="button"
                             class="doka-estimate-remove"
@@ -177,213 +203,363 @@
                             Удалить
                         </button>
                     </div>
-                `;
-            }).join("")
-            : `<p class="doka-estimate-empty">Пока нет сохранённых расчётов. Добавьте материалы из любого калькулятора.</p>`;
 
-        const materialsHTML = materials.length
-            ? `
-                <div class="doka-estimate-table-wrap">
-                    <table class="doka-estimate-table">
-                        <thead>
-                            <tr>
-                                <th>Материал</th>
-                                <th>Количество</th>
-                                <th>Ед.</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            ${materials.map(function (item) {
-                                return `
-                                    <tr>
-                                        <td>
-                                            <strong>${escapeHTML(item.name)}</strong>
-                                            ${item.specification
-                                                ? `<small>${escapeHTML(item.specification)}</small>`
-                                                : ""}
-                                            <small>${escapeHTML(item.category)}</small>
-                                        </td>
-                                        <td>${formatQuantity(item.quantity)}</td>
-                                        <td>${escapeHTML(item.unit)}</td>
-                                    </tr>
-                                `;
-                            }).join("")}
-                        </tbody>
-                    </table>
-                </div>
-            `
-            : "";
-
-        container.innerHTML = `
-            <section class="doka-estimate">
-                <div class="doka-estimate-heading">
-                    <div>
-                        <h2>Общая смета черновых материалов</h2>
-                        <p>Сводный список материалов из всех калькуляторов</p>
+                    <div class="doka-estimate-table-wrap">
+                        <table class="doka-estimate-table">
+                            <thead>
+                                <tr>
+                                    <th>Материал</th>
+                                    <th>Количество</th>
+                                    <th>Ед.</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${rows}
+                            </tbody>
+                        </table>
                     </div>
-                    <button type="button" class="doka-estimate-clear">
+                </div>
+            `;
+        }).join("")
+        : `
+            <p class="doka-estimate-empty">
+                Пока нет сохранённых расчётов. Добавьте материалы из любого калькулятора.
+            </p>
+        `;
+
+    // Общий объединённый список материалов.
+    const materialsHTML = materials.length
+        ? `
+            <div class="doka-estimate-table-wrap">
+                <table class="doka-estimate-table">
+                    <thead>
+                        <tr>
+                            <th>Материал</th>
+                            <th>Количество</th>
+                            <th>Ед.</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${materials.map(function (item) {
+                            return `
+                                <tr>
+                                    <td>
+                                        <strong>${escapeHTML(item.name)}</strong>
+                                        ${item.specification
+                                            ? `<small>${escapeHTML(item.specification)}</small>`
+                                            : ""}
+                                        <small>${escapeHTML(item.category)}</small>
+                                    </td>
+                                    <td>${formatQuantity(item.quantity)}</td>
+                                    <td>${escapeHTML(item.unit)}</td>
+                                </tr>
+                            `;
+                        }).join("")}
+                    </tbody>
+                </table>
+            </div>
+        `
+        : `
+            <p class="doka-estimate-empty">
+                Список материалов появится после сохранения первого расчёта.
+            </p>
+        `;
+
+    container.innerHTML = `
+        <details class="doka-estimate" ${wasOpen ? "open" : ""}>
+
+            <summary class="doka-estimate-summary">
+                <div class="doka-estimate-summary-text">
+                    <h2>Общая смета черновых материалов</h2>
+                    <p>
+                        ${sections.length} разделов ·
+                        ${totalPositions} позиций в расчётах ·
+                        ${materials.length} материалов в сводном списке
+                    </p>
+                </div>
+
+                <span class="doka-estimate-toggle" aria-hidden="true"></span>
+            </summary>
+
+            <div class="doka-estimate-content">
+
+                <div class="doka-estimate-heading">
+                    <p>Сводный список материалов из всех калькуляторов</p>
+
+                    <button
+                        type="button"
+                        class="doka-estimate-clear">
                         Очистить смету
                     </button>
                 </div>
 
-                <div class="doka-estimate-subheading">Расчёты по разделам</div>
+                <div class="doka-estimate-subheading">
+                    Расчёты по разделам
+                </div>
+
                 <div class="doka-estimate-sections">
                     ${sectionHTML}
                 </div>
 
-                <div class="doka-estimate-subheading">Общий список материалов</div>
+                <div class="doka-estimate-subheading">
+                    Общий список материалов
+                </div>
+
                 ${materialsHTML}
 
-                ${!materials.length
-                    ? `<p class="doka-estimate-empty">Список материалов появится после сохранения первого расчёта.</p>`
-                    : ""}
-            </section>
-        `;
+            </div>
+        </details>
+    `;
 
-        addStyles();
-    }
+    addStyles();
+}
 
-    function addStyles() {
-        if (document.getElementById("doka-estimate-styles")) return;
 
-        const style = document.createElement("style");
-        style.id = "doka-estimate-styles";
+function addStyles() {
+    if (document.getElementById("doka-estimate-styles")) return;
 
-        style.textContent = `
-            .doka-estimate {
-                margin: 35px auto;
-                padding: 25px;
-                max-width: 1100px;
-                color: #fff;
-                background: #171717;
-                border: 1px solid rgba(201, 164, 92, .35);
-                border-radius: 12px;
+    const style = document.createElement("style");
+    style.id = "doka-estimate-styles";
+
+    style.textContent = `
+        .doka-estimate {
+            margin: 35px auto;
+            max-width: 1100px;
+            color: #fff;
+            background: #171717;
+            border: 1px solid rgba(201, 164, 92, .4);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        /* Заголовок закрытой сметы */
+
+        .doka-estimate-summary {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            padding: 22px 25px;
+            cursor: pointer;
+            list-style: none;
+            transition: background .2s ease;
+        }
+
+        .doka-estimate-summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .doka-estimate-summary:hover {
+            background: rgba(214, 179, 106, .06);
+        }
+
+        .doka-estimate-summary-text h2 {
+            margin: 0 0 8px;
+            color: #d6b36a;
+            font-size: 22px;
+        }
+
+        .doka-estimate-summary-text p {
+            margin: 0;
+            color: #aaa;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        /* Стрелка раскрытия */
+
+        .doka-estimate-toggle {
+            flex: 0 0 12px;
+            width: 12px;
+            height: 12px;
+            border-right: 2px solid #d6b36a;
+            border-bottom: 2px solid #d6b36a;
+            transform: rotate(45deg);
+            transition: transform .2s ease;
+            margin: -6px 5px 0 0;
+        }
+
+        .doka-estimate[open] .doka-estimate-toggle {
+            transform: rotate(225deg);
+            margin-top: 6px;
+        }
+
+        /* Внутреннее содержимое */
+
+        .doka-estimate-content {
+            padding: 0 25px 25px;
+            border-top: 1px solid rgba(201, 164, 92, .2);
+        }
+
+        .doka-estimate-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            padding: 18px 0;
+        }
+
+        .doka-estimate-heading p {
+            margin: 0;
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        .doka-estimate-subheading {
+            margin: 22px 0 12px;
+            padding-bottom: 9px;
+            color: #d6b36a;
+            font-size: 17px;
+            font-weight: 600;
+            border-bottom: 1px solid rgba(214, 179, 106, .2);
+        }
+
+        /* Разделы расчётов */
+
+        .doka-estimate-sections {
+            display: grid;
+            gap: 12px;
+        }
+
+        .doka-estimate-section {
+            padding: 15px;
+            background: #202020;
+            border: 1px solid #383838;
+            border-radius: 8px;
+        }
+
+        .doka-estimate-section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 12px;
+        }
+
+        .doka-estimate-section-heading strong,
+        .doka-estimate-section-heading small {
+            display: block;
+        }
+
+        .doka-estimate-section-heading strong {
+            color: #fff;
+            font-size: 15px;
+        }
+
+        .doka-estimate-section-heading small {
+            margin-top: 5px;
+            color: #999;
+            font-size: 12px;
+        }
+
+        /* Кнопки */
+
+        .doka-estimate button {
+            flex-shrink: 0;
+            padding: 9px 13px;
+            color: #d6b36a;
+            background: transparent;
+            border: 1px solid #8e713d;
+            border-radius: 5px;
+            cursor: pointer;
+            font: inherit;
+            font-size: 13px;
+            transition: background .2s ease;
+        }
+
+        .doka-estimate button:hover {
+            background: rgba(214, 179, 106, .12);
+        }
+
+        /* Таблицы */
+
+        .doka-estimate-table-wrap {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .doka-estimate-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        .doka-estimate-table th,
+        .doka-estimate-table td {
+            padding: 12px 10px;
+            text-align: left;
+            border-bottom: 1px solid #383838;
+        }
+
+        .doka-estimate-table th {
+            color: #d6b36a;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .doka-estimate-table td {
+            color: #eee;
+        }
+
+        .doka-estimate-table td small {
+            display: block;
+            margin-top: 4px;
+            color: #999;
+            font-size: 12px;
+        }
+
+        /* Пустая смета */
+
+        .doka-estimate-empty {
+            padding: 15px;
+            color: #999;
+            background: #222;
+            border-radius: 7px;
+            line-height: 1.6;
+        }
+
+        /* Мобильная версия */
+
+        @media (max-width: 600px) {
+            .doka-estimate-summary {
+                padding: 17px;
             }
 
-            .doka-estimate-heading {
-                display: flex;
-                justify-content: space-between;
-                align-items: flex-start;
-                gap: 20px;
-                flex-wrap: wrap;
-                margin-bottom: 25px;
+            .doka-estimate-summary-text h2 {
+                font-size: 18px;
             }
 
-            .doka-estimate-heading h2 {
-                margin: 0 0 8px;
-                color: #d6b36a;
-                font-size: 24px;
-            }
-
-            .doka-estimate-heading p {
-                margin: 0;
-                color: #aaa;
-                font-size: 14px;
-            }
-
-            .doka-estimate-subheading {
-                margin: 25px 0 12px;
-                color: #d6b36a;
-                font-size: 17px;
-                font-weight: 600;
-            }
-
-            .doka-estimate-sections {
-                display: grid;
-                gap: 8px;
-            }
-
-            .doka-estimate-section {
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                gap: 15px;
-                padding: 12px 15px;
-                background: #222;
-                border: 1px solid #383838;
-                border-radius: 7px;
-            }
-
-            .doka-estimate-section strong,
-            .doka-estimate-section small {
-                display: block;
-            }
-
-            .doka-estimate-section small {
-                margin-top: 4px;
-                color: #999;
+            .doka-estimate-summary-text p {
                 font-size: 12px;
             }
 
-            .doka-estimate button {
-                padding: 9px 13px;
-                color: #d6b36a;
-                background: transparent;
-                border: 1px solid #8e713d;
-                border-radius: 5px;
-                cursor: pointer;
-                font: inherit;
+            .doka-estimate-content {
+                padding: 0 15px 18px;
+            }
+
+            .doka-estimate-section {
+                padding: 11px;
+            }
+
+            .doka-estimate-section-heading strong {
                 font-size: 13px;
             }
 
-            .doka-estimate button:hover {
-                background: rgba(214, 179, 106, .12);
-            }
-
-            .doka-estimate-table-wrap {
-                overflow-x: auto;
-            }
-
             .doka-estimate-table {
-                width: 100%;
-                border-collapse: collapse;
-                font-size: 14px;
+                font-size: 12px;
+                min-width: 420px;
             }
 
             .doka-estimate-table th,
             .doka-estimate-table td {
-                padding: 13px 10px;
-                text-align: left;
-                border-bottom: 1px solid #383838;
+                padding: 10px 7px;
             }
+        }
+    `;
 
-            .doka-estimate-table th {
-                color: #d6b36a;
-                font-weight: 600;
-            }
-
-            .doka-estimate-table td small {
-                display: block;
-                margin-top: 4px;
-                color: #999;
-                font-size: 12px;
-            }
-
-            .doka-estimate-empty {
-                padding: 15px;
-                color: #999;
-                background: #222;
-                border-radius: 7px;
-                line-height: 1.6;
-            }
-
-            @media (max-width: 600px) {
-                .doka-estimate {
-                    padding: 16px;
-                }
-
-                .doka-estimate-heading h2 {
-                    font-size: 20px;
-                }
-
-                .doka-estimate-table {
-                    font-size: 13px;
-                }
-            }
-        `;
-
-        document.head.appendChild(style);
-    }
+    document.head.appendChild(style);
+}
 
     function refresh() {
         renderSummary();
