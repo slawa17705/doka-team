@@ -47,6 +47,16 @@ body{
     line-height:1.6;
     margin-bottom:25px;
 }
+.rc-home-link{
+    display:inline-block;
+    margin:0 0 18px;
+    color:#e5c158;
+    font-size:13px;
+    font-weight:600;
+    text-decoration:underline;
+    text-underline-offset:4px;
+}
+.rc-home-link:hover{color:#fff}
 .rc-section{
     margin:25px 0;
     padding:22px;
@@ -336,6 +346,8 @@ body{
     <h1 class="rc-title">Калькулятор штукатурки стен</h1>
     <div class="rc-divider"></div>
 
+    <a class="rc-home-link" href="https://doka-team.ru/">← На главную DOKA-TEAM</a>
+
     <p class="rc-description">
         Рассчитайте площадь стен в каждом помещении, количество штукатурной смеси,
         грунтовки Ceresit CT 17, маяков и армирующей сетки.
@@ -532,14 +544,15 @@ body{
         </div>
 
         <div class="rc-total-line">
-            <span>Стоимость материалов по указанным ценам</span>
+            <span>Стоимость материалов по наиболее выгодным предложениям</span>
             <strong id="rcGrandTotal">0 ₽</strong>
         </div>
 
         <div class="rc-result-note">
-            Итог рассчитывается по ценам, указанным в карточках товаров.
-            Неуказанные цены в сумму не входят. Стоимость и наличие в магазинах
-            могут меняться в зависимости от региона.
+            Для каждой позиции в общий итог берётся одна минимальная известная цена,
+            а не сумма цен двух магазинов. Поэтому разные материалы могут быть
+            рассчитаны по предложениям разных магазинов. Неуказанные цены в сумму
+            не входят. Стоимость и наличие зависят от региона.
         </div>
 
         <div class="rc-save-area">
@@ -954,6 +967,28 @@ body{
         calculateGrandTotal(data);
     }
 
+    function getOfferPrice(key,index){
+        const offer = PRODUCTS[key].offers[index];
+        const enteredPrice = getPrice(key,index);
+        return enteredPrice > 0 ? enteredPrice : Number(offer.price) || 0;
+    }
+
+    function getBestOffer(key){
+        const offers = PRODUCTS[key].offers.map((offer,index)=>({
+            ...offer,
+            price:getOfferPrice(key,index)
+        }));
+
+        const pricedOffers = offers.filter(offer=>offer.price > 0);
+        if(pricedOffers.length){
+            return pricedOffers.reduce((best,offer)=>
+                offer.price < best.price ? offer : best
+            );
+        }
+
+        return offers[0] || null;
+    }
+
     function calculateGrandTotal(data){
         let total = 0;
 
@@ -961,34 +996,26 @@ body{
         const isRotband = !plasterBrand || plasterBrand.includes('knauf') || plasterBrand.includes('ротбанд');
 
         if(isRotband){
-            PRODUCTS.plaster.offers.forEach((offer,index)=>{
-                const price = getPrice('plaster',index) || offer.price;
-                if(price) total += price * data.plasterBags;
-            });
+            const offer = getBestOffer('plaster');
+            if(offer && offer.price > 0) total += offer.price * data.plasterBags;
         }else{
             const price = parseFloat($('rcCustomPlasterPrice')?.value)||0;
             total += price * data.plasterBags;
         }
 
         if(data.primerEnabled){
-            PRODUCTS.primer.offers.forEach((offer,index)=>{
-                const price = getPrice('primer',index) || offer.price;
-                if(price) total += price * data.primerPacks;
-            });
+            const offer = getBestOffer('primer');
+            if(offer && offer.price > 0) total += offer.price * data.primerPacks;
         }
 
         if(data.beaconEnabled){
-            PRODUCTS.beacon.offers.forEach((offer,index)=>{
-                const price = getPrice('beacon',index) || offer.price;
-                if(price) total += price * data.beaconPieces;
-            });
+            const offer = getBestOffer('beacon');
+            if(offer && offer.price > 0) total += offer.price * data.beaconPieces;
         }
 
         if(data.meshEnabled){
-            PRODUCTS.mesh.offers.forEach((offer,index)=>{
-                const price = getPrice('mesh',index);
-                if(price) total += price * data.meshRolls;
-            });
+            const offer = getBestOffer('mesh');
+            if(offer && offer.price > 0) total += offer.price * data.meshRolls;
         }
 
         $('rcGrandTotal').textContent = money(total);
@@ -1008,51 +1035,51 @@ body{
         const plasterBrand = $('rcPlasterBrand').value.trim().toLowerCase();
         const isRotband = !plasterBrand || plasterBrand.includes('knauf') || plasterBrand.includes('ротбанд');
 
-        function addItem(key,quantity,unit){
+        function addItem(key,quantity,unit,category){
             if(quantity<=0) return;
 
             const product = PRODUCTS[key];
+            const offer = getBestOffer(key);
+            if(!offer) return;
 
-            product.offers.forEach((offer,index)=>{
-                const price = getPrice(key,index) || offer.price;
-                items.push({
-                    name:product.name,
-                    productName:product.name,
-                    quantity:quantity,
-                    unit:unit,
-                    pack:product.pack,
-                    price:price,
-                    total:price*quantity,
-                    store:offer.store,
-                    url:offer.url,
-                    image:product.image || '',
-                    specification:product.pack
-                });
+            items.push({
+                name:product.name,
+                quantity:quantity,
+                unit:unit,
+                category:category,
+                pack:product.pack,
+                specification:product.pack,
+                image:product.image || '',
+                url:offer.url || '',
+                store:offer.store || ''
             });
         }
 
         if(isRotband){
-            addItem('plaster',data.plasterBags,'меш.');
+            addItem('plaster',data.plasterBags,'меш.','Штукатурные материалы');
         }else{
-            const price = parseFloat($('rcCustomPlasterPrice')?.value)||0;
             items.push({
                 name:$('rcPlasterBrand').value || 'Штукатурная смесь',
-                productName:$('rcPlasterBrand').value || 'Штукатурная смесь',
                 quantity:data.plasterBags,
                 unit:'меш.',
+                category:'Штукатурные материалы',
                 pack:data.bagWeight+' кг',
-                price,
-                total:price*data.plasterBags,
-                store:'Ручная цена',
-                url:'',
+                specification:'Расход смеси: '+fmt(data.plasterKg)+' кг',
                 image:'',
-                specification:'Расход смеси: '+fmt(data.plasterKg)+' кг'
+                url:'',
+                store:''
             });
         }
 
-        if(data.primerEnabled) addItem('primer',data.primerPacks,'кан.');
-        if(data.beaconEnabled) addItem('beacon',data.beaconPieces,'шт.');
-        if(data.meshEnabled) addItem('mesh',data.meshRolls,'рул.');
+        if(data.primerEnabled){
+            addItem('primer',data.primerPacks,'кан.','Грунтовка');
+        }
+        if(data.beaconEnabled){
+            addItem('beacon',data.beaconPieces,'шт.','Штукатурные материалы');
+        }
+        if(data.meshEnabled){
+            addItem('mesh',data.meshRolls,'рул.','Армирование');
+        }
 
         return items;
     }
@@ -1066,33 +1093,17 @@ body{
         const data = lastCalculation;
         const payload = {
             type:'doka:estimate-save',
-            sectionId:'plaster',
-            title:'Штукатурка стен',
-            sectionTitle:'Штукатурка стен',
-            items:collectItems(data),
-            measurements:{
-                rooms:data.rooms,
-                floor:data.floor,
-                perimeter:data.perimeter,
-                wall:data.wall,
-                plasterKg:data.plasterKg,
-                plasterBags:data.plasterBags,
-                primerLitres:data.primerLitres,
-                primerPacks:data.primerPacks,
-                beaconPieces:data.beaconPieces,
-                meshArea:data.meshArea,
-                meshRolls:data.meshRolls
-            },
-            savedAt:new Date().toISOString()
+            section:{
+                id:'plaster',
+                title:'Штукатурка стен',
+                items:collectItems(data),
+                savedAt:new Date().toISOString()
+            }
         };
 
-        try{
-            sessionStorage.setItem('doka-plaster-calculation',JSON.stringify(payload));
-        }catch(error){}
+        window.parent.postMessage(payload,window.location.origin);
 
-        window.parent.postMessage(payload,'*');
-
-        $('rcSaveStatus').textContent = 'Расчёт сохранён.';
+        $('rcSaveStatus').textContent = 'Расчёт отправлен в общую смету.';
     }
 
     $('rcAddRoom').addEventListener('click',createRoom);
