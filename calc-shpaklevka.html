@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -6,435 +7,121 @@
 <meta name="theme-color" content="#17191d">
 
 <title>Калькулятор шпаклёвки — DOKA-TEAM</title>
-<meta name="description" content="Расчёт стартовой и финишной шпаклёвки, грунтовки и абразивных материалов для ремонта стен и потолков.">
+<meta name="description" content="Расчёт количества и стоимости стартовой и финишной шпаклёвки, грунтовки и абразивных материалов.">
 
 <style>
 #doka-putty {
-    --gold: #c5a45e;
-    --gold-light: #dfc17d;
-    --bg: #17191d;
-    --panel: #202329;
-    --panel2: #272b32;
-    --text: #f2f2f2;
-    --muted: #aeb3bd;
-    --border: rgba(255,255,255,.12);
-
-    background: var(--bg);
-    color: var(--text);
-    padding: 28px 16px 50px;
-    font-family: inherit;
-    line-height: 1.55;
+    --gold:#c5a45e;
+    --gold-light:#dfc17d;
+    --bg:#17191d;
+    --panel:#202329;
+    --panel2:#272b32;
+    --text:#f2f2f2;
+    --muted:#aeb3bd;
+    --border:rgba(255,255,255,.12);
+    background:var(--bg);
+    color:var(--text);
+    padding:28px 16px 50px;
+    font-family:inherit;
+    line-height:1.55;
 }
-
-#doka-putty *,
-#doka-putty *::before,
-#doka-putty *::after {
-    box-sizing: border-box;
+#doka-putty *,#doka-putty *::before,#doka-putty *::after{box-sizing:border-box}
+#doka-putty .container{max-width:1080px;width:100%;margin:0 auto}
+#doka-putty h1{font-size:clamp(26px,4vw,36px);line-height:1.2;margin:0 0 12px}
+#doka-putty h2{color:var(--gold-light);font-size:clamp(19px,3vw,24px);margin:0 0 12px}
+#doka-putty h3{font-size:17px;margin:0 0 10px}
+#doka-putty p{margin-top:0}
+#doka-putty .intro{color:var(--muted);max-width:850px}
+#doka-putty .gold-line{width:74px;height:2px;background:var(--gold);margin:18px 0 25px}
+#doka-putty .panel{background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:22px;margin-bottom:19px}
+#doka-putty .panel-head{margin-bottom:18px}
+#doka-putty .panel-head p{color:var(--muted);font-size:13px;margin:4px 0 0}
+#doka-putty .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+#doka-putty .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+#doka-putty .field{min-width:0}
+#doka-putty .field label{display:block;color:var(--muted);font-size:13px;margin-bottom:6px}
+#doka-putty input,#doka-putty select{
+    width:100%;min-height:44px;padding:10px 12px;color:var(--text);
+    background:#17191d;border:1px solid var(--border);border-radius:8px;
+    font:inherit;outline:none;
 }
-
-#doka-putty .container {
-    max-width: 1080px;
-    width: 100%;
-    margin: 0 auto;
+#doka-putty input:focus,#doka-putty select:focus{border-color:var(--gold);box-shadow:0 0 0 2px rgba(197,164,94,.12)}
+#doka-putty .field small{display:block;color:var(--muted);font-size:11px;margin-top:5px}
+#doka-putty .hint{padding:13px 15px;border-left:3px solid var(--gold);background:rgba(197,164,94,.08);border-radius:0 8px 8px 0;color:var(--muted);font-size:13px;margin-top:16px}
+#doka-putty .check-row{display:flex;flex-wrap:wrap;gap:12px 20px;margin-top:15px}
+#doka-putty .check{display:inline-flex;align-items:center;gap:8px;font-size:13px;cursor:pointer}
+#doka-putty .check input{width:17px;height:17px;min-height:auto;accent-color:var(--gold)}
+#doka-putty .btn{
+    display:inline-flex;justify-content:center;align-items:center;min-height:43px;
+    padding:10px 18px;border:1px solid var(--gold);border-radius:8px;
+    background:var(--gold);color:#17191d;font:inherit;font-size:14px;
+    font-weight:700;cursor:pointer;transition:.2s ease;
 }
-
-#doka-putty h1 {
-    font-size: clamp(26px,4vw,36px);
-    line-height: 1.2;
-    margin: 0 0 12px;
+#doka-putty .btn:hover{background:var(--gold-light);border-color:var(--gold-light)}
+#doka-putty .btn-secondary{background:transparent;color:var(--gold-light)}
+#doka-putty .btn-secondary:hover{color:#17191d}
+#doka-putty .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+#doka-putty .result{border:1px solid rgba(197,164,94,.45);background:linear-gradient(145deg,#24262b,#1d2025)}
+#doka-putty .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+#doka-putty .stat{background:rgba(255,255,255,.045);border:1px solid var(--border);border-radius:9px;padding:14px}
+#doka-putty .stat span{display:block;color:var(--muted);font-size:12px}
+#doka-putty .stat strong{display:block;color:var(--gold-light);font-size:23px;margin-top:4px}
+#doka-putty .table-wrap{overflow-x:auto;width:100%;margin-top:15px}
+#doka-putty table{width:100%;min-width:790px;border-collapse:collapse;font-size:13px}
+#doka-putty th,#doka-putty td{padding:11px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+#doka-putty th{color:var(--muted);font-weight:600}
+#doka-putty td strong{color:var(--gold-light)}
+#doka-putty .products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:18px}
+#doka-putty .product{min-width:0;overflow:hidden;border:1px solid var(--border);border-radius:11px;background:var(--panel2)}
+#doka-putty .product-content{padding:16px}
+#doka-putty .product h3{color:var(--gold-light);margin-bottom:7px}
+#doka-putty .product p{color:var(--muted);font-size:12px;margin-bottom:12px}
+#doka-putty .product-links{display:flex;flex-wrap:wrap;gap:9px 16px}
+#doka-putty .product-links a{color:var(--gold-light);font-size:13px;text-decoration:underline;text-underline-offset:3px}
+#doka-putty .product-links a:hover{color:#fff}
+#doka-putty .product-choice{margin-top:13px}
+#doka-putty .product-choice label{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}
+#doka-putty .product-choice select{min-height:38px;font-size:12px}
+#doka-putty .product-choice input{min-height:38px;font-size:13px}
+#doka-putty .price-field{margin-top:12px}
+#doka-putty .price-field label{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}
+#doka-putty .price-field input{max-width:220px}
+#doka-putty .error{display:none;padding:12px 14px;margin:14px 0;color:#f0b0b0;background:rgba(214,107,107,.1);border:1px solid rgba(214,107,107,.35);border-radius:8px;font-size:13px}
+#doka-putty .muted{color:var(--muted);font-size:12px}
+#doka-putty .footer-note{color:var(--muted);font-size:12px;margin-top:18px}
+#doka-putty .total-cost{color:var(--gold-light);font-size:25px;font-weight:800}
+@media(max-width:700px){
+    #doka-putty{padding:20px 12px 38px}
+    #doka-putty .panel{padding:17px 14px}
+    #doka-putty .grid,#doka-putty .grid-3,#doka-putty .products{grid-template-columns:1fr}
+    #doka-putty .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+    #doka-putty .actions .btn{width:100%}
 }
-
-#doka-putty h2 {
-    color: var(--gold-light);
-    font-size: clamp(19px,3vw,24px);
-    margin: 0 0 12px;
+@media(max-width:420px){
+    #doka-putty .stats{grid-template-columns:1fr}
 }
-
-#doka-putty h3 {
-    font-size: 17px;
-    margin: 0 0 10px;
-}
-
-#doka-putty p {
-    margin-top: 0;
-}
-
-#doka-putty .intro {
-    color: var(--muted);
-    max-width: 850px;
-}
-
-#doka-putty .gold-line {
-    width: 74px;
-    height: 2px;
-    background: var(--gold);
-    margin: 18px 0 25px;
-}
-
-#doka-putty .panel {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 13px;
-    padding: 22px;
-    margin-bottom: 19px;
-}
-
-#doka-putty .panel-head {
-    margin-bottom: 18px;
-}
-
-#doka-putty .panel-head p {
-    color: var(--muted);
-    font-size: 13px;
-    margin: 4px 0 0;
-}
-
-#doka-putty .grid {
-    display: grid;
-    grid-template-columns: repeat(2,minmax(0,1fr));
-    gap: 15px;
-}
-
-#doka-putty .grid-3 {
-    display: grid;
-    grid-template-columns: repeat(3,minmax(0,1fr));
-    gap: 15px;
-}
-
-#doka-putty .field {
-    min-width: 0;
-}
-
-#doka-putty .field label {
-    display: block;
-    color: var(--muted);
-    font-size: 13px;
-    margin-bottom: 6px;
-}
-
-#doka-putty input,
-#doka-putty select {
-    width: 100%;
-    min-height: 44px;
-    padding: 10px 12px;
-    color: var(--text);
-    background: #17191d;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    font: inherit;
-    outline: none;
-}
-
-#doka-putty input:focus,
-#doka-putty select:focus {
-    border-color: var(--gold);
-    box-shadow: 0 0 0 2px rgba(197,164,94,.12);
-}
-
-#doka-putty .field small {
-    display: block;
-    color: var(--muted);
-    font-size: 11px;
-    margin-top: 5px;
-}
-
-#doka-putty .hint {
-    padding: 13px 15px;
-    border-left: 3px solid var(--gold);
-    background: rgba(197,164,94,.08);
-    border-radius: 0 8px 8px 0;
-    color: var(--muted);
-    font-size: 13px;
-    margin-top: 16px;
-}
-
-#doka-putty .check-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px 20px;
-    margin-top: 15px;
-}
-
-#doka-putty .check {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 13px;
-    cursor: pointer;
-}
-
-#doka-putty .check input {
-    width: 17px;
-    height: 17px;
-    min-height: auto;
-    accent-color: var(--gold);
-}
-
-#doka-putty .btn {
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 43px;
-    padding: 10px 18px;
-    border: 1px solid var(--gold);
-    border-radius: 8px;
-    background: var(--gold);
-    color: #17191d;
-    font: inherit;
-    font-size: 14px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: .2s ease;
-}
-
-#doka-putty .btn:hover {
-    background: var(--gold-light);
-    border-color: var(--gold-light);
-}
-
-#doka-putty .btn-secondary {
-    background: transparent;
-    color: var(--gold-light);
-}
-
-#doka-putty .btn-secondary:hover {
-    color: #17191d;
-}
-
-#doka-putty .actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 18px;
-}
-
-#doka-putty .result {
-    border: 1px solid rgba(197,164,94,.45);
-    background: linear-gradient(145deg,#24262b,#1d2025);
-}
-
-#doka-putty .stats {
-    display: grid;
-    grid-template-columns: repeat(3,minmax(0,1fr));
-    gap: 12px;
-    margin: 18px 0;
-}
-
-#doka-putty .stat {
-    background: rgba(255,255,255,.045);
-    border: 1px solid var(--border);
-    border-radius: 9px;
-    padding: 14px;
-}
-
-#doka-putty .stat span {
-    display: block;
-    color: var(--muted);
-    font-size: 12px;
-}
-
-#doka-putty .stat strong {
-    display: block;
-    color: var(--gold-light);
-    font-size: 23px;
-    margin-top: 4px;
-}
-
-#doka-putty .table-wrap {
-    overflow-x: auto;
-    width: 100%;
-    margin-top: 15px;
-}
-
-#doka-putty table {
-    width: 100%;
-    min-width: 590px;
-    border-collapse: collapse;
-    font-size: 13px;
-}
-
-#doka-putty th,
-#doka-putty td {
-    padding: 11px 10px;
-    border-bottom: 1px solid var(--border);
-    text-align: left;
-    vertical-align: top;
-}
-
-#doka-putty th {
-    color: var(--muted);
-    font-weight: 600;
-}
-
-#doka-putty td strong {
-    color: var(--gold-light);
-}
-
-#doka-putty .products {
-    display: grid;
-    grid-template-columns: repeat(2,minmax(0,1fr));
-    gap: 15px;
-    margin-top: 18px;
-}
-
-#doka-putty .product {
-    min-width: 0;
-    overflow: hidden;
-    border: 1px solid var(--border);
-    border-radius: 11px;
-    background: var(--panel2);
-}
-
-#doka-putty .product-content {
-    padding: 16px;
-}
-
-#doka-putty .product h3 {
-    color: var(--gold-light);
-    margin-bottom: 7px;
-}
-
-#doka-putty .product p {
-    color: var(--muted);
-    font-size: 12px;
-    margin-bottom: 12px;
-}
-
-#doka-putty .product-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 9px 16px;
-}
-
-#doka-putty .product-links a {
-    color: var(--gold-light);
-    font-size: 13px;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-}
-
-#doka-putty .product-links a:hover {
-    color: #fff;
-}
-
-#doka-putty .product-choice {
-    margin-top: 13px;
-}
-
-#doka-putty .product-choice label {
-    display: block;
-    color: var(--muted);
-    font-size: 11px;
-    margin-bottom: 5px;
-}
-
-#doka-putty .product-choice select {
-    min-height: 38px;
-    font-size: 12px;
-}
-
-#doka-putty .error {
-    display: none;
-    padding: 12px 14px;
-    margin: 14px 0;
-    color: #f0b0b0;
-    background: rgba(214,107,107,.1);
-    border: 1px solid rgba(214,107,107,.35);
-    border-radius: 8px;
-    font-size: 13px;
-}
-
-#doka-putty .muted {
-    color: var(--muted);
-    font-size: 12px;
-}
-
-#doka-putty .footer-note {
-    color: var(--muted);
-    font-size: 12px;
-    margin-top: 18px;
-}
-
-@media(max-width:700px) {
-    #doka-putty {
-        padding: 20px 12px 38px;
-    }
-
-    #doka-putty .panel {
-        padding: 17px 14px;
-    }
-
-    #doka-putty .grid,
-    #doka-putty .grid-3,
-    #doka-putty .products {
-        grid-template-columns: 1fr;
-    }
-
-    #doka-putty .stats {
-        grid-template-columns: 1fr;
-    }
-
-    #doka-putty .actions .btn {
-        width: 100%;
-    }
-}
-
-@media print {
-    body {
-        background: #fff !important;
-    }
-
-    #doka-putty {
-        background: #fff !important;
-        color: #111 !important;
-        padding: 0 !important;
-    }
-
-    #doka-putty .panel,
-    #doka-putty .product {
-        background: #fff !important;
-        color: #111 !important;
-        border: 1px solid #ccc !important;
-        break-inside: avoid;
-    }
-
-    #doka-putty .muted,
-    #doka-putty .footer-note,
-    #doka-putty .field label,
-    #doka-putty .stat span,
-    #doka-putty .product p {
-        color: #555 !important;
-    }
-
-    #doka-putty .actions,
-    #doka-putty .no-print {
-        display: none !important;
-    }
-
-    #doka-putty td strong,
-    #doka-putty h2,
-    #doka-putty .product h3,
-    #doka-putty .stat strong {
-        color: #111 !important;
-    }
+@media print{
+    body{background:#fff!important}
+    #doka-putty{background:#fff!important;color:#111!important;padding:0!important}
+    #doka-putty .panel,#doka-putty .product{background:#fff!important;color:#111!important;border:1px solid #ccc!important;break-inside:avoid}
+    #doka-putty .muted,#doka-putty .footer-note,#doka-putty .field label,#doka-putty .stat span,#doka-putty .product p{color:#555!important}
+    #doka-putty .actions,#doka-putty .no-print{display:none!important}
+    #doka-putty td strong,#doka-putty h2,#doka-putty .product h3,#doka-putty .stat strong,#doka-putty .total-cost{color:#111!important}
 }
 </style>
 </head>
 
 <body>
-
 <main id="doka-putty">
 <div class="container">
 
 <header>
     <h1>Калькулятор шпаклёвки</h1>
-
     <p class="intro">
-        Рассчитайте количество стартовой и финишной шпаклёвки,
+        Рассчитайте количество и стоимость стартовой и финишной шпаклёвки,
         грунтовки и абразивных материалов для подготовки стен и потолков
         под покраску или обои.
     </p>
-
     <div class="gold-line"></div>
 </header>
 
@@ -443,31 +130,26 @@
         <h2>1. Площадь поверхностей</h2>
         <p>Укажите фактическую площадь стен и потолков после штукатурных работ.</p>
     </div>
-
     <div class="grid">
         <div class="field">
             <label for="puttyWalls">Площадь стен, м²</label>
             <input id="puttyWalls" type="number" min="0" step="0.1" value="60">
         </div>
-
         <div class="field">
             <label for="puttyCeiling">Площадь потолка, м²</label>
             <input id="puttyCeiling" type="number" min="0" step="0.1" value="0">
         </div>
-
         <div class="field">
             <label for="puttyOpenings">Площадь проёмов для вычета, м²</label>
             <input id="puttyOpenings" type="number" min="0" step="0.1" value="0">
             <small>Двери и окна. Вычитаются из площади стен.</small>
         </div>
-
         <div class="field">
             <label for="puttyExtra">Дополнительная площадь, м²</label>
             <input id="puttyExtra" type="number" min="0" step="0.1" value="0">
             <small>Например, откосы и дополнительные участки.</small>
         </div>
     </div>
-
     <div class="hint">
         Если площадь стен уже указана за вычетом окон и дверей,
         оставьте поле проёмов равным нулю. Не вычитайте проёмы повторно.
@@ -479,30 +161,25 @@
         <h2>2. Стартовая шпаклёвка</h2>
         <p>Для первичного выравнивания поверхности и устранения небольших дефектов.</p>
     </div>
-
     <div class="grid">
         <div class="field">
             <label for="startConsumption">Расход, кг/м² на 1 мм слоя</label>
             <input id="startConsumption" type="number" min="0.1" max="5" step="0.05" value="1.0">
             <small>Уточняется по технической карте выбранной смеси.</small>
         </div>
-
         <div class="field">
             <label for="startThickness">Средняя толщина стартового слоя, мм</label>
             <input id="startThickness" type="number" min="0" max="10" step="0.1" value="1">
         </div>
-
         <div class="field">
             <label for="startBag">Фасовка, кг</label>
             <input id="startBag" type="number" min="1" max="50" step="1" value="20">
         </div>
-
         <div class="field">
             <label for="startReserve">Резерв, %</label>
             <input id="startReserve" type="number" min="0" max="30" step="1" value="7">
         </div>
     </div>
-
     <div class="hint">
         Стартовая шпаклёвка не предназначена для исправления значительных
         перепадов геометрии стен. При больших неровностях сначала требуется
@@ -515,19 +192,16 @@
         <h2>3. Финишная шпаклёвка</h2>
         <p>Тонкое выравнивание поверхности перед окраской или оклейкой обоями.</p>
     </div>
-
     <div class="grid">
         <div class="field">
             <label for="finishConsumption">Расход, кг/м² на 1 мм слоя</label>
             <input id="finishConsumption" type="number" min="0.1" max="5" step="0.05" value="1.0">
             <small>Зависит от состава и рекомендуемой толщины нанесения.</small>
         </div>
-
         <div class="field">
             <label for="finishThickness">Средняя толщина одного слоя, мм</label>
             <input id="finishThickness" type="number" min="0" max="5" step="0.1" value="0.5">
         </div>
-
         <div class="field">
             <label for="finishLayers">Количество финишных слоёв</label>
             <select id="finishLayers">
@@ -536,18 +210,15 @@
                 <option value="3">3 слоя</option>
             </select>
         </div>
-
         <div class="field">
             <label for="finishBag">Фасовка, кг</label>
             <input id="finishBag" type="number" min="1" max="50" step="1" value="20">
         </div>
-
         <div class="field">
             <label for="finishReserve">Резерв, %</label>
             <input id="finishReserve" type="number" min="0" max="30" step="1" value="7">
         </div>
     </div>
-
     <div class="hint">
         Для готовых полимерных паст расход часто указывается в кг/м²
         на определённую толщину. Перенесите норму из технической карты
@@ -560,13 +231,11 @@
         <h2>4. Грунтовка и шлифование</h2>
         <p>Вспомогательные материалы для подготовки поверхности между этапами.</p>
     </div>
-
     <div class="grid">
         <div class="field">
             <label for="primerConsumption">Расход грунтовки, л/м²</label>
             <input id="primerConsumption" type="number" min="0.01" max="2" step="0.01" value="0.1">
         </div>
-
         <div class="field">
             <label for="primerLayers">Количество грунтований</label>
             <select id="primerLayers">
@@ -575,41 +244,28 @@
                 <option value="3">3 прохода</option>
             </select>
         </div>
-
         <div class="field">
             <label for="primerCan">Фасовка грунтовки, л</label>
             <input id="primerCan" type="number" min="1" step="1" value="10">
         </div>
-
         <div class="field">
             <label for="abrasiveArea">Площадь шлифования, м²</label>
             <input id="abrasiveArea" type="number" min="0" step="0.1" value="60">
         </div>
-
         <div class="field">
             <label for="abrasiveRate">Абразивных листов на 10 м²</label>
             <input id="abrasiveRate" type="number" min="0" step="0.5" value="3">
             <small>Ориентировочная норма. Зависит от зернистости и основания.</small>
         </div>
-
         <div class="field">
             <label for="abrasivePack">Листов в упаковке</label>
             <input id="abrasivePack" type="number" min="1" step="1" value="10">
         </div>
     </div>
-
     <div class="check-row">
-        <label class="check">
-            <input id="includePrimer" type="checkbox" checked>
-            Учитывать грунтовку
-        </label>
-
-        <label class="check">
-            <input id="includeAbrasive" type="checkbox" checked>
-            Учитывать абразив
-        </label>
+        <label class="check"><input id="includePrimer" type="checkbox" checked> Учитывать грунтовку</label>
+        <label class="check"><input id="includeAbrasive" type="checkbox" checked> Учитывать абразив</label>
     </div>
-
     <div class="hint">
         Грунтовка подбирается по основанию и материалу шпаклёвки.
         Грунт глубокого проникновения, бетон-контакт и специализированные
@@ -617,29 +273,57 @@
     </div>
 </section>
 
+<section class="panel">
+    <div class="panel-head">
+        <h2>5. Цены на материалы</h2>
+        <p>Укажите стоимость одной упаковки. Цены можно взять из каталогов магазинов ниже.</p>
+    </div>
+    <div class="grid">
+        <div class="field">
+            <label for="startPrice">Стартовая шпаклёвка — цена за мешок, ₽</label>
+            <input id="startPrice" type="number" min="0" step="1" value="0">
+        </div>
+        <div class="field">
+            <label for="finishPrice">Финишная шпаклёвка — цена за упаковку, ₽</label>
+            <input id="finishPrice" type="number" min="0" step="1" value="0">
+        </div>
+        <div class="field">
+            <label for="primerPrice">Грунтовка — цена за канистру, ₽</label>
+            <input id="primerPrice" type="number" min="0" step="1" value="0">
+        </div>
+        <div class="field">
+            <label for="abrasivePrice">Абразив — цена за упаковку, ₽</label>
+            <input id="abrasivePrice" type="number" min="0" step="1" value="0">
+        </div>
+    </div>
+    <div class="hint">
+        Нулевое значение означает, что цена пока не указана.
+        Количество материалов рассчитывается независимо от цены.
+    </div>
+</section>
+
 <div class="error" id="puttyError" role="alert"></div>
 
 <section class="panel result" id="puttyResult" aria-live="polite">
-    <h2>5. Результат расчёта</h2>
-
-    <p class="muted">
-        После изменения параметров нажмите «Рассчитать материалы».
-    </p>
+    <h2>6. Результат расчёта</h2>
+    <p class="muted">После изменения параметров нажмите «Рассчитать материалы».</p>
 
     <div class="stats">
         <div class="stat">
             <span>Общая площадь</span>
             <strong id="totalArea">0 м²</strong>
         </div>
-
         <div class="stat">
             <span>Стартовая шпаклёвка</span>
             <strong id="startTotal">0 кг</strong>
         </div>
-
         <div class="stat">
             <span>Финишная шпаклёвка</span>
             <strong id="finishTotal">0 кг</strong>
+        </div>
+        <div class="stat">
+            <span>Стоимость закупки</span>
+            <strong id="grandTotal">Цена не указана</strong>
         </div>
     </div>
 
@@ -648,48 +332,41 @@
             <thead>
                 <tr>
                     <th>Материал</th>
-                    <th>Расчётная потребность</th>
+                    <th>Потребность</th>
                     <th>Фасовка</th>
                     <th>К закупке</th>
+                    <th>Цена упаковки</th>
+                    <th>Стоимость</th>
                 </tr>
             </thead>
             <tbody id="puttyRows">
-                <tr>
-                    <td colspan="4" class="muted">Расчёт ещё не выполнен.</td>
-                </tr>
+                <tr><td colspan="6" class="muted">Расчёт ещё не выполнен.</td></tr>
             </tbody>
+            <tfoot id="puttyFoot"></tfoot>
         </table>
     </div>
 
     <div class="actions no-print">
-        <button type="button" class="btn" id="calculatePutty">
-            Рассчитать материалы
-        </button>
-
-        <button type="button" class="btn btn-secondary" id="savePutty">
-            Сохранить в общую смету
-        </button>
-
-        <button type="button" class="btn btn-secondary" id="printPutty">
-            Печать / PDF
-        </button>
+        <button type="button" class="btn" id="calculatePutty">Рассчитать материалы</button>
+        <button type="button" class="btn btn-secondary" id="savePutty">Сохранить в общую смету</button>
+        <button type="button" class="btn btn-secondary" id="printPutty">Печать / PDF</button>
     </div>
 
     <p class="footer-note">
         Расчёт является предварительной оценкой. Фактический расход зависит
         от состояния основания, толщины нанесения, инструмента, квалификации
         исполнителя и технических характеристик выбранного материала.
+        Итоговая стоимость зависит от введённых цен и выбранных упаковок.
     </p>
 </section>
 
 <section class="panel">
     <div class="panel-head">
-        <h2>6. Материалы и магазины</h2>
+        <h2>7. Материалы и магазины</h2>
         <p>Подбор категорий материалов для проверки ассортимента и закупки.</p>
     </div>
 
     <div class="products">
-
         <article class="product">
             <div class="product-content">
                 <h3>Стартовая шпаклёвка</h3>
@@ -761,7 +438,6 @@
                 </div>
             </div>
         </article>
-
     </div>
 
     <div class="hint">
@@ -805,6 +481,10 @@
         });
     }
 
+    function money(value) {
+        return Math.round(value).toLocaleString("ru-RU") + " ₽";
+    }
+
     function error(message) {
         const box = $("puttyError");
         box.textContent = message;
@@ -822,7 +502,8 @@
             "puttyWalls", "puttyCeiling", "puttyOpenings", "puttyExtra",
             "startConsumption", "startThickness", "startBag", "startReserve",
             "finishConsumption", "finishThickness", "finishBag", "finishReserve",
-            "primerConsumption", "primerCan", "abrasiveArea", "abrasiveRate", "abrasivePack"
+            "primerConsumption", "primerCan", "abrasiveArea", "abrasiveRate",
+            "abrasivePack", "startPrice", "finishPrice", "primerPrice", "abrasivePrice"
         ];
 
         for (const id of ids) {
@@ -840,12 +521,14 @@
             return "Площадь проёмов не может быть больше площади стен.";
         }
 
-        if (number("startConsumption") <= 0 ||
+        if (
+            number("startConsumption") <= 0 ||
             number("finishConsumption") <= 0 ||
             number("startBag") <= 0 ||
             number("finishBag") <= 0 ||
             number("primerCan") <= 0 ||
-            number("abrasivePack") <= 0) {
+            number("abrasivePack") <= 0
+        ) {
             return "Расход и фасовка должны быть больше нуля.";
         }
 
@@ -856,20 +539,25 @@
         return "";
     }
 
-    function buildItem(name, quantity, unit, pack, category, store, specification) {
+    function buildItem(name, quantity, unit, pack, category, store, specification, price, total) {
+        const storeUrl = store === "Петрович"
+            ? "https://moscow.petrovich.ru/"
+            : "https://lemanapro.ru/";
+
         return {
-            name: name,
-            quantity: quantity,
-            unit: unit,
-            pack: pack,
-            category: category,
-            store: store,
-            specification: specification,
-            price: 0,
-            total: 0,
-            url: store === "Петрович"
-                ? "https://moscow.petrovich.ru/"
-                : "https://lemanapro.ru/"
+            name,
+            quantity,
+            unit,
+            pack,
+            category,
+            store,
+            specification:
+                specification +
+                ". Цена упаковки: " + (price > 0 ? money(price) : "не указана") +
+                ". Стоимость позиции: " + (price > 0 ? money(total) : "не рассчитана"),
+            price,
+            total,
+            url: storeUrl
         };
     }
 
@@ -892,10 +580,7 @@
             return;
         }
 
-        const startRaw = area *
-            number("startConsumption") *
-            number("startThickness");
-
+        const startRaw = area * number("startConsumption") * number("startThickness");
         const startTotal = startRaw * (1 + number("startReserve") / 100);
         const startPacks = number("startThickness") > 0
             ? ceil(startTotal / number("startBag"))
@@ -927,94 +612,124 @@
             ? ceil(abrasiveSheets / number("abrasivePack"))
             : 0;
 
+        const positions = [];
+
+        function addPosition(name, demand, unit, packSize, packUnit, packs, price, storeId, category, specification) {
+            if (packs <= 0) return;
+
+            const total = price > 0 ? packs * price : null;
+
+            positions.push({
+                name,
+                demand,
+                unit,
+                packSize,
+                packUnit,
+                packs,
+                price,
+                total,
+                store: $(storeId).value,
+                category,
+                specification
+            });
+        }
+
+        addPosition(
+            "Стартовая шпаклёвка", startTotal, "кг",
+            number("startBag"), "кг", startPacks, number("startPrice"),
+            "startStore", "Шпаклёвочные материалы",
+            "Расчётная потребность: " + fmt(startTotal) + " кг"
+        );
+
+        addPosition(
+            "Финишная шпаклёвка", finishTotal, "кг",
+            number("finishBag"), "кг", finishPacks, number("finishPrice"),
+            "finishStore", "Шпаклёвочные материалы",
+            "Расчётная потребность: " + fmt(finishTotal) + " кг"
+        );
+
+        addPosition(
+            "Грунтовка", primerLitres, "л",
+            number("primerCan"), "л", primerPacks, number("primerPrice"),
+            "primerStore", "Грунтовочные материалы",
+            "Расчётная потребность: " + fmt(primerLitres) + " л"
+        );
+
+        addPosition(
+            "Абразивные листы", abrasiveSheets, "лист.",
+            number("abrasivePack"), "листов", abrasivePacks, number("abrasivePrice"),
+            "abrasiveStore", "Расходные материалы",
+            "Расчётная потребность: " + abrasiveSheets + " листов"
+        );
+
         $("totalArea").textContent = fmt(area, 1) + " м²";
         $("startTotal").textContent = fmt(startTotal) + " кг";
         $("finishTotal").textContent = fmt(finishTotal) + " кг";
 
         const rows = [];
+        let knownTotal = 0;
+        let hasUnknownPrice = false;
 
-        function addRow(name, demand, unit, pack, packs) {
+        positions.forEach(item => {
+            if (item.price > 0) {
+                knownTotal += item.total;
+            } else {
+                hasUnknownPrice = true;
+            }
+
             rows.push(`
                 <tr>
-                    <td><strong>${name}</strong></td>
-                    <td>${fmt(demand)} ${unit}</td>
-                    <td>${fmt(pack)} ${unit}</td>
-                    <td><strong>${packs} уп.</strong></td>
+                    <td><strong>${item.name}</strong></td>
+                    <td>${fmt(item.demand)} ${item.unit}</td>
+                    <td>${fmt(item.packSize)} ${item.packUnit}</td>
+                    <td><strong>${item.packs} уп.</strong></td>
+                    <td>${item.price > 0 ? money(item.price) : "Не указана"}</td>
+                    <td><strong>${item.total !== null ? money(item.total) : "—"}</strong></td>
                 </tr>
             `);
-        }
-
-        if (startTotal > 0) {
-            addRow("Стартовая шпаклёвка", startTotal, "кг", number("startBag"), startPacks);
-        }
-
-        if (finishTotal > 0) {
-            addRow("Финишная шпаклёвка", finishTotal, "кг", number("finishBag"), finishPacks);
-        }
-
-        if (primerLitres > 0) {
-            addRow("Грунтовка", primerLitres, "л", number("primerCan"), primerPacks);
-        }
-
-        if (abrasiveSheets > 0) {
-            addRow("Абразивные листы", abrasiveSheets, "шт.", number("abrasivePack"), abrasivePacks);
-        }
+        });
 
         $("puttyRows").innerHTML = rows.length
             ? rows.join("")
-            : '<tr><td colspan="4">Нет материалов для расчёта. Проверьте параметры.</td></tr>';
+            : '<tr><td colspan="6">Нет материалов для расчёта. Проверьте параметры.</td></tr>';
 
-        lastItems = [];
+        $("puttyFoot").innerHTML = rows.length
+            ? `<tr>
+                <td colspan="5"><strong>Итого по указанным ценам</strong></td>
+                <td><strong>${money(knownTotal)}${hasUnknownPrice ? " *" : ""}</strong></td>
+               </tr>`
+            : "";
 
-        if (startPacks > 0) {
-            lastItems.push(buildItem(
-                "Стартовая шпаклёвка",
-                startPacks,
-                "уп.",
-                number("startBag") + " кг",
-                "Шпаклёвочные материалы",
-                $("startStore").value,
-                "Расчётная потребность: " + fmt(startTotal) + " кг"
-            ));
-        }
+        $("grandTotal").textContent = positions.length === 0
+            ? "Нет позиций"
+            : hasUnknownPrice
+                ? money(knownTotal) + " *"
+                : money(knownTotal);
 
-        if (finishPacks > 0) {
-            lastItems.push(buildItem(
-                "Финишная шпаклёвка",
-                finishPacks,
-                "уп.",
-                number("finishBag") + " кг",
-                "Шпаклёвочные материалы",
-                $("finishStore").value,
-                "Расчётная потребность: " + fmt(finishTotal) + " кг"
-            ));
-        }
-
-        if (primerPacks > 0) {
-            lastItems.push(buildItem(
-                "Грунтовка",
-                primerPacks,
-                "кан.",
-                number("primerCan") + " л",
-                "Грунтовочные материалы",
-                $("primerStore").value,
-                "Расчётная потребность: " + fmt(primerLitres) + " л"
-            ));
-        }
-
-        if (abrasivePacks > 0) {
-            lastItems.push(buildItem(
-                "Абразивные листы",
-                abrasivePacks,
-                "уп.",
-                number("abrasivePack") + " шт.",
-                "Расходные материалы",
-                $("abrasiveStore").value,
-                "Расчётная потребность: " + abrasiveSheets + " листов"
-            ));
-        }
+        lastItems = positions.map(item => buildItem(
+            item.name,
+            item.packs,
+            "уп.",
+            fmt(item.packSize) + " " + item.packUnit,
+            item.category,
+            item.store,
+            item.specification,
+            item.price,
+            item.total || 0
+        ));
 
         lastCalculated = true;
+
+        if (hasUnknownPrice) {
+            $("puttyFoot").innerHTML += `
+                <tr>
+                    <td colspan="6" class="muted">
+                        * Общая сумма неполная: не для всех материалов указана цена.
+                    </td>
+                </tr>
+            `;
+        }
+
         $("puttyResult").scrollIntoView({ behavior: "smooth", block: "start" });
         sendResize();
     }
@@ -1049,22 +764,20 @@
 
         window.parent.postMessage({
             type: "doka:frame-resize",
-            height: height
+            height
         }, window.location.origin);
     }
 
     $("calculatePutty").addEventListener("click", calculate);
     $("savePutty").addEventListener("click", saveEstimate);
-    $("printPutty").addEventListener("click", function () {
-        window.print();
-    });
+    $("printPutty").addEventListener("click", () => window.print());
 
-    root.querySelectorAll("input, select").forEach(function (element) {
-        element.addEventListener("input", function () {
+    root.querySelectorAll("input, select").forEach(element => {
+        element.addEventListener("input", () => {
             lastCalculated = false;
         });
 
-        element.addEventListener("change", function () {
+        element.addEventListener("change", () => {
             lastCalculated = false;
             sendResize();
         });
@@ -1077,11 +790,10 @@
 
     window.addEventListener("load", sendResize);
     window.addEventListener("resize", sendResize);
-
     sendResize();
 
 })();
 </script>
-
 </body>
 </html>
+```
