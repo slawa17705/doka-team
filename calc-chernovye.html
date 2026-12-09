@@ -543,47 +543,52 @@ body {
             return;
         }
 
-        // Сохранение результатов дочернего калькулятора
-        if (data.type === "doka:estimate-save") {
+ // Сохранение результатов дочернего калькулятора
+if (data.type === "doka:estimate-save") {
 
-            const section = data.section;
+    const section = data.section && typeof data.section === "object"
+        ? data.section
+        : {
+            id: data.sectionId,
+            title: data.title || data.sectionTitle,
+            subtitle: data.subtitle || "",
+            items: data.items
+        };
 
-            if (
-                !section ||
-                typeof section !== "object" ||
-                !Array.isArray(section.items)
-            ) {
-                return;
-            }
+    if (!Array.isArray(section.items)) {
+        console.error("Некорректный список материалов.");
+        return;
+    }
 
-            const sectionId = String(section.id || "").trim();
-            const sectionTitle = String(section.title || "").trim();
+    const sectionId = String(section.id || "").trim();
+    const sectionTitle = String(section.title || "").trim();
 
-            if (!/^[a-z0-9_-]+$/i.test(sectionId)) return;
-            if (!sectionTitle || sectionTitle.length > 150) return;
-            if (section.items.length > 200) return;
+    if (!/^[a-z0-9_-]+$/i.test(sectionId)) return;
+    if (!sectionTitle || sectionTitle.length > 150) return;
+    if (section.items.length > 200) return;
 
-            if (
-                !window.DOKAEstimate ||
-                typeof window.DOKAEstimate.saveSection !== "function"
-            ) {
-                console.error("DOKAEstimate не загружен.");
-                return;
-            }
+    if (
+        !window.DOKAEstimate ||
+        typeof window.DOKAEstimate.saveSection !== "function"
+    ) {
+        console.error("DOKAEstimate не загружен.");
+        return;
+    }
 
-            const saved = window.DOKAEstimate.saveSection(section);
-
-            if (!saved) {
-                console.error(
-                    "Не удалось сохранить раздел:",
-                    sectionTitle
-                );
-            }
-        }
-
+    const saved = window.DOKAEstimate.saveSection({
+        id: sectionId,
+        title: sectionTitle,
+        subtitle: section.subtitle || "",
+        items: section.items
     });
 
-})();
+    if (!saved) {
+        console.error(
+            "Не удалось сохранить раздел:",
+            sectionTitle
+        );
+    }
+}
 </script>
 
 </body>
