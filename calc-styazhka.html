@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Калькулятор стяжки пола — DOKA-TEAM</title>
 <meta name="description" content="Расчёт материалов для стяжки пола: сухая смесь, фиброволокно, армирующая сетка, демпферная лента, плёнка и грунтовка.">
+<link rel="canonical" href="https://doka-team.ru/calc-styazhka.html">
 
 <style>
 #doka-screed {
@@ -212,6 +213,10 @@
 }
 #doka-screed th {color:var(--muted);font-weight:600}
 #doka-screed td strong {color:var(--gold-light)}
+#doka-screed .price-field{display:block;margin-top:12px;color:var(--muted);font-size:12px}
+#doka-screed .price-field input{display:block;width:100%;max-width:220px;min-height:38px;margin-top:5px;padding:8px 10px;color:var(--text);background:rgba(0,0,0,.25);border:1px solid var(--border);border-radius:7px;font:inherit}
+#doka-screed .total-cost{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:16px;padding:14px 16px;border:1px solid rgba(212,175,55,.35);border-radius:9px;color:var(--muted)}
+#doka-screed .total-cost strong{color:var(--gold-light);font-size:22px}
 #doka-screed .products {
     display:grid;
     grid-template-columns:repeat(2,minmax(0,1fr));
@@ -312,6 +317,7 @@
 
 <body>
 <main id="doka-screed">
+    <div class="container"><a class="btn btn-secondary" href="https://doka-team.ru/" style="text-decoration:none;margin-bottom:16px;display:inline-flex">← На главную DOKA-TEAM</a></div>
 <div class="container">
 
 <header>
@@ -527,13 +533,17 @@
                     <th>Расчётная потребность</th>
                     <th>Фасовка</th>
                     <th>К закупке</th>
+                    <th>Цена упаковки</th>
+                    <th>Стоимость</th>
                 </tr>
             </thead>
             <tbody id="screedRows">
-                <tr><td colspan="4">Расчёт ещё не выполнен.</td></tr>
+                <tr><td colspan="6">Расчёт ещё не выполнен.</td></tr>
             </tbody>
         </table>
     </div>
+
+    <div class="total-cost"><span>Стоимость материалов по указанным ценам</span><strong id="screedTotal">Цена не указана</strong></div>
 
     <div class="actions no-print">
         <button type="button" class="btn" id="calculateScreed">
@@ -578,6 +588,9 @@
                     <option value="Петрович">Петрович</option>
                     <option value="Лемана ПРО">Лемана ПРО</option>
                 </select>
+                <label class="price-field" for="mixPrice">Цена одной упаковки, ₽
+                    <input type="number" id="mixPrice" min="0" step="1" value="0" placeholder="Укажите цену">
+                </label>
             </div>
         </article>
 
@@ -595,6 +608,9 @@
                     <option value="Петрович">Петрович</option>
                     <option value="Лемана ПРО">Лемана ПРО</option>
                 </select>
+                <label class="price-field" for="fiberPrice">Цена одной упаковки, ₽
+                    <input type="number" id="fiberPrice" min="0" step="1" value="0" placeholder="Укажите цену">
+                </label>
             </div>
         </article>
 
@@ -612,6 +628,9 @@
                     <option value="Петрович">Петрович</option>
                     <option value="Лемана ПРО">Лемана ПРО</option>
                 </select>
+                <label class="price-field" for="meshPrice">Цена одной упаковки, ₽
+                    <input type="number" id="meshPrice" min="0" step="1" value="0" placeholder="Укажите цену">
+                </label>
             </div>
         </article>
 
@@ -629,6 +648,9 @@
                     <option value="Петрович">Петрович</option>
                     <option value="Лемана ПРО">Лемана ПРО</option>
                 </select>
+                <label class="price-field" for="tapePrice">Цена одной упаковки, ₽
+                    <input type="number" id="tapePrice" min="0" step="1" value="0" placeholder="Укажите цену">
+                </label>
             </div>
         </article>
 
@@ -646,6 +668,9 @@
                     <option value="Петрович">Петрович</option>
                     <option value="Лемана ПРО">Лемана ПРО</option>
                 </select>
+                <label class="price-field" for="filmPrice">Цена одной упаковки, ₽
+                    <input type="number" id="filmPrice" min="0" step="1" value="0" placeholder="Укажите цену">
+                </label>
             </div>
         </article>
 
@@ -663,6 +688,9 @@
                     <option value="Петрович">Петрович</option>
                     <option value="Лемана ПРО">Лемана ПРО</option>
                 </select>
+                <label class="price-field" for="primerPrice">Цена одной упаковки, ₽
+                    <input type="number" id="primerPrice" min="0" step="1" value="0" placeholder="Укажите цену">
+                </label>
             </div>
         </article>
 
@@ -896,6 +924,9 @@ function calculate() {
         const rows = [];
         const items = [];
 
+        let grandTotal = 0;
+        let hasUnknownPrice = false;
+
         function addMaterial(
             name,
             exact,
@@ -904,14 +935,24 @@ function calculate() {
             packs,
             store,
             category,
-            specification
+            specification,
+            priceId
         ) {
+            const price = Number($(priceId).value) || 0;
+            const lineTotal = price > 0 ? price * packs : 0;
+            if (packs > 0) {
+                if (price > 0) grandTotal += lineTotal;
+                else hasUnknownPrice = true;
+            }
+
             rows.push(`
                 <tr>
                     <td><strong>${name}</strong></td>
                     <td>${fmt(exact)} ${unit}</td>
                     <td>${fmt(pack)} ${unit}</td>
                     <td><strong>${packs} уп.</strong></td>
+                    <td>${price > 0 ? Math.round(price).toLocaleString("ru-RU") + " ₽" : "Не указана"}</td>
+                    <td><strong>${price > 0 ? Math.round(lineTotal).toLocaleString("ru-RU") + " ₽" : "—"}</strong></td>
                 </tr>
             `);
 
@@ -942,7 +983,8 @@ function calculate() {
             "Материалы для стяжки",
             "Тип: " + typeText +
             ". Расчётная потребность с резервом: " +
-            fmt(purchaseMix) + " кг."
+            fmt(purchaseMix) + " кг.",
+            "mixPrice"
         );
 
         if (checked("fiberEnabled")) {
@@ -966,7 +1008,8 @@ function calculate() {
                 fiberPacks,
                 $("fiberStore").value,
                 "Армирование",
-                "Расчёт по объёму стяжки. Норму дозировки проверить по паспорту продукта."
+                "Расчёт по объёму стяжки. Норму дозировки проверить по паспорту продукта.",
+            "fiberPrice"
             );
         }
 
@@ -990,7 +1033,8 @@ function calculate() {
                 packs,
                 $("meshStore").value,
                 "Армирование",
-                "Расчётная площадь без учёта сложной раскладки, нахлёстов и подрезки."
+                "Расчётная площадь без учёта сложной раскладки, нахлёстов и подрезки.",
+            "meshPrice"
             );
         }
 
@@ -1013,7 +1057,8 @@ function calculate() {
                 $("tapeStore").value,
                 "Вспомогательные материалы",
                 "По периметру помещений. В закупке учтён резерв 10%. " +
-                "Внутренние выступы и отдельные участки требуют проверки."
+                "Внутренние выступы и отдельные участки требуют проверки.",
+            "tapePrice"
             );
         }
 
@@ -1037,7 +1082,8 @@ function calculate() {
                 packs,
                 $("filmStore").value,
                 "Вспомогательные материалы",
-                "Запас на нахлёсты и подрезку. Не является расчётом гидроизоляции."
+                "Запас на нахлёсты и подрезку. Не является расчётом гидроизоляции.",
+            "filmPrice"
             );
         }
 
@@ -1062,7 +1108,8 @@ function calculate() {
                 packs,
                 $("primerStore").value,
                 "Подготовка основания",
-                "Фактический расход зависит от впитываемости основания и выбранного состава."
+                "Фактический расход зависит от впитываемости основания и выбранного состава.",
+            "primerPrice"
             );
         }
 
@@ -1075,6 +1122,12 @@ function calculate() {
         $("resultMix").textContent = fmt(exactMix) + " кг";
 
         $("screedRows").innerHTML = rows.join("");
+        $("screedTotal").textContent = grandTotal > 0
+            ? Math.round(grandTotal).toLocaleString("ru-RU") + " ₽" + (hasUnknownPrice ? " *" : "")
+            : "Цена не указана";
+        $("screedTotal").title = hasUnknownPrice
+            ? "Сумма неполная: для части материалов цена не указана."
+            : "Сумма рассчитана по введённым ценам.";
 
         lastItems = items;
         calculated = true;
