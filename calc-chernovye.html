@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#17191d">
 
 <title>Калькулятор черновых материалов — DOKA-TEAM</title>
-<meta name="description" content="Калькуляторы черновых материалов для ремонта квартиры: штукатурка, стяжка, шпаклёвка, гипсокартон и инженерные системы. Расчёт необходимых материалов DOKA-TEAM.">
+<meta name="description" content="Калькуляторы черновых материалов для ремонта квартиры: штукатурка стен, стяжка пола, шпаклёвка и гипсокартон. Расчёт количества и стоимости материалов DOKA-TEAM.">
 <link rel="canonical" href="https://doka-team.ru/calc-chernovye.html">
 
 <style>
@@ -44,6 +44,8 @@ body {
 #doka-raw-calc *::after {
     box-sizing: border-box;
 }
+
+/* ОСНОВНОЙ КОНТЕЙНЕР */
 
 #doka-raw-calc .rc-container {
     width: 100%;
@@ -290,9 +292,10 @@ body {
         <h1>Калькулятор черновых материалов</h1>
 
         <p class="rc-intro">
-            Рассчитайте необходимое количество материалов для чернового этапа ремонта.
-            Выберите нужное направление работ — соответствующий калькулятор откроется ниже.
-            Расчёт будет обновляться автоматически при изменении параметров.
+            Рассчитайте необходимое количество и ориентировочную стоимость
+            материалов для чернового этапа ремонта. Выберите нужное направление
+            работ — соответствующий калькулятор откроется ниже.
+            Расчёт обновляется автоматически при изменении параметров.
         </p>
 
         <div class="rc-gold-line"></div>
@@ -335,13 +338,6 @@ body {
                 <input type="radio" name="rcModule" value="calc-gipsokarton.html">
                 <span class="rc-choice-text">
                     <strong>Гипсокартон</strong>
-                </span>
-            </label>
-
-            <label class="rc-choice">
-                <input type="radio" name="rcModule" value="calc-inzhenernye-sistemy.html">
-                <span class="rc-choice-text">
-                    <strong>Инженерные системы</strong>
                 </span>
             </label>
 
@@ -419,7 +415,6 @@ body {
     // Приём сообщений от дочернего калькулятора
     window.addEventListener("message", function (event) {
 
-        // Разрешаем сообщения только от iframe этого же сайта
         if (event.origin !== window.location.origin) return;
         if (event.source !== frame.contentWindow) return;
 
