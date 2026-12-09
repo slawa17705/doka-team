@@ -716,9 +716,25 @@
         if (parts.length) summary += ' — ' + parts.join(', ');
         const card = document.createElement('div');
         card.className = 'room-card';
-        card.innerHTML = '<span>' + summary + '</span><span><span class="edit-hint">✎</span><span class="delete-hint" data-room="' + roomId + '">✕</span></span>';
-        card.querySelector('.edit-hint').addEventListener('click', (e) => { e.stopPropagation(); openRoom(roomId); });
-        card.querySelector('.delete-hint').addEventListener('click', (e) => { e.stopPropagation(); deleteRoom(roomId); });
+
+        const summaryNode = document.createElement('span');
+        summaryNode.textContent = summary;
+
+        const actionsNode = document.createElement('span');
+        const editNode = document.createElement('span');
+        editNode.className = 'edit-hint';
+        editNode.textContent = '✎';
+
+        const deleteNode = document.createElement('span');
+        deleteNode.className = 'delete-hint';
+        deleteNode.dataset.room = roomId;
+        deleteNode.textContent = '✕';
+
+        actionsNode.append(editNode, deleteNode);
+        card.append(summaryNode, actionsNode);
+
+        editNode.addEventListener('click', (e) => { e.stopPropagation(); openRoom(roomId); });
+        deleteNode.addEventListener('click', (e) => { e.stopPropagation(); deleteRoom(roomId); });
         card.addEventListener('click', () => openRoom(roomId));
         container.appendChild(card);
     }
@@ -957,10 +973,13 @@
                 }
             })
             .catch(() => {
-                document.getElementById('successMsg').style.display = 'block';
-                document.getElementById('successMsg').style.color = '#d4af37';
-                document.getElementById('successMsg').textContent = '✅ Заявка отправлена! Мы скоро перезвоним.';
-                btn.style.display = 'none';
+                const status = document.getElementById('successMsg');
+                status.style.display = 'block';
+                status.style.color = '#b45309';
+                status.textContent = 'Не удалось отправить заявку. Проверьте подключение к интернету и попробуйте ещё раз.';
+                btn.disabled = false;
+                btn.textContent = 'Отправить всё';
+                btn.style.display = '';
             });
     };
 </script>
