@@ -312,6 +312,77 @@
     #doka-screed input,
     #doka-screed select {color:#111!important}
 }
+
+/* Единое оформление DOKA-TEAM: ледяной фон, стеклянный блок,
+   графитовые панели и золотые акценты — в стиле шпаклёвки и ГКЛ. */
+html{scroll-behavior:smooth}
+body{
+    margin:0;
+    padding:22px;
+    color:#fff;
+    background:url('image/ice-crystals-fon1.webp') no-repeat center center fixed;
+    background-size:cover;
+    font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+}
+#doka-screed{
+    width:100%;
+    max-width:1000px;
+    margin:0 auto;
+    padding:35px;
+    color:#fff;
+    background:url('image/glass-bg1.webp') no-repeat center center;
+    background-size:cover;
+    border:1px solid rgba(255,255,255,.1);
+    border-radius:14px;
+    box-shadow:0 25px 60px rgba(0,0,0,.5);
+    line-height:1.6;
+}
+#doka-screed .panel{
+    padding:22px;
+    margin-bottom:20px;
+    background:rgba(255,255,255,.045);
+    border:1px solid rgba(255,255,255,.13);
+    border-radius:12px;
+    box-shadow:0 12px 30px rgba(0,0,0,.13);
+    backdrop-filter:blur(6px);
+    -webkit-backdrop-filter:blur(6px);
+}
+#doka-screed .room-panel{
+    background:rgba(0,0,0,.18);
+    border-color:rgba(255,255,255,.15);
+}
+#doka-screed .product{
+    background:rgba(0,0,0,.19);
+    border-color:rgba(255,255,255,.13);
+}
+#doka-screed .product-visual{
+    background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.035));
+}
+#doka-screed .stat{
+    background:rgba(0,0,0,.2);
+}
+#doka-screed .total-cost{
+    background:rgba(212,175,55,.1);
+    border-color:rgba(212,175,55,.35);
+}
+#doka-screed .btn-secondary{
+    border-color:rgba(212,175,55,.55);
+}
+#doka-screed .btn-secondary:hover{
+    color:#17191d;
+}
+@media(max-width:767px){
+    body{
+        padding:12px;
+        background:url('image/bodyMob.webp') no-repeat center center fixed;
+        background-size:cover;
+    }
+    #doka-screed{
+        padding:25px 18px 35px;
+        border-radius:10px;
+    }
+    #doka-screed .panel{padding:17px}
+}
 </style>
 </head>
 
