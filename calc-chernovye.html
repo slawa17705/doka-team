@@ -6,305 +6,202 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#17191d">
 
-<title>Калькулятор черновых материалов для ремонта — DOKA-TEAM</title>
-<meta name="description" content="Рассчитайте черновые материалы для ремонта квартиры: штукатурку, стяжку, шпаклёвку, гипсокартон, профили, электрику, сантехнику и инженерные системы. Общая ведомость материалов DOKA-TEAM.">
-<meta name="robots" content="index, follow">
+<title>Калькулятор черновых материалов — DOKA-TEAM</title>
+<meta name="description" content="Расчёт черновых материалов для ремонта квартиры: штукатурка, стяжка, шпаклёвка, гипсокартон и инженерные системы. Общая смета материалов DOKA-TEAM.">
 <link rel="canonical" href="https://doka-team.ru/calc-chernovye.html">
 
-<meta property="og:type" content="website">
-<meta property="og:title" content="Калькулятор черновых материалов — DOKA-TEAM">
-<meta property="og:description" content="Расчёт материалов для чернового этапа ремонта и единая ведомость закупки.">
-<meta property="og:url" content="https://doka-team.ru/calc-chernovye.html">
-
 <style>
-/* =========================================================
-   DOKA-TEAM — ЦЕНТРАЛЬНАЯ СТРАНИЦА ЧЕРНОВЫХ МАТЕРИАЛОВ
-   Локальные стили. Основной дизайн сайта не затрагивается.
-========================================================= */
+#doka-raw-calc {
+    --rc-bg: #17191d;
+    --rc-panel: #202329;
+    --rc-panel-hover: #292e36;
+    --rc-border: rgba(255,255,255,.12);
+    --rc-text: #f2f2f2;
+    --rc-muted: #aeb3bd;
+    --rc-gold: #c5a45e;
+    --rc-gold-light: #dfc17d;
 
-#doka-raw-hub {
-    --hub-bg: #17191d;
-    --hub-panel: #202329;
-    --hub-panel-2: #272b32;
-    --hub-border: rgba(255,255,255,.12);
-    --hub-text: #f2f2f2;
-    --hub-muted: #aeb3bd;
-    --hub-gold: #c5a45e;
-    --hub-gold-light: #dfc17d;
-
-    color: var(--hub-text);
-    background: var(--hub-bg);
-    padding: 28px 16px 55px;
+    color: var(--rc-text);
+    background: var(--rc-bg);
+    padding: 28px 16px 54px;
     font-family: inherit;
-    line-height: 1.6;
+    line-height: 1.55;
 }
 
-#doka-raw-hub *,
-#doka-raw-hub *::before,
-#doka-raw-hub *::after {
+#doka-raw-calc *,
+#doka-raw-calc *::before,
+#doka-raw-calc *::after {
     box-sizing: border-box;
 }
 
-#doka-raw-hub .hub-container {
+#doka-raw-calc .rc-container {
     width: 100%;
     max-width: 1080px;
     margin: 0 auto;
 }
 
-#doka-raw-hub h1,
-#doka-raw-hub h2,
-#doka-raw-hub h3,
-#doka-raw-hub p {
+#doka-raw-calc h1 {
+    font-size: clamp(26px, 4vw, 38px);
+    line-height: 1.2;
+    margin: 0 0 12px;
+}
+
+#doka-raw-calc h2 {
+    font-size: clamp(20px, 3vw, 25px);
+    margin: 0 0 12px;
+}
+
+#doka-raw-calc p {
     margin-top: 0;
 }
 
-#doka-raw-hub h1 {
-    font-size: clamp(27px, 4vw, 39px);
-    line-height: 1.2;
-    margin-bottom: 14px;
-}
-
-#doka-raw-hub h2 {
-    font-size: clamp(21px, 3vw, 27px);
-    line-height: 1.3;
-    margin-bottom: 14px;
-}
-
-#doka-raw-hub h3 {
-    font-size: 18px;
-    line-height: 1.35;
-    margin-bottom: 9px;
-}
-
-#doka-raw-hub p {
-    margin-bottom: 13px;
-}
-
-#doka-raw-hub .hub-intro {
+#doka-raw-calc .rc-intro {
+    color: var(--rc-muted);
     max-width: 850px;
-    color: var(--hub-muted);
-    font-size: 16px;
+    margin-bottom: 25px;
 }
 
-#doka-raw-hub .hub-gold-line {
-    width: 74px;
+#doka-raw-calc .rc-gold-line {
     height: 2px;
-    background: var(--hub-gold);
-    margin: 19px 0 25px;
+    width: 74px;
+    background: var(--rc-gold);
+    margin: 18px 0 25px;
 }
 
-#doka-raw-hub .hub-section {
-    margin-top: 38px;
-}
-
-#doka-raw-hub .hub-section-intro {
-    max-width: 850px;
-    color: var(--hub-muted);
+#doka-raw-calc .rc-panel {
+    background: var(--rc-panel);
+    border: 1px solid var(--rc-border);
+    border-radius: 13px;
+    padding: 22px;
     margin-bottom: 20px;
 }
 
-#doka-raw-hub .hub-panel {
-    padding: 23px;
-    margin-bottom: 18px;
-    background: var(--hub-panel);
-    border: 1px solid var(--hub-border);
-    border-radius: 13px;
+#doka-raw-calc .rc-section-title {
+    margin-bottom: 17px;
 }
 
-#doka-raw-hub .hub-hint {
-    padding: 14px 16px;
-    margin-top: 19px;
-    color: var(--hub-muted);
-    background: rgba(197,164,94,.08);
-    border-left: 3px solid var(--hub-gold);
-    border-radius: 0 8px 8px 0;
+#doka-raw-calc .rc-section-title p {
+    color: var(--rc-muted);
     font-size: 13px;
+    margin: 5px 0 0;
 }
 
-#doka-raw-hub .hub-hint strong {
-    color: var(--hub-gold-light);
-}
+/* ВЫБОР РАЗДЕЛА */
 
-#doka-raw-hub .hub-modules {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 15px;
-}
-
-#doka-raw-hub .hub-card {
+#doka-raw-calc .rc-choices {
     display: flex;
     flex-direction: column;
-    min-width: 0;
-    padding: 21px;
-    background: var(--hub-panel);
-    border: 1px solid var(--hub-border);
-    border-radius: 12px;
-    transition: border-color .2s ease, transform .2s ease;
+    align-items: flex-start;
+    gap: 12px;
 }
 
-#doka-raw-hub .hub-card:hover {
-    border-color: rgba(197,164,94,.65);
-    transform: translateY(-2px);
-}
-
-#doka-raw-hub .hub-card-number {
-    color: var(--hub-gold);
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    margin-bottom: 9px;
-}
-
-#doka-raw-hub .hub-card h3 {
-    color: var(--hub-gold-light);
-}
-
-#doka-raw-hub .hub-card p {
-    color: var(--hub-muted);
-    font-size: 14px;
-    flex: 1;
-}
-
-#doka-raw-hub .hub-card ul {
-    padding-left: 19px;
-    margin: 2px 0 18px;
-    color: var(--hub-muted);
-    font-size: 13px;
-}
-
-#doka-raw-hub .hub-card li {
-    margin-bottom: 5px;
-}
-
-#doka-raw-hub .hub-card-link {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 42px;
-    padding: 9px 15px;
-    color: #17191d;
-    background: var(--hub-gold);
-    border: 1px solid var(--hub-gold);
-    border-radius: 7px;
-    font-size: 14px;
-    font-weight: 700;
-    text-align: center;
-    text-decoration: none;
-    transition: .2s ease;
-}
-
-#doka-raw-hub .hub-card-link:hover {
-    background: var(--hub-gold-light);
-    border-color: var(--hub-gold-light);
-}
-
-#doka-raw-hub .hub-card-link-secondary {
-    color: var(--hub-gold-light);
-    background: transparent;
-}
-
-#doka-raw-hub .hub-card-link-secondary:hover {
-    color: #17191d;
-}
-
-#doka-raw-hub .hub-wide-card {
-    grid-column: 1 / -1;
-}
-
-#doka-raw-hub .hub-steps {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 13px;
-}
-
-#doka-raw-hub .hub-step {
-    padding: 17px;
-    background: var(--hub-panel-2);
-    border: 1px solid var(--hub-border);
-    border-radius: 9px;
-}
-
-#doka-raw-hub .hub-step strong {
-    display: block;
-    margin-bottom: 7px;
-    color: var(--hub-gold-light);
-}
-
-#doka-raw-hub .hub-step p {
-    margin: 0;
-    color: var(--hub-muted);
-    font-size: 13px;
-}
-
-#doka-raw-hub .hub-article {
-    color: var(--hub-muted);
-    font-size: 15px;
-}
-
-#doka-raw-hub .hub-article h3 {
-    margin-top: 23px;
-    color: var(--hub-gold-light);
-}
-
-#doka-raw-hub .hub-article ul {
-    padding-left: 21px;
-}
-
-#doka-raw-hub .hub-article li {
-    margin-bottom: 7px;
-}
-
-#doka-raw-hub .hub-links {
+#doka-raw-calc .rc-choice {
     display: flex;
-    flex-wrap: wrap;
-    gap: 12px 20px;
-    margin-top: 15px;
+    align-items: center;
+    gap: 10px;
+    padding: 0;
+    min-height: auto;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    cursor: pointer;
+    transition: color .2s ease;
 }
 
-#doka-raw-hub .hub-links a {
-    color: var(--hub-gold-light);
-    text-decoration: underline;
-    text-underline-offset: 3px;
+#doka-raw-calc .rc-choice:hover {
+    background: transparent;
+    border-color: transparent;
+    color: var(--rc-gold);
 }
 
-#doka-raw-hub .hub-faq details {
-    padding: 15px 0;
-    border-bottom: 1px solid var(--hub-border);
+#doka-raw-calc .rc-choice:has(input:checked) {
+    background: transparent;
+    border-color: transparent;
+    color: var(--rc-gold);
 }
 
-#doka-raw-hub .hub-faq details:first-child {
-    padding-top: 0;
-}
-
-#doka-raw-hub .hub-faq summary {
-    color: var(--hub-gold-light);
-    font-weight: 600;
+#doka-raw-calc .rc-choice input {
+    width: 18px;
+    height: 18px;
+    flex: 0 0 18px;
+    margin: 0;
+    accent-color: var(--rc-gold);
     cursor: pointer;
 }
 
-#doka-raw-hub .hub-faq details p {
-    margin: 10px 0 0;
-    color: var(--hub-muted);
+#doka-raw-calc .rc-choice-text {
+    min-width: 0;
+}
+
+#doka-raw-calc .rc-choice strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+#doka-raw-calc .rc-choice small {
+    display: none;
+}
+/* ОБЛАСТЬ КАЛЬКУЛЯТОРА */
+
+#doka-raw-calc .rc-module {
+    display: none;
+    margin-top: 20px;
+}
+
+#doka-raw-calc .rc-module.rc-visible {
+    display: block;
+}
+
+#doka-raw-calc .rc-frame-wrap {
+    overflow: hidden;
+    width: 100%;
+    background: var(--rc-panel);
+    border: 1px solid var(--rc-border);
+    border-radius: 13px;
+}
+
+#doka-raw-calc .rc-frame {
+    display: block;
+    width: 100%;
+    min-height: 1100px;
+    height: 1100px;
+    border: 0;
+    background: var(--rc-bg);
+}
+
+#doka-raw-calc .rc-empty {
+    padding: 28px 20px;
+    color: var(--rc-muted);
+    text-align: center;
+    background: #191c21;
+    border: 1px dashed rgba(197,164,94,.35);
+    border-radius: 10px;
     font-size: 14px;
 }
 
-@media (max-width: 700px) {
-    #doka-raw-hub {
-        padding: 20px 12px 38px;
+/* АДАПТИВНОСТЬ */
+
+@media (max-width: 650px) {
+    #doka-raw-calc {
+        padding: 22px 12px 40px;
     }
 
-    #doka-raw-hub .hub-panel,
-    #doka-raw-hub .hub-card {
-        padding: 17px 14px;
+    #doka-raw-calc .rc-panel {
+        padding: 16px;
     }
 
-    #doka-raw-hub .hub-modules,
-    #doka-raw-hub .hub-steps {
+    #doka-raw-calc .rc-choices {
         grid-template-columns: 1fr;
     }
 
-    #doka-raw-hub .hub-wide-card {
-        grid-column: auto;
+    #doka-raw-calc .rc-choice {
+        min-height: 59px;
+    }
+
+    #doka-raw-calc .rc-frame {
+        min-height: 1300px;
+        height: 1300px;
     }
 }
 </style>
@@ -312,351 +209,150 @@
 
 <body>
 
-<main id="doka-raw-hub">
-<div class="hub-container">
-
-    <!-- ГЛАВНЫЙ ЭКРАН -->
+<main id="doka-raw-calc">
+<div class="rc-container">
 
     <header>
-        <h1>Калькулятор черновых материалов для ремонта</h1>
-        <div class="hub-gold-line"></div>
+        <h1>Калькулятор черновых материалов</h1>
 
-        <p class="hub-intro">
-            Планирование ремонта начинается с определения объёмов работ
-            и потребности в материалах. DOKA-TEAM объединяет отдельные
-            расчёты штукатурки, стяжки, шпаклёвки, гипсокартонных конструкций
-            и инженерных систем в единую ведомость черновых материалов.
+        <p class="rc-intro">
+            Рассчитайте необходимое количество материалов для чернового этапа ремонта.
+            Выберите нужный раздел — калькулятор автоматически откроется ниже.
+            Результаты расчётов можно объединить в общую смету.
         </p>
 
-        <div class="hub-hint">
-            <strong>Назначение калькулятора:</strong>
-            определить ориентировочное количество материалов для подготовки
-            квартиры к чистовой отделке. Это не готовая смета подрядчика:
-            окончательные объёмы уточняются после замеров, обследования основания
-            и выбора конкретных материалов.
-        </div>
+        <div class="rc-gold-line"></div>
     </header>
+
+    <section class="rc-panel" aria-labelledby="rcSelectTitle">
+
+        <div class="rc-section-title">
+            <h2 id="rcSelectTitle">Выберите раздел расчёта</h2>
+            <p>Выберите один вариант. На странице будет показан только соответствующий калькулятор.</p>
+        </div>
+
+<div class="rc-choices" role="radiogroup" aria-label="Разделы расчёта">
+
+    <label class="rc-choice">
+        <input type="radio" name="rcModule" value="calc-shtukaturka.html">
+        <span class="rc-choice-text">
+            <strong>Штукатурка</strong>
+        </span>
+    </label>
+
+    <label class="rc-choice">
+        <input type="radio" name="rcModule" value="calc-styazhka.html">
+        <span class="rc-choice-text">
+            <strong>Стяжка пола</strong>
+        </span>
+    </label>
+
+    <label class="rc-choice">
+        <input type="radio" name="rcModule" value="calc-shpaklevka.html">
+        <span class="rc-choice-text">
+            <strong>Шпаклёвка</strong>
+        </span>
+    </label>
+
+    <label class="rc-choice">
+        <input type="radio" name="rcModule" value="calc-gipsokarton.html">
+        <span class="rc-choice-text">
+            <strong>Гипсокартон</strong>
+        </span>
+    </label>
+
+    <label class="rc-choice">
+        <input type="radio" name="rcModule" value="calc-inzhenernye-sistemy.html">
+        <span class="rc-choice-text">
+            <strong>Инженерные системы</strong>
+        </span>
+    </label>
+
+</div>
+
+        <div class="rc-module" id="rcModule">
+            <div class="rc-frame-wrap">
+                <iframe
+                    class="rc-frame"
+                    id="rcModuleFrame"
+                    title="Калькулятор черновых материалов"
+                    loading="lazy"
+                    allow="clipboard-read; clipboard-write">
+                </iframe>
+            </div>
+        </div>
+
+        <div class="rc-empty" id="rcEmpty">
+            Выберите раздел расчёта, чтобы открыть соответствующий калькулятор.
+        </div>
+
+    </section>
 
     <!-- ОБЩАЯ СМЕТА -->
 
-    <section class="hub-section" id="obshchaya-smeta">
-        <h2>Общая ведомость черновых материалов</h2>
-
-        <p class="hub-section-intro">
-            Сюда будут собираться результаты всех отдельных калькуляторов.
-            Одинаковые материалы объединяются, если совпадают их название,
-            единица измерения и характеристика.
-        </p>
-
-        <div id="doka-estimate-summary"></div>
-    </section>
-
-    <!-- ОТДЕЛЬНЫЕ КАЛЬКУЛЯТОРЫ -->
-
-    <section class="hub-section" id="kalkulyatory">
-        <h2>Выберите нужный калькулятор</h2>
-
-        <p class="hub-section-intro">
-            Каждый раздел рассчитывает свою группу материалов.
-            Результаты можно последовательно добавлять в общую ведомость,
-            не смешивая разные технологии и характеристики продукции.
-        </p>
-
-        <div class="hub-modules">
-
-            <article class="hub-card">
-                <div class="hub-card-number">01 / СТЕНЫ</div>
-                <h3>Калькулятор штукатурки</h3>
-
-                <p>
-                    Расчёт сухой штукатурной смеси по площади стен,
-                    средней толщине слоя и расходу конкретного состава.
-                </p>
-
-                <ul>
-                    <li>Гипсовые и цементные смеси</li>
-                    <li>Учёт дверных и оконных проёмов</li>
-                    <li>Расход в килограммах и мешках</li>
-                    <li>Резерв на потери</li>
-                </ul>
-
-                <a class="hub-card-link" href="/calc-shtukaturka.html">
-                    Открыть калькулятор
-                </a>
-            </article>
-
-            <article class="hub-card">
-                <div class="hub-card-number">02 / ПОЛ</div>
-                <h3>Калькулятор стяжки</h3>
-
-                <p>
-                    Определение количества смеси для устройства
-                    и выравнивания основания пола.
-                </p>
-
-                <ul>
-                    <li>Площадь и средняя толщина</li>
-                    <li>Расход сухой смеси</li>
-                    <li>Фиброволокно и армирующая сетка</li>
-                    <li>Фасовка и закупочный резерв</li>
-                </ul>
-
-                <a class="hub-card-link" href="/calc-styazhka.html">
-                    Открыть калькулятор
-                </a>
-            </article>
-
-            <article class="hub-card">
-                <div class="hub-card-number">03 / ПОДГОТОВКА ПОВЕРХНОСТЕЙ</div>
-                <h3>Калькулятор шпаклёвки</h3>
-
-                <p>
-                    Расчёт материалов для подготовки стен и потолков
-                    под окраску, обои и другие виды чистовой отделки.
-                </p>
-
-                <ul>
-                    <li>Стартовая и финишная шпаклёвка</li>
-                    <li>Толщина и количество слоёв</li>
-                    <li>Расход по технической карте</li>
-                    <li>Мешки и общий вес материала</li>
-                </ul>
-
-                <a class="hub-card-link" href="/calc-shpaklevka.html">
-                    Открыть калькулятор
-                </a>
-            </article>
-
-            <article class="hub-card">
-                <div class="hub-card-number">04 / КОНСТРУКЦИИ</div>
-                <h3>Калькулятор гипсокартона</h3>
-
-                <p>
-                    Расчёт листов и металлического каркаса
-                    для облицовки стен, перегородок и подвесных потолков.
-                </p>
-
-                <ul>
-                    <li>Профили UW, CW, UD и CD</li>
-                    <li>Стойки, направляющие и подвесы</li>
-                    <li>Соединители, крабы и крепёж</li>
-                    <li>Листы, утеплитель и лента</li>
-                </ul>
-
-                <a class="hub-card-link" href="/calc-gipsokarton.html">
-                    Открыть калькулятор
-                </a>
-            </article>
-
-            <article class="hub-card hub-wide-card">
-                <div class="hub-card-number">05 / КОММУНИКАЦИИ</div>
-                <h3>Калькулятор инженерных систем</h3>
-
-                <p>
-                    Отдельный расчёт материалов и комплектующих инженерных сетей.
-                    Потребность определяется по трассам, точкам подключения,
-                    проектным решениям и фактической конфигурации квартиры,
-                    а не только по общей площади помещения.
-                </p>
-
-                <ul>
-                    <li>Электрика: кабель, гофра, подрозетники, коробки и крепёж</li>
-                    <li>Водоснабжение и канализация: трубы, фитинги, выводы и арматура</li>
-                    <li>Отопление: трубопроводы, радиаторы и регулирующая арматура</li>
-                    <li>Вентиляция: воздуховоды, фасонные элементы и решётки</li>
-                    <li>Другие коммуникации и комплектующие</li>
-                </ul>
-
-                <a class="hub-card-link" href="/calc-inzhenernye-sistemy.html">
-                    Открыть калькулятор
-                </a>
-            </article>
-
-        </div>
-    </section>
-
-    <!-- ПОРЯДОК РАБОТЫ -->
-
-    <section class="hub-section">
-        <h2>Как пользоваться системой расчёта</h2>
-
-        <div class="hub-steps">
-
-            <div class="hub-step">
-                <strong>1. Выполните замеры</strong>
-                <p>
-                    Определите площади, периметры, высоты, проёмы,
-                    толщины слоёв и фактические длины коммуникаций.
-                </p>
-            </div>
-
-            <div class="hub-step">
-                <strong>2. Рассчитайте материалы</strong>
-                <p>
-                    Откройте нужные модули и внесите параметры.
-                    Каждый калькулятор сформирует собственный список материалов.
-                </p>
-            </div>
-
-            <div class="hub-step">
-                <strong>3. Соберите общую ведомость</strong>
-                <p>
-                    Сохраните результаты разделов. Общая ведомость
-                    объединит совпадающие позиции и покажет суммарную потребность.
-                </p>
-            </div>
-
-        </div>
-
-        <div class="hub-hint">
-            Данные общей ведомости сохраняются в браузере на этом устройстве.
-            Очистка данных сайта или использование другого браузера может
-            привести к потере локально сохранённых расчётов.
-        </div>
-    </section>
-
-    <!-- ЭКСПЕРТНЫЙ ТЕКСТ -->
-
-    <section class="hub-section hub-panel hub-article">
-        <h2>Что входит в черновые материалы при ремонте квартиры</h2>
-
-        <p>
-            Черновые материалы используются на этапе подготовки помещения
-            к чистовой отделке. Их перечень зависит от состояния квартиры,
-            типа основания, проектных решений и выбранной технологии ремонта.
-            Поэтому универсальный расчёт только по площади квартиры
-            не может обеспечить точную закупочную ведомость.
-        </p>
-
-        <h3>Подготовка и выравнивание стен</h3>
-
-        <p>
-            Для выравнивания стен могут применяться гипсовые или цементные
-            штукатурные составы. Количество смеси зависит от площади
-            оштукатуриваемой поверхности, средней толщины слоя и заявленного
-            производителем расхода. Дополнительно могут потребоваться грунтовки,
-            маяки, угловые профили, армирующие материалы и составы для заделки швов.
-        </p>
-
-        <h3>Подготовка основания пола</h3>
-
-        <p>
-            При устройстве стяжки учитываются площадь пола, средняя толщина,
-            тип смеси и особенности конструкции. В зависимости от проекта
-            могут понадобиться армирование, фиброволокно, демпферная лента,
-            разделительные или теплоизоляционные слои.
-        </p>
-
-        <h3>Шпаклёвочные работы</h3>
-
-        <p>
-            Шпаклёвочные составы подбираются с учётом основания и будущего
-            покрытия. Стартовые и финишные материалы могут иметь разный расход,
-            допустимую толщину слоя и назначение. Поэтому их следует считать
-            раздельно, а не объединять в одну условную норму.
-        </p>
-
-        <h3>Гипсокартонные конструкции</h3>
-
-        <p>
-            Для гипсокартонных систем недостаточно определить только площадь
-            листов. Необходимо учитывать конструкцию каркаса, шаг стоек,
-            высоту помещения, количество слоёв обшивки, проёмы, усиления,
-            подвесы, соединители и крепёж. Для перегородок дополнительно
-            учитываются обе стороны конструкции.
-        </p>
-
-        <h3>Инженерные системы</h3>
-
-        <p>
-            Электрика, водоснабжение, канализация, отопление и вентиляция
-            формируют самостоятельную часть чернового этапа. Для их расчёта
-            нужны длины трасс, количество точек, диаметры и типы труб,
-            сечения кабелей, фитинги, соединения и монтажные комплектующие.
-            Эти объёмы нельзя достоверно вывести только из площади квартиры.
-        </p>
-
-        <h3>Почему важно разделять расчёты</h3>
-
-        <p>
-            Разные материалы имеют собственные единицы измерения,
-            нормы расхода и правила закупки. Разделение на отдельные
-            калькуляторы позволяет точнее учитывать технологию,
-            не смешивать несовместимые позиции и корректировать
-            расчёт без повторного заполнения всей ведомости.
-        </p>
-    </section>
-
-    <!-- FAQ -->
-
-    <section class="hub-section hub-panel hub-faq">
-        <h2>Частые вопросы о расчёте черновых материалов</h2>
-
-        <details>
-            <summary>Можно ли рассчитать все материалы только по площади квартиры?</summary>
-            <p>
-                Нет. Площадь полезна для предварительной оценки, но штукатурка
-                зависит от площади и геометрии стен, стяжка — от площади пола
-                и толщины слоя, гипсокартон — от конструкции каркаса,
-                а инженерные системы — от реальных трасс и точек подключения.
-            </p>
-        </details>
-
-        <details>
-            <summary>Почему для каждого материала нужен отдельный калькулятор?</summary>
-            <p>
-                У материалов разные расчётные параметры. Например, шпаклёвка
-                рассчитывается по толщине и числу слоёв, стяжка — по объёму
-                и расходу смеси, а гипсокартон — по листам, профилям,
-                соединителям и крепежу.
-            </p>
-        </details>
-
-        <details>
-            <summary>Сохраняются ли результаты разных калькуляторов?</summary>
-            <p>
-                Да. Результаты отдельных модулей собираются в общей ведомости
-                и сохраняются в локальном хранилище браузера на текущем устройстве.
-            </p>
-        </details>
-
-        <details>
-            <summary>Является ли результат точной сметой закупки?</summary>
-            <p>
-                Это расчётная потребность в материалах. Перед закупкой
-                необходимо проверить фактические размеры, технические карты
-                производителей, совместимость материалов, комплектацию систем
-                и условия монтажа.
-            </p>
-        </details>
-    </section>
-
-    <!-- ИНСТРУМЕНТЫ И ПОЛЕЗНЫЕ ССЫЛКИ -->
-
-    <section class="hub-section hub-panel">
-        <h2>Другие инструменты DOKA-TEAM</h2>
-
-        <p class="hub-section-intro">
-            Расчёт материалов — часть планирования ремонта.
-            Для оценки бюджета и последовательности работ используйте
-            дополнительные инструменты и материалы.
-        </p>
-
-        <div class="hub-links">
-            <a href="/price.html">Калькулятор стоимости ремонта</a>
-            <a href="/calc-elekrika.html">Калькулятор электрики</a>
-            <a href="/blog.html">Статьи о ремонте</a>
-            <a href="/blog-post-poetapnyj-remont-byudzhet.html">Этапы ремонта и бюджет</a>
-            <a href="/blog-post-shpaklevochnye-materialy.html">Шпаклёвочные материалы</a>
-            <a href="/blog-post-smeta-chernovyh-materialov.html">Смета черновых материалов</a>
-        </div>
-    </section>
+    <div id="doka-estimate-summary"></div>
 
 </div>
 </main>
 
-<!-- Общий механизм ведомости материалов -->
 <script src="/doka-estimate.js" defer></script>
+
+<script>
+(function () {
+    "use strict";
+
+    const root = document.getElementById("doka-raw-calc");
+    if (!root) return;
+
+    const choices = root.querySelectorAll('input[name="rcModule"]');
+    const moduleBox = root.querySelector("#rcModule");
+    const frame = root.querySelector("#rcModuleFrame");
+    const empty = root.querySelector("#rcEmpty");
+
+    let currentModule = "";
+
+    choices.forEach(function (radio) {
+        radio.addEventListener("change", function () {
+            if (!radio.checked) return;
+
+            const file = radio.value;
+
+            if (!file || !/^[a-z0-9-]+\.html$/i.test(file)) {
+                return;
+            }
+
+            moduleBox.classList.add("rc-visible");
+            empty.style.display = "none";
+
+            if (currentModule !== file) {
+                currentModule = file;
+                frame.src = "/" + file;
+            }
+
+            moduleBox.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        });
+    });
+
+    // Автоматическая высота отдельного HTML-модуля.
+    window.addEventListener("message", function (event) {
+        if (event.origin !== window.location.origin) return;
+
+        const data = event.data;
+
+        if (!data || data.type !== "doka:frame-resize") return;
+
+        const height = Number(data.height);
+
+        if (!Number.isFinite(height)) return;
+
+        frame.style.height = Math.max(700, Math.min(10000, height)) + "px";
+    });
+
+})();
+</script>
 
 </body>
 </html>
