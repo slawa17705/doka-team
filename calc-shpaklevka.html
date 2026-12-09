@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -8,6 +7,7 @@
 
 <title>Калькулятор шпаклёвки — DOKA-TEAM</title>
 <meta name="description" content="Расчёт количества и стоимости стартовой и финишной шпаклёвки, грунтовки и абразивных материалов.">
+<link rel="canonical" href="https://doka-team.ru/calc-shpaklevka.html">
 
 <style>
 #doka-putty {
@@ -90,6 +90,8 @@
 #doka-putty .muted{color:var(--muted);font-size:12px}
 #doka-putty .footer-note{color:var(--muted);font-size:12px;margin-top:18px}
 #doka-putty .total-cost{color:var(--gold-light);font-size:25px;font-weight:800}
+#doka-putty .home-link{display:inline-flex;align-items:center;margin:0 0 18px;padding:9px 15px;border:1px solid var(--gold);border-radius:8px;color:#17191d;background:var(--gold);font-size:13px;font-weight:700;text-decoration:none}
+#doka-putty .home-link:hover{background:var(--gold-light)}
 @media(max-width:700px){
     #doka-putty{padding:20px 12px 38px}
     #doka-putty .panel{padding:17px 14px}
@@ -114,6 +116,8 @@
 <body>
 <main id="doka-putty">
 <div class="container">
+
+<nav><a class="home-link" href="https://doka-team.ru/">← На главную DOKA-TEAM</a></nav>
 
 <header>
     <h1>Калькулятор шпаклёвки</h1>
@@ -551,10 +555,7 @@
             pack,
             category,
             store,
-            specification:
-                specification +
-                ". Цена упаковки: " + (price > 0 ? money(price) : "не указана") +
-                ". Стоимость позиции: " + (price > 0 ? money(total) : "не рассчитана"),
+            specification: specification,
             price,
             total,
             url: storeUrl
@@ -796,4 +797,3 @@
 </script>
 </body>
 </html>
-```
