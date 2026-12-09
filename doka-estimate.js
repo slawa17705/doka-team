@@ -452,6 +452,80 @@ function addStyles() {
             border-radius: 8px;
         }
 
+        
+/* Независимое раскрытие каждого раздела */
+
+.doka-estimate-section {
+    padding: 0;
+    overflow: hidden;
+}
+
+.doka-estimate-section-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 17px;
+    cursor: pointer;
+    list-style: none;
+    transition: background .2s ease;
+}
+
+.doka-estimate-section-summary::-webkit-details-marker {
+    display: none;
+}
+
+.doka-estimate-section-summary:hover {
+    background: rgba(214, 179, 106, .07);
+}
+
+.doka-estimate-section-title strong,
+.doka-estimate-section-title small {
+    display: block;
+}
+
+.doka-estimate-section-title strong {
+    color: #d6b36a;
+    font-size: 15px;
+}
+
+.doka-estimate-section-title small {
+    margin-top: 5px;
+    color: #999;
+    font-size: 12px;
+}
+
+.doka-estimate-section-toggle {
+    flex: 0 0 10px;
+    width: 10px;
+    height: 10px;
+    border-right: 2px solid #d6b36a;
+    border-bottom: 2px solid #d6b36a;
+    transform: rotate(45deg);
+    transition: transform .2s ease;
+    margin-top: -5px;
+}
+
+.doka-estimate-section[open] .doka-estimate-section-toggle {
+    transform: rotate(225deg);
+    margin-top: 5px;
+}
+
+.doka-estimate-section-content {
+    padding: 0 17px 17px;
+    border-top: 1px solid #383838;
+}
+
+.doka-estimate-section-heading {
+    padding-top: 14px;
+}
+
+.doka-estimate-section-heading strong {
+    color: #aaa;
+    font-size: 13px;
+}
+
+
         .doka-estimate-section-heading {
             display: flex;
             justify-content: space-between;
