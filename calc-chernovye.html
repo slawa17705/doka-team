@@ -244,6 +244,13 @@ body {
     border: 0;
     background: transparent;
 }
+    #doka-raw-calc .rc-frame {
+    display: none;
+}
+
+#doka-raw-calc .rc-frame.rc-frame-active {
+    display: block;
+}
 
 #doka-raw-calc .rc-frame:focus-visible {
     outline: 2px solid var(--rc-gold);
@@ -405,15 +412,31 @@ body {
         </div>
 
         <div class="rc-module" id="rcModule">
-            <div class="rc-frame-wrap">
-                <iframe
-                    class="rc-frame"
-                    id="rcModuleFrame"
-                    title="Калькулятор черновых материалов"
-                    loading="lazy"
-                    allow="clipboard-read; clipboard-write">
-                </iframe>
-            </div>
+<div class="rc-frame-wrap">
+    <iframe class="rc-frame"
+        data-module="calc-shtukaturka.html"
+        title="Калькулятор штукатурки"
+        loading="lazy"
+        allow="clipboard-read; clipboard-write"></iframe>
+
+    <iframe class="rc-frame"
+        data-module="calc-styazhka.html"
+        title="Калькулятор стяжки"
+        loading="lazy"
+        allow="clipboard-read; clipboard-write"></iframe>
+
+    <iframe class="rc-frame"
+        data-module="calc-shpaklevka.html"
+        title="Калькулятор шпаклёвки"
+        loading="lazy"
+        allow="clipboard-read; clipboard-write"></iframe>
+
+    <iframe class="rc-frame"
+        data-module="calc-gipsokarton.html"
+        title="Калькулятор гипсокартона"
+        loading="lazy"
+        allow="clipboard-read; clipboard-write"></iframe>
+</div>
         </div>
 
         <div class="rc-empty" id="rcEmpty" aria-live="polite">
@@ -441,8 +464,9 @@ body {
 
     const choices = root.querySelectorAll('input[name="rcModule"]');
     const moduleBox = root.querySelector("#rcModule");
-    const frame = root.querySelector("#rcModuleFrame");
     const empty = root.querySelector("#rcEmpty");
+
+    const frames = root.querySelectorAll(".rc-frame");
 
     const allowedModules = new Set([
         "calc-shtukaturka.html",
@@ -452,10 +476,20 @@ body {
     ]);
 
     let currentModule = "";
+    let currentFrame = null;
+
+    // Получение iframe по имени файла
+    function getFrame(file) {
+        return Array.from(frames).find(function (item) {
+            return item.dataset.module === file;
+        });
+    }
 
     // Открытие выбранного калькулятора
     choices.forEach(function (radio) {
+
         radio.addEventListener("change", function () {
+
             if (!radio.checked) return;
 
             const file = radio.value;
@@ -465,42 +499,79 @@ body {
                 return;
             }
 
+            const selectedFrame = getFrame(file);
+
+            if (!selectedFrame) {
+                console.error("Не найден iframe:", file);
+                return;
+            }
+
+            currentModule = file;
+            currentFrame = selectedFrame;
+
+            // Скрываем остальные калькуляторы,
+            // но не выгружаем их из страницы.
+            frames.forEach(function (item) {
+                item.classList.toggle(
+                    "rc-frame-active",
+                    item === selectedFrame
+                );
+            });
+
             moduleBox.classList.add("rc-visible");
             empty.style.display = "none";
 
-            if (currentModule !== file) {
-                currentModule = file;
+            // Загружаем калькулятор только при первом открытии.
+            // При повторном выборе его введённые данные сохраняются.
+            if (selectedFrame.dataset.loaded !== "true") {
 
-                frame.style.height = "";
-                frame.src = "/" + file;
+                selectedFrame.dataset.loaded = "true";
+                selectedFrame.src = "/" + file;
+
             }
 
             moduleBox.scrollIntoView({
                 behavior: "smooth",
                 block: "start"
             });
+
         });
+
     });
 
-    // Обработка загрузки iframe
-    frame.addEventListener("load", function () {
-        if (!frame.src || frame.src === "about:blank") return;
+    // Обработка загрузки каждого iframe
+    frames.forEach(function (frame) {
 
-        frame.setAttribute(
-            "title",
-            "Калькулятор: " +
-            (currentModule || "черновые материалы")
-        );
+        frame.addEventListener("load", function () {
+
+            const file = frame.dataset.module || "";
+
+            const titles = {
+                "calc-shtukaturka.html": "Калькулятор штукатурки стен",
+                "calc-styazhka.html": "Калькулятор стяжки пола",
+                "calc-shpaklevka.html": "Калькулятор шпаклёвки",
+                "calc-gipsokarton.html": "Калькулятор гипсокартона"
+            };
+
+            frame.setAttribute(
+                "title",
+                titles[file] || "Калькулятор черновых материалов"
+            );
+
+        });
+
     });
 
-    // Приём сообщений от дочернего калькулятора
+    // Приём сообщений от выбранного дочернего калькулятора
     window.addEventListener("message", function (event) {
 
-        // Разрешаем сообщения только с текущего домена
+        // Только сообщения с текущего домена
         if (event.origin !== window.location.origin) return;
 
-        // Сообщения должны приходить только от выбранного iframe
-        if (event.source !== frame.contentWindow) return;
+        // Только от активного iframe
+        if (!currentFrame || event.source !== currentFrame.contentWindow) {
+            return;
+        }
 
         const data = event.data;
 
@@ -518,7 +589,7 @@ body {
                 return;
             }
 
-            frame.style.height =
+            currentFrame.style.height =
                 Math.max(700, Math.min(10000, height)) + "px";
 
             return;
@@ -540,24 +611,22 @@ body {
             }
 
             window.DOKAEstimate.removeSection(sectionId);
+
             return;
         }
 
-        // Сохранение результатов дочернего калькулятора
+        // Сохранение результатов
         if (data.type === "doka:estimate-save") {
 
-            // Поддержка двух форматов:
-            // 1. data.section — старый формат;
-            // 2. data.sectionId + data.title + data.items — новый формат.
-
-            const section = data.section && typeof data.section === "object"
-                ? data.section
-                : {
-                    id: data.sectionId,
-                    title: data.title || data.sectionTitle,
-                    subtitle: data.subtitle || "",
-                    items: data.items
-                };
+            const section =
+                data.section && typeof data.section === "object"
+                    ? data.section
+                    : {
+                        id: data.sectionId,
+                        title: data.title || data.sectionTitle,
+                        subtitle: data.subtitle || "",
+                        items: data.items
+                    };
 
             if (!Array.isArray(section.items)) {
                 console.error("Некорректный список материалов.");
@@ -588,7 +657,6 @@ body {
 
             if (saved) {
 
-                // Обновляем отображение сохранённых разделов
                 if (
                     typeof window.DOKAEstimate.refresh === "function"
                 ) {
@@ -596,10 +664,12 @@ body {
                 }
 
             } else {
+
                 console.error(
                     "Не удалось сохранить раздел:",
                     sectionTitle
                 );
+
             }
 
             return;
