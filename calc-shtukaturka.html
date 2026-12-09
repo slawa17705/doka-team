@@ -738,7 +738,7 @@ body{
         const bagWeight = Math.max(1,number('rcBagWeight'));
         const plasterReserve = number('rcPlasterReserve')/100;
 
-        const plasterKg = wall * thickness * consumption / 10 * (1+plasterReserve);
+        const plasterKg = wall * thickness * consumption * (1 + plasterReserve);
         const plasterBags = plasterKg > 0 ? ceil(plasterKg/bagWeight) : 0;
 
         const primerEnabled = $('rcPrimerEnabled').checked;
