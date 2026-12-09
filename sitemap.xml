@@ -277,6 +277,49 @@
         <loc>https://doka-team.ru/remont-zhk-zhemchuzhina.html</loc>
         <priority>0.8</priority>
     </url>
-
+    <url>
+        <loc>https://doka-team.ru/add-review.html</loc>
+        <priority>0.5</priority>
+    </url>
+    <url>
+        <loc>https://doka-team.ru/blog-plitka.html</loc>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://doka-team.ru/blog-post-malyarnye-raboty.html</loc>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://doka-team.ru/blog-post-poetapnyj-remont-byudzhet.html</loc>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://doka-team.ru/blog-post-shpaklevochnye-materialy.html</loc>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://doka-team.ru/blog-post-shtukaturka.html</loc>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://doka-team.ru/blog-post-smeta-chernovyh-materialov.html</loc>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://doka-team.ru/calc-chernovye.html</loc>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>https://doka-team.ru/calc-gipsokarton.html</loc>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://doka-team.ru/calc-shtukaturka.html</loc>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://doka-team.ru/service-kapital.html</loc>
+        <priority>0.8</priority>
+    </url>
 
 </urlset>
