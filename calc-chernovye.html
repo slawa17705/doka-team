@@ -53,6 +53,45 @@ body {
     margin: 0 auto;
 }
 
+/* ВЕРХНЯЯ НАВИГАЦИЯ */
+
+#doka-raw-calc .rc-top-nav {
+    display: flex;
+    justify-content: flex-start;
+    margin-bottom: 25px;
+}
+
+#doka-raw-calc .rc-home-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 42px;
+    padding: 9px 18px;
+    color: #17191d;
+    background: var(--rc-gold);
+    border: 1px solid var(--rc-gold);
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.3;
+    text-decoration: none;
+    text-shadow: none;
+    transition: background .2s ease, transform .2s ease;
+}
+
+#doka-raw-calc .rc-home-button:hover {
+    color: #17191d;
+    background: var(--rc-gold-light);
+    border-color: var(--rc-gold-light);
+    transform: translateY(-2px);
+}
+
+#doka-raw-calc .rc-home-button:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+}
+
 /* ЗАГОЛОВКИ */
 
 #doka-raw-calc h1 {
@@ -157,6 +196,11 @@ body {
     cursor: pointer;
 }
 
+#doka-raw-calc .rc-choice input:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+}
+
 #doka-raw-calc .rc-choice-text {
     min-width: 0;
 }
@@ -199,6 +243,11 @@ body {
     height: 1100px;
     border: 0;
     background: transparent;
+}
+
+#doka-raw-calc .rc-frame:focus-visible {
+    outline: 2px solid var(--rc-gold);
+    outline-offset: -2px;
 }
 
 /* ПУСТОЕ СОСТОЯНИЕ */
@@ -279,6 +328,11 @@ body {
     #doka-raw-calc .rc-intro {
         font-size: 14px;
     }
+
+    #doka-raw-calc .rc-home-button {
+        min-height: 40px;
+        padding: 8px 14px;
+    }
 }
 </style>
 </head>
@@ -287,6 +341,13 @@ body {
 
 <main id="doka-raw-calc">
 <div class="rc-container">
+
+    <nav class="rc-top-nav" aria-label="Основная навигация">
+        <a class="rc-home-button" href="/" aria-label="Перейти на главную страницу DOKA-TEAM">
+            <span aria-hidden="true">←</span>
+            На главную
+        </a>
+    </nav>
 
     <header>
         <h1>Калькулятор черновых материалов</h1>
@@ -361,7 +422,7 @@ body {
 
     </section>
 
-    <!-- Здесь отображаются сохранённые разделы из выбранных калькуляторов -->
+    <!-- СОХРАНЁННЫЕ РАЗДЕЛЫ -->
     <div id="doka-estimate-summary"></div>
 
 </div>
@@ -383,16 +444,24 @@ body {
     const frame = root.querySelector("#rcModuleFrame");
     const empty = root.querySelector("#rcEmpty");
 
+    const allowedModules = new Set([
+        "calc-shtukaturka.html",
+        "calc-styazhka.html",
+        "calc-shpaklevka.html",
+        "calc-gipsokarton.html"
+    ]);
+
     let currentModule = "";
 
-    // Выбор и открытие дочернего калькулятора
+    // Открытие выбранного калькулятора
     choices.forEach(function (radio) {
         radio.addEventListener("change", function () {
             if (!radio.checked) return;
 
             const file = radio.value;
 
-            if (!file || !/^[a-z0-9-]+\.html$/i.test(file)) {
+            if (!allowedModules.has(file)) {
+                console.error("Недопустимый файл калькулятора:", file);
                 return;
             }
 
@@ -401,6 +470,7 @@ body {
 
             if (currentModule !== file) {
                 currentModule = file;
+
                 frame.style.height = "";
                 frame.src = "/" + file;
             }
@@ -412,10 +482,24 @@ body {
         });
     });
 
+    // Обработка загрузки iframe
+    frame.addEventListener("load", function () {
+        if (!frame.src || frame.src === "about:blank") return;
+
+        frame.setAttribute(
+            "title",
+            "Калькулятор: " +
+            (currentModule || "черновые материалы")
+        );
+    });
+
     // Приём сообщений от дочернего калькулятора
     window.addEventListener("message", function (event) {
 
+        // Разрешаем сообщения только с текущего домена
         if (event.origin !== window.location.origin) return;
+
+        // Сообщения должны приходить только от выбранного iframe
         if (event.source !== frame.contentWindow) return;
 
         const data = event.data;
@@ -424,9 +508,15 @@ body {
 
         // Автоматическая высота iframe
         if (data.type === "doka:frame-resize") {
+
             const height = Number(data.height);
 
-            if (!Number.isFinite(height)) return;
+            if (
+                !Number.isFinite(height) ||
+                height < 0
+            ) {
+                return;
+            }
 
             frame.style.height =
                 Math.max(700, Math.min(10000, height)) + "px";
@@ -456,13 +546,22 @@ body {
         // Сохранение результатов дочернего калькулятора
         if (data.type === "doka:estimate-save") {
 
+            const section = data.section;
+
             if (
-                !data.section ||
-                typeof data.section !== "object" ||
-                !Array.isArray(data.section.items)
+                !section ||
+                typeof section !== "object" ||
+                !Array.isArray(section.items)
             ) {
                 return;
             }
+
+            const sectionId = String(section.id || "").trim();
+            const sectionTitle = String(section.title || "").trim();
+
+            if (!/^[a-z0-9_-]+$/i.test(sectionId)) return;
+            if (!sectionTitle || sectionTitle.length > 150) return;
+            if (section.items.length > 200) return;
 
             if (
                 !window.DOKAEstimate ||
@@ -472,10 +571,13 @@ body {
                 return;
             }
 
-            const saved = window.DOKAEstimate.saveSection(data.section);
+            const saved = window.DOKAEstimate.saveSection(section);
 
             if (!saved) {
-                console.error("Не удалось сохранить раздел:", data.section.title);
+                console.error(
+                    "Не удалось сохранить раздел:",
+                    sectionTitle
+                );
             }
         }
 
