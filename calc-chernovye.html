@@ -336,20 +336,45 @@
         });
     });
 
-    // Автоматическая высота отдельного HTML-модуля.
-    window.addEventListener("message", function (event) {
-        if (event.origin !== window.location.origin) return;
 
-        const data = event.data;
+window.addEventListener("message", function (event) {
+    if (event.origin !== window.location.origin) return;
+    if (event.source !== frame.contentWindow) return;
 
-        if (!data || data.type !== "doka:frame-resize") return;
+    const data = event.data;
 
+    if (!data || typeof data !== "object") return;
+
+    // Автоматическая высота модуля
+    if (data.type === "doka:frame-resize") {
         const height = Number(data.height);
 
         if (!Number.isFinite(height)) return;
 
-        frame.style.height = Math.max(700, Math.min(10000, height)) + "px";
-    });
+        frame.style.height =
+            Math.max(700, Math.min(10000, height)) + "px";
+
+        return;
+    }
+
+    // Передача результатов в общую смету
+    if (data.type === "doka:estimate-save") {
+        if (!data.section || !Array.isArray(data.section.items)) return;
+
+        if (!window.DOKAEstimate ||
+            typeof window.DOKAEstimate.saveSection !== "function") {
+            console.error("DOKAEstimate не загружен.");
+            return;
+        }
+
+        window.DOKAEstimate.saveSection(data.section);
+
+
+
+        console.log("Раздел добавлен в общую смету:", data.section.title);
+    }
+});
+
 
 })();
 </script>
