@@ -320,6 +320,28 @@ body {
     }
 }
 
+
+/* Мобильная версия: тёмный текст на светлом bodyMob.webp.
+   Фоновое изображение и его положение остаются без изменений. */
+@media (max-width: 767px) {
+    #doka-raw-calc,
+    #doka-raw-calc :not(input):not(button):not(a):not(img) {
+        color: #17191d !important;
+        text-shadow: none !important;
+    }
+
+    #doka-raw-calc .rc-home-button,
+    #doka-raw-calc .rc-home-button:hover {
+        color: #17191d !important;
+    }
+
+    #doka-raw-calc .rc-choice:hover,
+    #doka-raw-calc .rc-choice:has(input:checked) {
+        color: #17191d !important;
+    }
+}
+
+
 @media (max-width: 420px) {
     #doka-raw-calc {
         padding: 25px 14px;
