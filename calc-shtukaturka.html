@@ -3,1809 +3,1053 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#17191d">
-
-<title>Калькулятор штукатурки — DOKA-TEAM</title>
-<meta name="description" content="Расчёт штукатурки стен: размеры помещений, площадь стен, расход смеси, грунтовка, маяки, сетка, товары, цены и стоимость материалов.">
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Калькулятор штукатурки стен — DOKA-TEAM</title>
 <style>
 :root {
-  --doka-gold: #d4af37;
-  --doka-gold-light: #e5c76d;
-  --doka-text: #fff;
-  --doka-muted: rgba(255,255,255,.72);
-  --doka-border: rgba(255,255,255,.16);
+    --gold: #d4af37;
+    --gold-light: #e5c158;
+    --glass: rgba(255,255,255,.05);
+    --border: rgba(255,255,255,.15);
+    --white: #fff;
+    --muted: rgba(255,255,255,.72);
 }
-
 * { box-sizing: border-box; }
-
+html { scroll-behavior: smooth; }
 body {
-  margin: 0;
-  color: var(--doka-text);
-  background: url('/image/ice-crystals-fon1.webp') center center / cover fixed no-repeat;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 22px 14px;
+    color: var(--white);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: url('image/ice-crystals-fon1.webp') no-repeat center center fixed;
+    background-size: cover;
 }
-
-#doka-plaster {
-  width: 100%;
-  min-height: 100vh;
-  padding: 28px 16px 48px;
-  line-height: 1.55;
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+.rc-container {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 38px 34px;
+    border-radius: 14px;
+    background: url('image/glass-bg1.webp') no-repeat center center;
+    background-size: cover;
+    box-shadow: 0 25px 60px rgba(0,0,0,.5);
 }
-
-#doka-plaster * { box-sizing: border-box; }
-
-#doka-plaster .dp-container {
-  width: 100%;
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: 38px 34px;
-  background: url('/image/glass-bg1.webp') center center / cover no-repeat;
-  border: 1px solid rgba(255,255,255,.12);
-  border-radius: 14px;
-  box-shadow: 0 25px 60px rgba(0,0,0,.5);
-  backdrop-filter: blur(12px);
+.rc-title {
+    margin: 0;
+    text-align: center;
+    font-size: 25px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .4px;
 }
-
-#doka-plaster h1,
-#doka-plaster h2,
-#doka-plaster h3,
-#doka-plaster p { margin-top: 0; }
-
-#doka-plaster h1 {
-  margin-bottom: 12px;
-  text-align: center;
-  text-transform: uppercase;
-  font-size: clamp(20px, 3vw, 24px);
-  font-weight: 800;
-  line-height: 1.3;
+.rc-title-line {
+    width: 50px;
+    height: 3px;
+    margin: 14px auto 28px;
+    background: var(--gold);
 }
-
-#doka-plaster h2 {
-  margin-bottom: 8px;
-  padding-bottom: 9px;
-  color: var(--doka-gold);
-  border-bottom: 1px solid rgba(255,255,255,.12);
-  font-size: 19px;
+.rc-intro {
+    margin: 0 auto 25px;
+    max-width: 800px;
+    color: rgba(255,255,255,.88);
+    font-size: 15px;
+    line-height: 1.65;
+    text-align: center;
 }
-
-#doka-plaster h3 {
-  margin-bottom: 12px;
-  font-size: 16px;
+.rc-section {
+    margin-top: 25px;
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: rgba(0,0,0,.22);
 }
-
-#doka-plaster .dp-gold-line {
-  width: 50px;
-  height: 3px;
-  margin: 16px auto 24px;
-  background: var(--doka-gold);
+.rc-section h2 {
+    margin: 0 0 18px;
+    padding-bottom: 11px;
+    color: var(--gold);
+    font-size: 19px;
+    border-bottom: 1px solid rgba(255,255,255,.12);
 }
-
-#doka-plaster .dp-intro {
-  max-width: 850px;
-  margin: 0 auto 20px;
-  color: rgba(255,255,255,.9);
-  font-size: 15px;
-  text-align: center;
+.rc-section h3 {
+    margin: 18px 0 12px;
+    color: var(--gold-light);
+    font-size: 16px;
 }
-
-#doka-plaster .dp-panel {
-  margin-bottom: 18px;
-  padding: 22px;
-  background: rgba(255,255,255,.045);
-  border: 1px solid var(--doka-border);
-  border-radius: 12px;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.035);
+.rc-muted, .rc-help {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.5;
 }
-
-#doka-plaster .dp-panel-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 14px;
-  margin-bottom: 17px;
+.rc-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 14px;
 }
-
-#doka-plaster .dp-panel-head p {
-  margin: 5px 0 0;
-  color: var(--doka-muted);
-  font-size: 13px;
+.rc-field { min-width: 0; }
+.rc-field label {
+    display: block;
+    margin-bottom: 7px;
+    color: rgba(255,255,255,.9);
+    font-size: 14px;
 }
-
-#doka-plaster .dp-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+.rc-field input, .rc-field select {
+    width: 100%;
+    min-height: 43px;
+    padding: 10px 12px;
+    color: #fff;
+    background: rgba(0,0,0,.42);
+    border: 1px solid rgba(255,255,255,.23);
+    border-radius: 7px;
+    outline: none;
 }
-
-#doka-plaster .dp-grid-3 {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
+.rc-field input:focus, .rc-field select:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 2px rgba(212,175,55,.15);
 }
-
-#doka-plaster .dp-field { min-width: 0; }
-
-#doka-plaster .dp-field label {
-  display: block;
-  margin-bottom: 6px;
-  color: var(--doka-muted);
-  font-size: 13px;
+.rc-field select option { color: #111; }
+.rc-field small {
+    display: block;
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.4;
 }
-
-#doka-plaster .dp-field input,
-#doka-plaster .dp-field select {
-  display: block;
-  width: 100%;
-  min-height: 44px;
-  padding: 10px 12px;
-  color: #fff;
-  background: rgba(0,0,0,.38);
-  border: 1px solid rgba(255,255,255,.2);
-  border-radius: 8px;
-  font: inherit;
-  outline: none;
+.rc-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 14px 0;
+    color: rgba(255,255,255,.9);
+    font-size: 14px;
+    line-height: 1.45;
 }
-
-#doka-plaster .dp-field select option {
-  color: #fff;
-  background: #22252b;
+.rc-check input {
+    width: 17px;
+    height: 17px;
+    margin-top: 1px;
+    accent-color: var(--gold);
+    flex: 0 0 auto;
 }
-
-#doka-plaster .dp-field input:focus,
-#doka-plaster .dp-field select:focus {
-  border-color: var(--doka-gold);
-  box-shadow: 0 0 0 2px rgba(212,175,55,.15);
+.rc-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 42px;
+    padding: 10px 18px;
+    color: #111;
+    font-weight: 700;
+    background: var(--gold);
+    border: 0;
+    border-radius: 7px;
+    transition: .2s ease;
 }
-
-#doka-plaster .dp-field small {
-  display: block;
-  margin-top: 5px;
-  color: var(--doka-muted);
-  font-size: 11px;
+.rc-btn:hover { background: var(--gold-light); transform: translateY(-1px); }
+.rc-btn-secondary {
+    color: #fff;
+    background: rgba(255,255,255,.1);
+    border: 1px solid rgba(255,255,255,.25);
 }
-
-#doka-plaster .dp-muted { color: var(--doka-muted); }
-
-#doka-plaster .dp-hint {
-  margin: 16px 0 0;
-  padding: 15px 18px;
-  color: rgba(255,255,255,.86);
-  background: rgba(212,175,55,.1);
-  border-left: 4px solid var(--doka-gold);
-  border-radius: 0 9px 9px 0;
-  font-size: 13px;
+.rc-btn-secondary:hover { color: #111; background: var(--gold-light); }
+.rc-btn-danger {
+    color: #fff;
+    background: rgba(160,40,40,.55);
+    border: 1px solid rgba(255,255,255,.18);
 }
-
-#doka-plaster .dp-check {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  color: #fff;
-  font-size: 13px;
-  cursor: pointer;
+.rc-btn-danger:hover { background: #a52e2e; }
+.rc-room {
+    margin-top: 14px;
+    padding: 17px;
+    border: 1px solid rgba(255,255,255,.17);
+    border-radius: 9px;
+    background: rgba(255,255,255,.045);
 }
-
-#doka-plaster .dp-check input {
-  width: 17px;
-  height: 17px;
-  accent-color: var(--doka-gold);
+.rc-room-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
 }
-
-#doka-plaster .dp-wall {
-  margin-bottom: 13px;
-  padding: 17px;
-  background: rgba(0,0,0,.22);
-  border: 1px solid var(--doka-border);
-  border-radius: 10px;
+.rc-room-head strong { color: var(--gold-light); }
+.rc-room-actions { display: flex; gap: 7px; flex-wrap: wrap; }
+.rc-room-actions button { min-height: 32px; padding: 5px 10px; font-size: 12px; }
+.rc-room-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0,1fr));
+    gap: 12px;
 }
-
-#doka-plaster .dp-wall-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 14px;
+.rc-table-wrap { width: 100%; overflow-x: auto; }
+.rc-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 560px;
+    font-size: 13px;
 }
-
-#doka-plaster .dp-wall-head strong { font-size: 15px; }
-
-#doka-plaster .dp-wall-area {
-  margin-top: 4px;
-  color: var(--doka-gold-light);
-  font-size: 12px;
+.rc-table th, .rc-table td {
+    padding: 10px 9px;
+    text-align: left;
+    border-bottom: 1px solid rgba(255,255,255,.13);
 }
-
-#doka-plaster .dp-remove {
-  padding: 6px 10px;
-  color: #f0aaaa;
-  background: transparent;
-  border: 1px solid rgba(220,100,100,.45);
-  border-radius: 7px;
-  font-size: 12px;
-  cursor: pointer;
+.rc-table th { color: var(--gold-light); font-weight: 700; }
+.rc-table td { color: rgba(255,255,255,.9); }
+.rc-total-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0,1fr));
+    gap: 10px;
+    margin-top: 16px;
 }
-
-#doka-plaster .dp-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 10px 19px;
-  color: #17191d;
-  background: var(--doka-gold);
-  border: 1px solid var(--doka-gold);
-  border-radius: 8px;
-  font: inherit;
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: .2s ease;
+.rc-total {
+    padding: 14px;
+    border-radius: 8px;
+    background: rgba(212,175,55,.11);
+    border: 1px solid rgba(212,175,55,.25);
 }
-
-#doka-plaster .dp-btn:hover {
-  background: var(--doka-gold-light);
-  border-color: var(--doka-gold-light);
-  transform: translateY(-1px);
+.rc-total span {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--muted);
+    font-size: 12px;
 }
-
-#doka-plaster .dp-btn-secondary {
-  color: var(--doka-gold-light);
-  background: rgba(0,0,0,.18);
-  border-color: rgba(212,175,55,.65);
+.rc-total strong { color: var(--gold-light); font-size: 19px; }
+.rc-result-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    padding: 11px 0;
+    border-bottom: 1px solid rgba(255,255,255,.12);
 }
-
-#doka-plaster .dp-btn-secondary:hover {
-  color: #17191d;
-  background: var(--doka-gold-light);
+.rc-result-row:last-child { border-bottom: 0; }
+.rc-result-row span { color: rgba(255,255,255,.85); font-size: 14px; }
+.rc-result-row strong { color: var(--gold-light); white-space: nowrap; }
+.rc-products {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 14px;
+    margin-top: 15px;
 }
-
-#doka-plaster .dp-btn:disabled {
-  opacity: .4;
-  cursor: not-allowed;
-  transform: none;
+.rc-product {
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid rgba(255,255,255,.17);
+    border-radius: 10px;
+    background: rgba(0,0,0,.27);
 }
-
-#doka-plaster .dp-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 17px;
+.rc-product-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
 }
-
-#doka-plaster .dp-diagram {
-  margin-top: 16px;
-  padding: 12px;
-  background: rgba(0,0,0,.2);
-  border: 1px solid var(--doka-border);
-  border-radius: 10px;
+.rc-product img {
+    width: 90px;
+    height: 90px;
+    flex: 0 0 90px;
+    object-fit: contain;
+    padding: 5px;
+    background: rgba(255,255,255,.94);
+    border-radius: 7px;
 }
-
-#doka-plaster .dp-diagram svg {
-  display: block;
-  width: 100%;
-  max-height: 220px;
+.rc-product-name {
+    margin: 0 0 5px;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
 }
-
-#doka-plaster .dp-results {
-  border-color: rgba(212,175,55,.45);
-  background: rgba(0,0,0,.3);
+.rc-product-meta {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
 }
-
-#doka-plaster .dp-results h2 { color: var(--doka-gold-light); }
-
-#doka-plaster .dp-result-summary {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  margin: 18px 0;
+.rc-offer {
+    margin-top: 13px;
+    padding-top: 11px;
+    border-top: 1px solid rgba(255,255,255,.13);
 }
-
-#doka-plaster .dp-stat {
-  padding: 14px;
-  background: rgba(255,255,255,.055);
-  border: 1px solid var(--doka-border);
-  border-radius: 9px;
+.rc-offer-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    align-items: center;
 }
-
-#doka-plaster .dp-stat span {
-  display: block;
-  color: var(--doka-muted);
-  font-size: 12px;
+.rc-store { color: var(--gold-light); font-size: 13px; font-weight: 700; }
+.rc-price { font-size: 15px; font-weight: 700; white-space: nowrap; }
+.rc-offer-detail {
+    margin: 7px 0;
+    color: var(--muted);
+    font-size: 12px;
 }
-
-#doka-plaster .dp-stat strong {
-  display: block;
-  margin-top: 4px;
-  color: var(--doka-gold-light);
-  font-size: 22px;
+.rc-offer-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin: 9px 0;
 }
-
-#doka-plaster .dp-table-wrap {
-  width: 100%;
-  margin-top: 15px;
-  overflow-x: auto;
+.rc-offer-controls label {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--muted);
+    font-size: 11px;
 }
-
-#doka-plaster table {
-  width: 100%;
-  min-width: 600px;
-  border-collapse: collapse;
-  font-size: 13px;
+.rc-offer-controls input {
+    width: 100%;
+    min-height: 34px;
+    padding: 6px 8px;
+    color: #fff;
+    background: rgba(0,0,0,.4);
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 5px;
 }
-
-#doka-plaster th,
-#doka-plaster td {
-  padding: 11px 10px;
-  border-bottom: 1px solid var(--doka-border);
-  text-align: left;
-  vertical-align: top;
+.rc-product-link {
+    display: inline-block;
+    margin-top: 5px;
+    color: var(--gold-light);
+    font-size: 13px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
-
-#doka-plaster th {
-  color: var(--doka-muted);
-  font-weight: 600;
+.rc-product-link:hover { color: #fff; }
+.rc-grand {
+    margin-top: 20px;
+    padding: 17px;
+    border: 1px solid rgba(212,175,55,.38);
+    border-radius: 9px;
+    background: rgba(212,175,55,.1);
 }
-
-#doka-plaster td strong { color: var(--doka-gold-light); }
-
-#doka-plaster .dp-error,
-#doka-plaster .dp-success {
-  display: none;
-  margin: 14px 0;
-  padding: 12px 14px;
-  border-radius: 8px;
-  font-size: 13px;
+.rc-grand-line {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: center;
 }
-
-#doka-plaster .dp-error {
-  color: #f0b0b0;
-  background: rgba(214,107,107,.1);
-  border: 1px solid rgba(214,107,107,.35);
+.rc-grand-line strong { color: var(--gold-light); font-size: 22px; }
+.rc-save-row {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 14px;
+    margin-top: 18px;
 }
-
-#doka-plaster .dp-success {
-  color: #b7e0c1;
-  background: rgba(119,181,138,.1);
-  border: 1px solid rgba(119,181,138,.35);
+.rc-save-status { color: var(--muted); font-size: 13px; }
+.rc-empty {
+    padding: 15px;
+    color: var(--muted);
+    text-align: center;
+    border: 1px dashed rgba(255,255,255,.2);
+    border-radius: 8px;
 }
-
-#doka-plaster .dp-footer-note {
-  margin-top: 18px;
-  color: var(--doka-muted);
-  font-size: 12px;
+.rc-hidden { display: none !important; }
+@media (max-width: 767px) {
+    body {
+        padding: 12px 9px;
+        background: url('image/bodyMob.webp') no-repeat center center fixed;
+        background-size: cover;
+    }
+    .rc-container { padding: 28px 17px; }
+    .rc-title { font-size: 20px; }
+    .rc-section { padding: 16px 13px; }
+    .rc-grid, .rc-products { grid-template-columns: 1fr; }
+    .rc-room-grid { grid-template-columns: 1fr 1fr; }
+    .rc-total-grid { grid-template-columns: 1fr; }
+    .rc-total strong { font-size: 17px; }
+    .rc-save-row { align-items: stretch; flex-direction: column; }
+    .rc-save-row .rc-btn { width: 100%; }
 }
-
-#doka-plaster .dp-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 20px;
-  margin-top: 16px;
-}
-
-#doka-plaster .dp-links a {
-  color: var(--doka-gold-light);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-#doka-plaster .dp-empty {
-  padding: 15px;
-  color: var(--doka-muted);
-  background: rgba(0,0,0,.18);
-  border: 1px dashed rgba(255,255,255,.2);
-  border-radius: 9px;
-  font-size: 13px;
-}
-
-/* Детализация помещений */
-
-#doka-plaster .dp-room-table { margin-top: 20px; }
-
-#doka-plaster .dp-room-table table { min-width: 650px; }
-
-/* Карточки товаров */
-
-#doka-plaster .dp-products {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-  margin-top: 20px;
-}
-
-#doka-plaster .dp-product {
-  display: flex;
-  gap: 14px;
-  min-width: 0;
-  padding: 14px;
-  background: rgba(255,255,255,.055);
-  border: 1px solid var(--doka-border);
-  border-radius: 10px;
-}
-
-#doka-plaster .dp-product img {
-  width: 105px;
-  height: 105px;
-  flex: 0 0 105px;
-  object-fit: contain;
-  padding: 5px;
-  background: rgba(255,255,255,.95);
-  border-radius: 8px;
-}
-
-#doka-plaster .dp-product-info {
-  min-width: 0;
-  flex: 1;
-}
-
-#doka-plaster .dp-product-name {
-  color: #fff;
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 1.4;
-}
-
-#doka-plaster .dp-product-meta {
-  margin-top: 5px;
-  color: var(--doka-muted);
-  font-size: 12px;
-}
-
-#doka-plaster .dp-product-price {
-  margin-top: 8px;
-  color: var(--doka-gold-light);
-  font-size: 14px;
-  font-weight: 700;
-}
-
-#doka-plaster .dp-product-total {
-  margin-top: 3px;
-  color: #fff;
-  font-size: 17px;
-  font-weight: 800;
-}
-
-#doka-plaster .dp-product a {
-  display: inline-block;
-  margin-top: 8px;
-  color: var(--doka-gold-light);
-  font-size: 12px;
-  text-decoration: underline;
-}
-
-#doka-plaster .dp-price-input {
-  width: 115px;
-  max-width: 100%;
-  margin-top: 6px;
-  padding: 7px 9px;
-  color: #fff;
-  background: rgba(0,0,0,.38);
-  border: 1px solid rgba(255,255,255,.22);
-  border-radius: 7px;
-  font: inherit;
-  font-size: 13px;
-}
-
-#doka-plaster .dp-total-cost {
-  margin-top: 20px;
-  padding: 18px;
-  background: rgba(212,175,55,.12);
-  border: 1px solid rgba(212,175,55,.4);
-  border-radius: 10px;
-}
-
-#doka-plaster .dp-total-cost span {
-  display: block;
-  color: var(--doka-muted);
-  font-size: 13px;
-}
-
-#doka-plaster .dp-total-cost strong {
-  display: block;
-  margin-top: 5px;
-  color: var(--doka-gold-light);
-  font-size: 27px;
-}
-
-#doka-plaster .dp-price-note {
-  margin-top: 12px;
-  color: var(--doka-muted);
-  font-size: 11px;
-}
-
-@media (max-width: 700px) {
-  body { background-image: url('/image/bodyMob.webp'); }
-
-  #doka-plaster { padding: 16px 10px 30px; }
-
-  #doka-plaster .dp-container { padding: 27px 16px; }
-
-  #doka-plaster .dp-panel { padding: 17px 14px; }
-
-  #doka-plaster .dp-grid,
-  #doka-plaster .dp-grid-3,
-  #doka-plaster .dp-result-summary,
-  #doka-plaster .dp-products {
-    grid-template-columns: 1fr;
-  }
-
-  #doka-plaster .dp-actions .dp-btn { width: 100%; }
-
-  #doka-plaster .dp-stat strong { font-size: 20px; }
-
-  #doka-plaster .dp-product img {
-    width: 88px;
-    height: 88px;
-    flex-basis: 88px;
-  }
+@media (max-width: 420px) {
+    .rc-room-grid { grid-template-columns: 1fr; }
+    .rc-product-top { align-items: center; }
+    .rc-product img { width: 75px; height: 75px; flex-basis: 75px; }
 }
 </style>
 </head>
-
 <body>
-<main id="doka-plaster">
-<div class="dp-container">
 
-<header>
-  <h1>Калькулятор штукатурки стен</h1>
-  <div class="dp-gold-line"></div>
-
-  <p class="dp-intro">
-    Рассчитайте площадь стен и количество штукатурной смеси,
-    грунтовки, маяков и армирующей сетки. Получите перечень материалов
-    с фотографиями, ценами и прямыми ссылками на товары.
-  </p>
-
-  <div class="dp-hint">
-    <strong>Принцип расчёта:</strong>
-    площадь стен определяется по периметру помещения и его высоте.
-    Оконные и дверные проёмы не вычитаются. Итоговая стоимость зависит
-    от выбранных материалов и актуальных цен магазина.
-  </div>
-</header>
-
-<section class="dp-panel">
-  <div class="dp-panel-head">
-    <div>
-      <h2>1. Помещения</h2>
-      <p>Добавьте комнаты, которые планируется оштукатурить.</p>
-    </div>
-  </div>
-
-  <div id="dpRooms">
-    <div class="dp-empty">
-      Пока помещения не добавлены. Нажмите «Добавить помещение».
-    </div>
-  </div>
-
-  <div class="dp-actions">
-    <button type="button" class="dp-btn dp-btn-secondary" id="dpAddRoom">
-      + Добавить помещение
-    </button>
-  </div>
-
-  <div class="dp-hint">
-    Для каждого помещения укажите длину, ширину и высоту.
-    Площадь пола, периметр и площадь стен определятся автоматически.
-  </div>
-
-  <div class="dp-diagram">
-    <svg viewBox="0 0 700 190" role="img"
-         aria-label="Схема помещения с длиной, шириной и высотой">
-      <rect x="110" y="35" width="270" height="115"
-            fill="rgba(255,255,255,.04)"
-            stroke="#d4af37" stroke-width="2"/>
-      <g fill="#e5c76d" font-size="13">
-        <text x="245" y="23" text-anchor="middle">Длина помещения</text>
-        <text x="245" y="96" text-anchor="middle">Площадь пола</text>
-        <text x="88" y="96" text-anchor="middle">Ширина</text>
-        <text x="505" y="82" text-anchor="middle">Высота помещения</text>
-      </g>
-      <g stroke="#d4af37" stroke-width="1.5" fill="none">
-        <line x1="110" y1="29" x2="380" y2="29"/>
-        <line x1="110" y1="25" x2="110" y2="33"/>
-        <line x1="380" y1="25" x2="380" y2="33"/>
-        <line x1="100" y1="35" x2="100" y2="150"/>
-        <line x1="96" y1="35" x2="104" y2="35"/>
-        <line x1="96" y1="150" x2="104" y2="150"/>
-        <line x1="470" y1="35" x2="470" y2="150"/>
-        <line x1="466" y1="35" x2="474" y2="35"/>
-        <line x1="466" y1="150" x2="474" y2="150"/>
-      </g>
-      <g fill="#fff" opacity=".7" font-size="11">
-        <text x="245" y="171" text-anchor="middle">
-          Длина × ширина = площадь пола
-        </text>
-        <text x="560" y="108" text-anchor="middle">Периметр × высота</text>
-        <text x="560" y="124" text-anchor="middle">= площадь стен</text>
-      </g>
-    </svg>
-  </div>
-</section>
-
-<section class="dp-panel">
-  <div class="dp-panel-head">
-    <div>
-      <h2>2. Штукатурная смесь</h2>
-      <p>Укажите характеристики выбранного материала.</p>
-    </div>
-  </div>
-
-  <div class="dp-grid">
-    <div class="dp-field">
-      <label for="dpMaterial">Тип штукатурки</label>
-      <select id="dpMaterial">
-        <option value="gypsum">Гипсовая штукатурка</option>
-        <option value="cement">Цементная штукатурка</option>
-        <option value="custom">Другая смесь / свой расход</option>
-      </select>
-    </div>
-
-    <div class="dp-field">
-      <label for="dpBrand">Название смеси (необязательно)</label>
-      <input id="dpBrand" type="text"
-             placeholder="Например, Knauf Rotband">
-      <small>
-        Для другого производителя укажите его название и свою цену
-        в карточке материала ниже.
-      </small>
-    </div>
-
-    <div class="dp-field">
-      <label for="dpConsumption">Расход на 1 м² при слое 10 мм, кг</label>
-      <input id="dpConsumption" type="number"
-             min="0.1" max="50" step="0.1" value="8.5">
-      <small>Укажите расход из технической карты смеси.</small>
-    </div>
-
-    <div class="dp-field">
-      <label for="dpThickness">Средняя толщина слоя, мм</label>
-      <input id="dpThickness" type="number"
-             min="1" max="100" step="1" value="15">
-    </div>
-
-    <div class="dp-field">
-      <label for="dpBag">Масса одного мешка, кг</label>
-      <input id="dpBag" type="number"
-             min="1" max="50" step="1" value="30">
-    </div>
-
-    <div class="dp-field">
-      <label for="dpReserve">Запас смеси, %</label>
-      <input id="dpReserve" type="number"
-             min="0" max="30" step="1" value="5">
-    </div>
-  </div>
-
-  <div class="dp-hint">
-    Для расчёта по Knauf Rotband используются характеристики мешка 30 кг
-    и расход 8,5 кг/м² на слой 10 мм. Для другой смеси проверьте
-    расход и массу упаковки по технической карте.
-  </div>
-</section>
-
-<section class="dp-panel">
-  <div class="dp-panel-head">
-    <div>
-      <h2>3. Грунтовка</h2>
-      <p>Материал для подготовки основания.</p>
-    </div>
-  </div>
-
-  <label class="dp-check">
-    <input type="checkbox" id="dpPrimerEnabled" checked>
-    Учитывать грунтовку
-  </label>
-
-  <div class="dp-grid" style="margin-top:16px">
-    <div class="dp-field">
-      <label for="dpPrimerName">Тип грунтовки</label>
-      <select id="dpPrimerName">
-        <option value="deep">Глубокого проникновения</option>
-        <option value="concrete">Бетоноконтакт</option>
-        <option value="universal">Универсальная</option>
-        <option value="other">Другая</option>
-      </select>
-    </div>
-
-    <div class="dp-field">
-      <label for="dpPrimerConsumption">Покрытие, м² на 1 литр</label>
-      <input id="dpPrimerConsumption" type="number"
-             min="0.1" max="100" step="0.1" value="10">
-    </div>
-
-    <div class="dp-field">
-      <label for="dpPrimerCoats">Количество слоёв</label>
-      <input id="dpPrimerCoats" type="number"
-             min="1" max="5" step="1" value="1">
-    </div>
-
-    <div class="dp-field">
-      <label for="dpPrimerPack">Объём упаковки, л</label>
-      <input id="dpPrimerPack" type="number"
-             min="0.5" max="50" step="0.5" value="10">
-    </div>
-
-    <div class="dp-field">
-      <label for="dpPrimerReserve">Запас грунтовки, %</label>
-      <input id="dpPrimerReserve" type="number"
-             min="0" max="30" step="1" value="5">
-    </div>
-  </div>
-</section>
-
-<section class="dp-panel">
-  <div class="dp-panel-head">
-    <div>
-      <h2>4. Штукатурные маяки</h2>
-      <p>Расчёт направляющих по периметру стен.</p>
-    </div>
-  </div>
-
-  <label class="dp-check">
-    <input type="checkbox" id="dpBeaconsEnabled">
-    Учитывать штукатурные маяки
-  </label>
-
-  <div class="dp-grid" style="margin-top:16px">
-    <div class="dp-field">
-      <label for="dpBeaconSpacing">Шаг установки, см</label>
-      <select id="dpBeaconSpacing">
-        <option value="100">100 см</option>
-        <option value="120" selected>120 см</option>
-        <option value="150">150 см</option>
-      </select>
-    </div>
-
-    <div class="dp-field">
-      <label for="dpBeaconLength">Длина одного маяка, м</label>
-      <select id="dpBeaconLength">
-        <option value="2.5">2,5 м</option>
-        <option value="3" selected>3 м</option>
-        <option value="3.5">3,5 м</option>
-      </select>
-    </div>
-  </div>
-
-  <div class="dp-hint">
-    Количество направляющих определяется отдельно для каждой стены.
-    Фактическая схема установки зависит от геометрии помещения.
-  </div>
-</section>
-
-<section class="dp-panel">
-  <div class="dp-panel-head">
-    <div>
-      <h2>5. Армирующая сетка</h2>
-      <p>Для участков, где армирование предусмотрено технологией или проектом.</p>
-    </div>
-  </div>
-
-  <label class="dp-check">
-    <input type="checkbox" id="dpMeshEnabled">
-    Учитывать армирующую сетку
-  </label>
-
-  <div class="dp-grid" style="margin-top:16px">
-    <div class="dp-field">
-      <label for="dpMeshPercent">Площадь армирования, %</label>
-      <input id="dpMeshPercent" type="number"
-             min="1" max="100" step="1" value="100">
-      <small>Например, 30% — если армируются отдельные участки.</small>
-    </div>
-
-    <div class="dp-field">
-      <label for="dpMeshRoll">Площадь одного рулона, м²</label>
-      <input id="dpMeshRoll" type="number"
-             min="1" max="200" step="1" value="50">
-    </div>
-
-    <div class="dp-field">
-      <label for="dpMeshReserve">Запас сетки, %</label>
-      <input id="dpMeshReserve" type="number"
-             min="0" max="30" step="1" value="10">
-    </div>
-  </div>
-
-  <div class="dp-hint">
-    Сетка не обязательна для каждой поверхности. Её применение
-    определяется основанием, толщиной слоя и требованиями выбранной системы.
-  </div>
-</section>
-
-<div class="dp-error" id="dpError" role="alert"></div>
-
-<section class="dp-panel dp-results" id="dpResults" aria-live="polite">
-  <h2>6. Результат расчёта</h2>
-
-  <p class="dp-muted">
-    Все замеры и объёмы пересчитываются автоматически при изменении параметров.
-  </p>
-
-  <h3>Замеры помещений</h3>
-  <div class="dp-table-wrap dp-room-table">
-    <table>
-      <thead>
-        <tr>
-          <th>Помещение</th>
-          <th>Длина</th>
-          <th>Ширина</th>
-          <th>Высота</th>
-          <th>Площадь пола</th>
-          <th>Периметр</th>
-          <th>Площадь стен</th>
-        </tr>
-      </thead>
-      <tbody id="dpRoomRows">
-        <tr>
-          <td colspan="7" class="dp-muted">
-            Добавьте помещение, чтобы увидеть замеры.
-          </td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
-  <div class="dp-result-summary">
-    <div class="dp-stat">
-      <span>Общая площадь пола</span>
-      <strong id="dpFloorArea">0 м²</strong>
-    </div>
-    <div class="dp-stat">
-      <span>Общий периметр помещений</span>
-      <strong id="dpPerimeter">0 м</strong>
-    </div>
-    <div class="dp-stat">
-      <span>Общая площадь стен</span>
-      <strong id="dpWallArea">0 м²</strong>
-    </div>
-  </div>
-
-  <h3>Расчёт потребности в материалах</h3>
-  <div class="dp-table-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th>Материал</th>
-          <th>Расчётная потребность</th>
-          <th>К закупке</th>
-          <th>Ед.</th>
-        </tr>
-      </thead>
-      <tbody id="dpResultRows">
-        <tr>
-          <td colspan="4" class="dp-muted">
-            Добавьте помещение, чтобы увидеть расчёт.
-          </td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
-  <div class="dp-money-summary" id="dpMoneySummary">
-    <h3 style="margin-top:22px">Товары и стоимость материалов</h3>
-
-    <p class="dp-muted">
-      Указана стоимость упаковок, необходимых для закупки.
-      Цену можно изменить вручную в карточке материала.
+<div class="rc-container">
+    <h1 class="rc-title">Калькулятор штукатурки стен</h1>
+    <div class="rc-title-line"></div>
+    <p class="rc-intro">
+        Рассчитайте площадь стен, количество штукатурной смеси, грунтовки,
+        маяков и армирующей сетки. Добавьте помещения — калькулятор автоматически
+        пересчитает общий объём материалов.
     </p>
 
-    <div id="dpProductCards" class="dp-products">
-      <p class="dp-muted">Добавьте помещение, чтобы увидеть товары.</p>
-    </div>
+    <section class="rc-section">
+        <h2>1. Размеры помещений</h2>
+        <p class="rc-muted">
+            Укажите длину, ширину и высоту каждого помещения. Площадь стен рассчитывается
+            по периметру. Оконные и дверные проёмы можно учесть общей площадью вычета.
+        </p>
 
-    <div class="dp-total-cost">
-      <span>Общая стоимость материалов</span>
-      <strong id="dpGrandTotal">0 ₽</strong>
-    </div>
+        <div class="rc-grid" style="margin-bottom:15px;">
+            <div class="rc-field">
+                <label for="rcOpenings">Общая площадь проёмов, м²</label>
+                <input id="rcOpenings" type="number" min="0" step="0.1" value="0">
+                <small>Вычитается из общей площади стен.</small>
+            </div>
+            <div class="rc-field">
+                <label for="rcReserve">Запас на подрезку и потери, %</label>
+                <input id="rcReserve" type="number" min="0" max="50" step="1" value="5">
+            </div>
+        </div>
 
-    <p class="dp-price-note">
-      Цены являются ориентировочными и могут меняться магазином.
-      Для материалов без подтверждённой товарной позиции цена не подставляется:
-      её необходимо указать вручную. Стоимость работ, доставки и разгрузки
-      в итог не включена.
-    </p>
-  </div>
+        <div id="rcRooms"></div>
+        <div style="margin-top:15px;">
+            <button type="button" class="rc-btn" id="rcAddRoom">＋ Добавить помещение</button>
+        </div>
+    </section>
 
-  <p class="dp-footer-note">
-    Результаты являются предварительной оценкой по введённым данным.
-    Перед закупкой сверьте объёмы с фактическими замерами и техническими
-    картами производителей.
-  </p>
+    <section class="rc-section">
+        <h2>2. Штукатурная смесь</h2>
+        <div class="rc-grid">
+            <div class="rc-field">
+                <label for="rcPlasterType">Тип штукатурки</label>
+                <select id="rcPlasterType">
+                    <option value="gypsum">Гипсовая</option>
+                    <option value="cement">Цементная</option>
+                    <option value="custom">Другая смесь / свой расход</option>
+                </select>
+            </div>
+            <div class="rc-field">
+                <label for="rcPlasterBrand">Производитель / название смеси</label>
+                <input id="rcPlasterBrand" type="text" value="Knauf Ротбанд">
+            </div>
+            <div class="rc-field">
+                <label for="rcPlasterConsumption">Расход, кг/м² на 1 мм</label>
+                <input id="rcPlasterConsumption" type="number" min="0.1" max="5" step="0.05" value="0.85">
+                <small>Для Ротбанда ориентир — около 0,85 кг/м² на 1 мм.</small>
+            </div>
+            <div class="rc-field">
+                <label for="rcPlasterThickness">Средняя толщина слоя, мм</label>
+                <input id="rcPlasterThickness" type="number" min="1" max="100" step="1" value="15">
+            </div>
+            <div class="rc-field">
+                <label for="rcPlasterBag">Вес мешка, кг</label>
+                <input id="rcPlasterBag" type="number" min="1" max="100" step="1" value="30">
+            </div>
+            <div class="rc-field">
+                <label for="rcPlasterPrice">Цена мешка, ₽</label>
+                <input id="rcPlasterPrice" type="number" min="0" step="1" value="592">
+                <small>Можно заменить на цену из вашего магазина.</small>
+            </div>
+        </div>
+    </section>
 
-  <div class="dp-error" id="dpSaveError" role="alert"></div>
-  <div class="dp-success" id="dpSaveSuccess" role="status"></div>
+    <section class="rc-section">
+        <h2>3. Грунтовка Ceresit CT 17</h2>
+        <label class="rc-check">
+            <input id="rcPrimerEnabled" type="checkbox" checked>
+            <span>Учитывать грунтование стен перед штукатуркой</span>
+        </label>
+        <div id="rcPrimerFields" class="rc-grid">
+            <div class="rc-field">
+                <label for="rcPrimerConsumption">Расход, л/м² за один слой</label>
+                <input id="rcPrimerConsumption" type="number" min="0.01" max="2" step="0.01" value="0.15">
+                <small>Ориентир для CT 17: 0,1–0,2 л/м². Фактический расход зависит от основания.</small>
+            </div>
+            <div class="rc-field">
+                <label for="rcPrimerCoats">Количество слоёв</label>
+                <input id="rcPrimerCoats" type="number" min="1" max="5" step="1" value="1">
+            </div>
+            <div class="rc-field">
+                <label for="rcPrimerPack">Объём канистры, л</label>
+                <select id="rcPrimerPack">
+                    <option value="1">1 л</option>
+                    <option value="5">5 л</option>
+                    <option value="10" selected>10 л</option>
+                </select>
+            </div>
+            <div class="rc-field">
+                <label for="rcPrimerPrice">Цена канистры, ₽</label>
+                <input id="rcPrimerPrice" type="number" min="0" step="1" value="1330">
+                <small>Цена редактируется вручную с учётом региона и выбранного варианта CT 17.</small>
+            </div>
+        </div>
+    </section>
 
-  <div class="dp-actions">
-    <button type="button" class="dp-btn" id="dpSave" disabled>
-      Сохранить
-    </button>
-  </div>
-</section>
+    <section class="rc-section">
+        <h2>4. Штукатурные маяки</h2>
+        <label class="rc-check">
+            <input id="rcBeaconsEnabled" type="checkbox">
+            <span>Добавить маячковые профили в расчёт</span>
+        </label>
+        <div id="rcBeaconFields" class="rc-grid rc-hidden">
+            <div class="rc-field">
+                <label for="rcBeaconSpacing">Шаг установки маяков</label>
+                <select id="rcBeaconSpacing">
+                    <option value="0.4">40 см</option>
+                    <option value="0.6" selected>60 см</option>
+                    <option value="1">100 см</option>
+                    <option value="1.2">120 см</option>
+                    <option value="1.5">150 см</option>
+                </select>
+                <small>Шаг выбирается по правилу работы и длине правила. 40 и 60 см доступны как частые варианты.</small>
+            </div>
+            <div class="rc-field">
+                <label for="rcBeaconLength">Длина одного маяка</label>
+                <select id="rcBeaconLength">
+                    <option value="2.5">2,5 м</option>
+                    <option value="3" selected>3 м</option>
+                    <option value="3.5">3,5 м</option>
+                </select>
+            </div>
+            <div class="rc-field">
+                <label for="rcBeaconPrice">Цена одного маяка, ₽</label>
+                <input id="rcBeaconPrice" type="number" min="0" step="1" value="236">
+            </div>
+        </div>
+    </section>
 
-<section class="dp-panel">
-  <h2>Инструменты DOKA-TEAM</h2>
-  <p class="dp-muted">
-    Для расчёта других этапов черновых работ используйте соответствующие
-    разделы общего калькулятора.
-  </p>
-  <div class="dp-links">
-    <a href="/calc-chernovye.html">Общий калькулятор черновых материалов</a>
-    <a href="/blog.html">Статьи о ремонте</a>
-  </div>
-</section>
+    <section class="rc-section">
+        <h2>5. Армирующая сетка</h2>
+        <label class="rc-check">
+            <input id="rcMeshEnabled" type="checkbox">
+            <span>Добавить армирующую сетку в расчёт</span>
+        </label>
+        <div id="rcMeshFields" class="rc-grid rc-hidden">
+            <div class="rc-field">
+                <label for="rcMeshPercent">Доля площади стен под сетку, %</label>
+                <input id="rcMeshPercent" type="number" min="1" max="100" step="1" value="100">
+            </div>
+            <div class="rc-field">
+                <label for="rcMeshRoll">Площадь рулона, м²</label>
+                <input id="rcMeshRoll" type="number" min="1" max="200" step="1" value="50">
+            </div>
+            <div class="rc-field">
+                <label for="rcMeshPrice">Цена рулона, ₽</label>
+                <input id="rcMeshPrice" type="number" min="0" step="1" value="0">
+            </div>
+        </div>
+    </section>
 
+    <section class="rc-section" id="rcResults">
+        <h2>6. Результат расчёта</h2>
+        <div id="rcResultContent" class="rc-empty">
+            Добавьте помещение, чтобы получить расчёт материалов.
+        </div>
+        <div id="rcSaveRow" class="rc-save-row rc-hidden">
+            <span id="rcSaveStatus" class="rc-save-status"></span>
+            <button type="button" class="rc-btn" id="rcSave">Сохранить в общую смету</button>
+        </div>
+    </section>
 </div>
-</main>
 
 <script>
 (function () {
-  "use strict";
+    'use strict';
 
-  const root = document.getElementById("doka-plaster");
-  if (!root) return;
-
-  const $ = (id) => root.querySelector("#" + id);
-  const roomsContainer = $("dpRooms");
-
-  let roomCounter = 0;
-  let lastCalculation = null;
-  let estimateSaved = false;
-
-  const PRODUCT_CATALOG = {
-    plaster: {
-      id: "plaster",
-      name: "Knauf Rotband",
-      pack: "Мешок 30 кг",
-      price: 592,
-      image: "https://cs.p-static.ru/image/2980467/original.jpg",
-      url: "https://moscow.petrovich.ru/product/106958/",
-      store: "Петрович"
-    },
-    primer: {
-      id: "primer",
-      name: "Plitonit — грунтовка глубокого проникновения",
-      pack: "Канистра 10 л",
-      price: 1047,
-      image: "https://cs.p-static.ru/image/65697117/original.jpg",
-      url: "https://moscow.petrovich.ru/product/1145770/",
-      store: "Петрович"
-    },
-    beacon: {
-      id: "beacon",
-      name: "Knauf — маяк штукатурный оцинкованный",
-      pack: "Профиль 6 мм, длина 3 м",
-      price: 236,
-      image: "https://cs.p-static.ru/image/1240107/original.jpg",
-      url: "https://moscow.petrovich.ru/product/624965/",
-      store: "Петрович"
-    }
-  };
-
-  const manualPrices = {
-    plaster: null,
-    primer: null,
-    beacon: null,
-    mesh: null
-  };
-
-  const ceil = (value) => Math.ceil(Math.max(0, value));
-
-  const round = (value, digits = 2) => {
-    const factor = Math.pow(10, digits);
-    return Math.round((value + Number.EPSILON) * factor) / factor;
-  };
-
-  const fmt = (value, digits = 2) =>
-    round(value, digits).toLocaleString("ru-RU", {
-      maximumFractionDigits: digits
-    });
-
-  const money = (value) =>
-    Math.round(value).toLocaleString("ru-RU") + " ₽";
-
-  const numberFrom = (element, fallback = NaN) => {
-    if (!element) return fallback;
-    const value = Number(String(element.value).trim().replace(",", "."));
-    return Number.isFinite(value) ? value : fallback;
-  };
-
-  const number = (id, fallback = NaN) =>
-    numberFrom($(id), fallback);
-
-  const checked = (id) => Boolean($(id) && $(id).checked);
-
-  const escapeHTML = (value) =>
-    String(value ?? "").replace(/[&<>"']/g, (char) => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#039;"
+    const $ = id => document.getElementById(id);
+    const money = value => new Intl.NumberFormat('ru-RU', {
+        maximumFractionDigits: 0
+    }).format(Math.round(Number(value) || 0)) + ' ₽';
+    const number = (value, digits = 2) => new Intl.NumberFormat('ru-RU', {
+        maximumFractionDigits: digits
+    }).format(Number(value) || 0);
+    const ceil = value => Math.ceil((Number(value) || 0) - 1e-9);
+    const safe = value => String(value ?? '').replace(/[&<>"']/g, char => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'
     }[char]));
+    const val = id => Number($(id).value) || 0;
+    const checked = id => $(id).checked;
 
-  function showError(message) {
-    $("dpError").textContent = message;
-    $("dpError").style.display = "block";
-  }
+    let roomCounter = 0;
+    let lastCalculation = null;
 
-  function clearError() {
-    $("dpError").textContent = "";
-    $("dpError").style.display = "none";
-  }
-
-  function setSaveMessage(message, type) {
-    $("dpSaveError").style.display = "none";
-    $("dpSaveSuccess").style.display = "none";
-
-    const element = type === "error" ? $("dpSaveError") : $("dpSaveSuccess");
-    element.textContent = message;
-    element.style.display = "block";
-  }
-
-  function removeSavedEstimate() {
-    if (!estimateSaved) return;
-
-    if (window.parent !== window) {
-      window.parent.postMessage({
-        type: "doka:estimate-remove",
-        id: "shtukaturka"
-      }, window.location.origin);
-    }
-
-    estimateSaved = false;
-  }
-
-  function createRoom() {
-    roomCounter++;
-
-    const room = document.createElement("div");
-    room.className = "dp-wall dp-room";
-    room.dataset.roomId = String(roomCounter);
-
-    room.innerHTML = `
-      <div class="dp-wall-head">
-        <div>
-          <strong class="dp-room-title">Помещение ${roomCounter}</strong>
-          <div class="dp-wall-area" data-room-area>
-            Укажите размеры помещения
-          </div>
-        </div>
-        <button type="button" class="dp-remove" data-remove-room>
-          Удалить
-        </button>
-      </div>
-
-      <div class="dp-grid-3">
-        <div class="dp-field">
-          <label>Название помещения</label>
-          <input type="text" data-room-name placeholder="Например, кухня">
-        </div>
-        <div class="dp-field">
-          <label>Длина помещения, м</label>
-          <input type="number" data-room-length
-                 min="0.1" max="100" step="0.01" value="4">
-        </div>
-        <div class="dp-field">
-          <label>Ширина помещения, м</label>
-          <input type="number" data-room-width
-                 min="0.1" max="100" step="0.01" value="3">
-        </div>
-        <div class="dp-field">
-          <label>Высота помещения, м</label>
-          <input type="number" data-room-height
-                 min="0.1" max="20" step="0.01" value="2.7">
-        </div>
-      </div>
-    `;
-
-    const empty = roomsContainer.querySelector(".dp-empty");
-    if (empty) empty.remove();
-
-    roomsContainer.appendChild(room);
-    updateRoomNumbers();
-    updateCalculation();
-  }
-
-  function updateRoomNumbers() {
-    const rooms = [...roomsContainer.querySelectorAll(".dp-room")];
-
-    rooms.forEach((room, index) => {
-      const title = room.querySelector(".dp-room-title");
-      if (title) title.textContent = "Помещение " + (index + 1);
-    });
-  }
-
-  function getRooms() {
-    const elements = [...roomsContainer.querySelectorAll(".dp-room")];
-
-    if (!elements.length) {
-      throw new Error("Добавьте хотя бы одно помещение.");
-    }
-
-    return elements.map((room, index) => {
-      const length = numberFrom(room.querySelector("[data-room-length]"));
-      const width = numberFrom(room.querySelector("[data-room-width]"));
-      const height = numberFrom(room.querySelector("[data-room-height]"));
-
-      if (!(length > 0)) {
-        throw new Error("Укажите корректную длину помещения " + (index + 1) + ".");
-      }
-
-      if (!(width > 0)) {
-        throw new Error("Укажите корректную ширину помещения " + (index + 1) + ".");
-      }
-
-      if (!(height > 0)) {
-        throw new Error("Укажите корректную высоту помещения " + (index + 1) + ".");
-      }
-
-      const floorArea = length * width;
-      const perimeter = 2 * (length + width);
-      const wallArea = perimeter * height;
-      const roomName = room.querySelector("[data-room-name]").value.trim();
-
-      return {
-        name: roomName || ("Помещение " + (index + 1)),
-        length,
-        width,
-        height,
-        floorArea,
-        perimeter,
-        wallArea
-      };
-    });
-  }
-
-  function updateRoomAreaLabels() {
-    const rooms = [...roomsContainer.querySelectorAll(".dp-room")];
-
-    rooms.forEach((room) => {
-      const length = numberFrom(room.querySelector("[data-room-length]"));
-      const width = numberFrom(room.querySelector("[data-room-width]"));
-      const height = numberFrom(room.querySelector("[data-room-height]"));
-      const label = room.querySelector("[data-room-area]");
-
-      if (!label) return;
-
-      if (!(length > 0) || !(width > 0) || !(height > 0)) {
-        label.textContent = "Проверьте введённые размеры";
-        return;
-      }
-
-      const floorArea = length * width;
-      const perimeter = 2 * (length + width);
-      const wallArea = perimeter * height;
-
-      label.textContent =
-        "Пол: " + fmt(floorArea) + " м² · " +
-        "Периметр: " + fmt(perimeter) + " м · " +
-        "Стены: " + fmt(wallArea) + " м²";
-    });
-  }
-
-  function validatePositive(id, label) {
-    const value = number(id);
-
-    if (!Number.isFinite(value) || value <= 0) {
-      throw new Error("Проверьте поле «" + label + "».");
-    }
-
-    return value;
-  }
-
-  function validateRange(id, label, min, max) {
-    const value = number(id);
-
-    if (!Number.isFinite(value) || value < min || value > max) {
-      throw new Error(
-        "Поле «" + label + "» должно быть в диапазоне от " +
-        min + " до " + max + "."
-      );
-    }
-
-    return value;
-  }
-
-  function getPlasterProduct(materialType, brand, bagWeight) {
-    const isRotband =
-      materialType === "gypsum" &&
-      bagWeight === 30 &&
-      (!brand || /knauf\s*rotband/i.test(brand));
-
-    if (!isRotband) return null;
-
-    return {
-      ...PRODUCT_CATALOG.plaster,
-      pack: "Мешок " + fmt(bagWeight, 0) + " кг"
-    };
-  }
-
-  function getPrimerProduct(primerType, packSize) {
-    if (primerType !== "deep" || packSize !== 10) return null;
-
-    return {
-      ...PRODUCT_CATALOG.primer,
-      pack: "Канистра " + fmt(packSize) + " л"
-    };
-  }
-
-  function getBeaconProduct(beaconLength) {
-    if (beaconLength !== 3) return null;
-
-    return {
-      ...PRODUCT_CATALOG.beacon,
-      pack: "Профиль 6 мм, длина " + fmt(beaconLength) + " м"
-    };
-  }
-
-  function getItemPrice(item) {
-    if (Number.isFinite(manualPrices[item.id]) && manualPrices[item.id] >= 0) {
-      return manualPrices[item.id];
-    }
-
-    return item.product ? item.product.price : 0;
-  }
-
-  function addItem(items, item) {
-    items.push({
-      id: item.id,
-      name: item.name,
-      quantity: item.quantity,
-      unit: item.unit,
-      category: item.category,
-      specification: item.specification,
-      calculated: item.calculated,
-      unitPrice: item.unitPrice,
-      total: item.total,
-      image: item.product ? item.product.image : "",
-      url: item.product ? item.product.url : "",
-      store: item.product ? item.product.store : "",
-      productName: item.product ? item.product.name : item.name,
-      pack: item.product ? item.product.pack : item.specification
-    });
-  }
-
-  function calculate() {
-    const rooms = getRooms();
-
-    const floorArea = rooms.reduce((sum, room) => sum + room.floorArea, 0);
-    const totalPerimeter = rooms.reduce((sum, room) => sum + room.perimeter, 0);
-    const wallArea = rooms.reduce((sum, room) => sum + room.wallArea, 0);
-
-    if (!(wallArea > 0)) {
-      throw new Error("Площадь стен равна нулю. Проверьте размеры помещений.");
-    }
-
-    const consumption = validatePositive("dpConsumption", "Расход штукатурной смеси");
-    const thickness = validatePositive("dpThickness", "Средняя толщина слоя");
-    const bagWeight = validatePositive("dpBag", "Масса мешка");
-    const reserve = validateRange("dpReserve", "Запас смеси", 0, 30);
-
-    const materialType = $("dpMaterial").value;
-    const materialLabels = {
-      gypsum: "Гипсовая штукатурка",
-      cement: "Цементная штукатурка",
-      custom: "Штукатурная смесь"
+    const PRODUCT_CATALOG = {
+        plaster: {
+            title: 'Гипсовая штукатурка Knauf Ротбанд, 30 кг',
+            image: 'https://cs.p-static.ru/image/2980467/original.jpg',
+            offers: [
+                {
+                    store: 'Петрович',
+                    price: 592,
+                    url: 'https://moscow.petrovich.ru/product/106958/',
+                    note: 'Мешок 30 кг. Цена из найденной карточки товара.'
+                },
+                {
+                    store: 'Лемана ПРО',
+                    price: 596,
+                    url: 'https://lemanapro.ru/search/?q=Knauf%20Rotband%2030%20%D0%BA%D0%B3',
+                    note: 'Найти товар в каталоге Лемана ПРО. Цена ориентировочная, проверьте регион.'
+                }
+            ]
+        },
+        primer: {
+            title: 'Грунтовка глубокого проникновения Ceresit CT 17, 10 л',
+            image: 'https://cs.p-static.ru/image/66023683/original.jpg',
+            offers: [
+                {
+                    store: 'Петрович',
+                    price: 2700,
+                    url: 'https://moscow.petrovich.ru/product/1165872/',
+                    note: 'Концентрат CT 17 1:3, 10 л. Не сравнивайте напрямую с готовой грунтовкой.'
+                },
+                {
+                    store: 'Лемана ПРО',
+                    price: 1330,
+                    url: 'https://market.stworka.com/product/65748/?offerId=66160',
+                    note: 'Предложение Лемана ПРО через карточку предложения. Цена требует проверки по региону.'
+                }
+            ]
+        },
+        beacon: {
+            title: 'Маяк штукатурный оцинкованный Knauf, 6 мм, 3 м',
+            image: 'https://cs.p-static.ru/image/1240107/original.jpg',
+            offers: [
+                {
+                    store: 'Петрович',
+                    price: 236,
+                    url: 'https://moscow.petrovich.ru/product/624965/',
+                    note: 'Оцинкованный профиль, 3 м.'
+                },
+                {
+                    store: 'Лемана ПРО',
+                    price: 0,
+                    url: 'https://lemanapro.ru/search/?q=%D0%BC%D0%B0%D1%8F%D0%BA%20%D1%88%D1%82%D1%83%D0%BA%D0%B0%D1%82%D1%83%D1%80%D0%BD%D1%8B%D0%B9%203%20%D0%BC',
+                    note: 'Поиск маяков в каталоге. Уточните материал и длину профиля.'
+                }
+            ]
+        },
+        mesh: {
+            title: 'Сетка армирующая для штукатурных работ',
+            image: '',
+            offers: [
+                {
+                    store: 'Петрович',
+                    price: 0,
+                    url: 'https://moscow.petrovich.ru/search/?q=%D1%81%D0%B5%D1%82%D0%BA%D0%B0%20%D1%88%D1%82%D1%83%D0%BA%D0%B0%D1%82%D1%83%D1%80%D0%BD%D0%B0%D1%8F',
+                    note: 'Каталог штукатурной сетки.'
+                },
+                {
+                    store: 'Лемана ПРО',
+                    price: 0,
+                    url: 'https://lemanapro.ru/search/?q=%D1%81%D0%B5%D1%82%D0%BA%D0%B0%20%D1%88%D1%82%D1%83%D0%BA%D0%B0%D1%82%D1%83%D1%80%D0%BD%D0%B0%D1%8F',
+                    note: 'Каталог штукатурной сетки.'
+                }
+            ]
+        }
     };
 
-    const enteredBrand = $("dpBrand").value.trim();
-    const plasterName = enteredBrand || materialLabels[materialType];
-
-    const plasterBaseKg = wallArea * (thickness / 10) * consumption;
-    const plasterWithReserve = plasterBaseKg * (1 + reserve / 100);
-    const plasterBags = ceil(plasterWithReserve / bagWeight);
-
-    const plasterProduct = getPlasterProduct(
-      materialType,
-      enteredBrand,
-      bagWeight
-    );
-
-    const items = [];
-    const rows = [];
-
-    const plasterItem = {
-      id: "plaster",
-      name: plasterName,
-      quantity: plasterBags,
-      unit: "мешок",
-      category: "Штукатурка",
-      specification: "Упаковка " + fmt(bagWeight, 0) + " кг",
-      calculated: fmt(plasterWithReserve) + " кг",
-      product: plasterProduct
-    };
-
-    plasterItem.unitPrice = getItemPrice(plasterItem);
-    plasterItem.total = plasterItem.unitPrice * plasterBags;
-    addItem(items, plasterItem);
-
-    rows.push({
-      name: plasterName,
-      calculated: fmt(plasterBaseKg) + " кг без запаса; " +
-        fmt(plasterWithReserve) + " кг с запасом " + fmt(reserve, 0) + "%",
-      quantity: plasterBags,
-      unit: "мешок"
-    });
-
-    const details = {
-      floorArea,
-      totalPerimeter,
-      wallArea,
-      rooms,
-      items,
-      rows,
-      thickness,
-      consumption,
-      plasterBaseKg,
-      plasterWithReserve
-    };
-
-    if (checked("dpPrimerEnabled")) {
-      const coverage = validatePositive(
-        "dpPrimerConsumption", "Покрытие грунтовки"
-      );
-
-      const coats = validateRange(
-        "dpPrimerCoats", "Количество слоёв грунтовки", 1, 5
-      );
-
-      const pack = validatePositive(
-        "dpPrimerPack", "Объём упаковки грунтовки"
-      );
-
-      const primerReserve = validateRange(
-        "dpPrimerReserve", "Запас грунтовки", 0, 30
-      );
-
-      const litresWithoutReserve = (wallArea / coverage) * coats;
-      const litres = litresWithoutReserve * (1 + primerReserve / 100);
-      const packs = ceil(litres / pack);
-      const primerType = $("dpPrimerName").value;
-
-      const primerLabels = {
-        deep: "Грунтовка глубокого проникновения",
-        concrete: "Бетоноконтакт",
-        universal: "Универсальная грунтовка",
-        other: "Грунтовка"
-      };
-
-      const primerName = primerLabels[primerType];
-      const primerProduct = getPrimerProduct(primerType, pack);
-
-      const primerItem = {
-        id: "primer",
-        name: primerName,
-        quantity: packs,
-        unit: "канистра",
-        category: "Грунтовка",
-        specification: "Упаковка " + fmt(pack) + " л",
-        calculated: fmt(litres) + " л",
-        product: primerProduct
-      };
-
-      primerItem.unitPrice = getItemPrice(primerItem);
-      primerItem.total = primerItem.unitPrice * packs;
-      addItem(items, primerItem);
-
-      rows.push({
-        name: primerName,
-        calculated: fmt(litresWithoutReserve) + " л без запаса; " +
-          fmt(litres) + " л с запасом " + fmt(primerReserve, 0) + "%",
-        quantity: packs,
-        unit: "канистра"
-      });
-
-      details.primerLitres = litres;
-      details.primerLitresWithoutReserve = litresWithoutReserve;
+    function createRoom(data = {}) {
+        roomCounter++;
+        const id = roomCounter;
+        const room = document.createElement('div');
+        room.className = 'rc-room';
+        room.dataset.roomId = id;
+        room.innerHTML = `
+            <div class="rc-room-head">
+                <strong>Помещение ${id}</strong>
+                <div class="rc-room-actions">
+                    <button type="button" class="rc-btn rc-btn-danger" data-remove-room="${id}">Удалить</button>
+                </div>
+            </div>
+            <div class="rc-room-grid">
+                <div class="rc-field">
+                    <label>Название помещения</label>
+                    <input type="text" data-room-name value="${safe(data.name || 'Помещение ' + id)}">
+                </div>
+                <div class="rc-field">
+                    <label>Длина, м</label>
+                    <input type="number" data-room-length min="0.1" max="100" step="0.01" value="${data.length ?? 4}">
+                </div>
+                <div class="rc-field">
+                    <label>Ширина, м</label>
+                    <input type="number" data-room-width min="0.1" max="100" step="0.01" value="${data.width ?? 3}">
+                </div>
+                <div class="rc-field">
+                    <label>Высота стен, м</label>
+                    <input type="number" data-room-height min="0.1" max="20" step="0.01" value="${data.height ?? 2.7}">
+                </div>
+            </div>`;
+        $('rcRooms').appendChild(room);
+        updateCalculation();
     }
 
-    if (checked("dpBeaconsEnabled")) {
-      const spacingCm = validatePositive(
-        "dpBeaconSpacing", "Шаг установки маяков"
-      );
-
-      const beaconLength = validatePositive(
-        "dpBeaconLength", "Длина маяка"
-      );
-
-      const spacing = spacingCm / 100;
-      let totalLines = 0;
-      let totalLength = 0;
-      let totalPieces = 0;
-
-      rooms.forEach((room) => {
-        const longWallLines = Math.ceil(room.length / spacing) + 1;
-        const shortWallLines = Math.ceil(room.width / spacing) + 1;
-        const lines = 2 * longWallLines + 2 * shortWallLines;
-
-        totalLines += lines;
-        totalLength += lines * room.height;
-        totalPieces += lines * Math.ceil(room.height / beaconLength);
-      });
-
-      const beaconProduct = getBeaconProduct(beaconLength);
-
-      const beaconItem = {
-        id: "beacon",
-        name: "Штукатурный маяк",
-        quantity: totalPieces,
-        unit: "шт.",
-        category: "Маяки",
-        specification: "Длина " + fmt(beaconLength) + " м; шаг " +
-          fmt(spacingCm, 0) + " см",
-        calculated: fmt(totalLength) + " пог. м",
-        product: beaconProduct
-      };
-
-      beaconItem.unitPrice = getItemPrice(beaconItem);
-      beaconItem.total = beaconItem.unitPrice * totalPieces;
-      addItem(items, beaconItem);
-
-      rows.push({
-        name: "Штукатурный маяк",
-        calculated: fmt(totalLength) + " пог. м; шаг " +
-          fmt(spacingCm, 0) + " см; линий " + totalLines,
-        quantity: totalPieces,
-        unit: "шт."
-      });
-
-      details.beaconLines = totalLines;
-      details.beaconLengthTotal = totalLength;
+    function getRooms() {
+        return [...$('rcRooms').querySelectorAll('.rc-room')].map((room, index) => ({
+            name: room.querySelector('[data-room-name]').value.trim() || `Помещение ${index + 1}`,
+            length: Math.max(0, Number(room.querySelector('[data-room-length]').value) || 0),
+            width: Math.max(0, Number(room.querySelector('[data-room-width]').value) || 0),
+            height: Math.max(0, Number(room.querySelector('[data-room-height]').value) || 0)
+        }));
     }
 
-    if (checked("dpMeshEnabled")) {
-      const percent = validateRange(
-        "dpMeshPercent", "Площадь армирования", 1, 100
-      );
-
-      const rollArea = validatePositive(
-        "dpMeshRoll", "Площадь рулона сетки"
-      );
-
-      const meshReserve = validateRange(
-        "dpMeshReserve", "Запас сетки", 0, 30
-      );
-
-      const meshAreaWithoutReserve = wallArea * percent / 100;
-      const meshWithReserve = meshAreaWithoutReserve * (1 + meshReserve / 100);
-      const rolls = ceil(meshWithReserve / rollArea);
-
-      const meshItem = {
-        id: "mesh",
-        name: "Армирующая штукатурная сетка",
-        quantity: rolls,
-        unit: "рулон",
-        category: "Армирование",
-        specification: "Рулон " + fmt(rollArea, 0) + " м²",
-        calculated: fmt(meshWithReserve) + " м²",
-        product: null
-      };
-
-      meshItem.unitPrice = getItemPrice(meshItem);
-      meshItem.total = meshItem.unitPrice * rolls;
-      addItem(items, meshItem);
-
-      rows.push({
-        name: "Армирующая штукатурная сетка",
-        calculated: fmt(meshAreaWithoutReserve) + " м² без запаса; " +
-          fmt(meshWithReserve) + " м² с запасом",
-        quantity: rolls,
-        unit: "рулон"
-      });
-
-      details.meshArea = meshWithReserve;
+    function getPlasterProduct() {
+        const brand = $('rcPlasterBrand').value.trim().toLowerCase();
+        if (val('rcPlasterType') ===  'gypsum' && (!brand || brand.includes('knauf') || brand.includes('ротбанд'))) {
+            return PRODUCT_CATALOG.plaster;
+        }
+        return null;
     }
 
-    details.items = items;
-    details.rows = rows;
-    details.grandTotal = items.reduce((sum, item) => sum + item.total, 0);
+    function calcBeaconCount(rooms) {
+        const spacing = Math.max(.1, val('rcBeaconSpacing'));
+        const beaconLength = Math.max(.1, val('rcBeaconLength'));
+        let total = 0;
+        rooms.forEach(room => {
+            if (!room.length || !room.width || !room.height) return;
+            const longWallLines = Math.ceil(room.length / spacing) + 1;
+            const shortWallLines = Math.ceil(room.width / spacing) + 1;
+            const lines = longWallLines * 2 + shortWallLines * 2;
+            total += lines * Math.ceil(room.height / beaconLength);
+        });
+        return total;
+    }
 
-    return details;
-  }
+    function calculate() {
+        const rooms = getRooms();
+        const openings = Math.max(0, val('rcOpenings'));
+        const reserve = Math.max(0, Math.min(50, val('rcReserve'))) / 100;
 
-  function renderRoomRows(data) {
-    $("dpRoomRows").innerHTML = data.rooms.map((room) => `
-      <tr>
-        <td><strong>${escapeHTML(room.name)}</strong></td>
-        <td>${fmt(room.length)} м</td>
-        <td>${fmt(room.width)} м</td>
-        <td>${fmt(room.height)} м</td>
-        <td>${fmt(room.floorArea)} м²</td>
-        <td>${fmt(room.perimeter)} м</td>
-        <td><strong>${fmt(room.wallArea)} м²</strong></td>
-      </tr>
-    `).join("");
-  }
+        let floorArea = 0;
+        let perimeter = 0;
+        let grossWallArea = 0;
 
-  function renderResults(data) {
-    $("dpFloorArea").textContent = fmt(data.floorArea) + " м²";
-    $("dpPerimeter").textContent = fmt(data.totalPerimeter) + " м";
-    $("dpWallArea").textContent = fmt(data.wallArea) + " м²";
+        const roomRows = rooms.map(room => {
+            const floor = room.length * room.width;
+            const roomPerimeter = 2 * (room.length + room.width);
+            const walls = roomPerimeter * room.height;
+            floorArea += floor;
+            perimeter += roomPerimeter;
+            grossWallArea += walls;
+            return { ...room, floor, perimeter: roomPerimeter, walls };
+        });
 
-    renderRoomRows(data);
+        const wallArea = Math.max(0, grossWallArea - openings);
+        const thickness = Math.max(0, val('rcPlasterThickness'));
+        const consumption = Math.max(0, val('rcPlasterConsumption'));
+        const bagWeight = Math.max(1, val('rcPlasterBag'));
+        const plasterKgExact = wallArea * thickness * consumption;
+        const plasterKg = plasterKgExact * (1 + reserve);
+        const plasterBags = plasterKg > 0 ? ceil(plasterKg / bagWeight) : 0;
+        const plasterPrice = Math.max(0, val('rcPlasterPrice'));
+        const plasterTotal = plasterBags * plasterPrice;
 
-    $("dpResultRows").innerHTML = data.rows.map((row) => `
-      <tr>
-        <td><strong>${escapeHTML(row.name)}</strong></td>
-        <td>${escapeHTML(row.calculated)}</td>
-        <td><strong>${fmt(row.quantity, 0)}</strong></td>
-        <td>${escapeHTML(row.unit)}</td>
-      </tr>
-    `).join("");
+        const primerEnabled = checked('rcPrimerEnabled');
+        const primerConsumption = Math.max(0, val('rcPrimerConsumption'));
+        const primerCoats = Math.max(1, val('rcPrimerCoats'));
+        const primerPack = Math.max(1, val('rcPrimerPack'));
+        const primerLitres = primerEnabled ? wallArea * primerConsumption * primerCoats * (1 + reserve) : 0;
+        const primerPacks = primerLitres > 0 ? ceil(primerLitres / primerPack) : 0;
+        const primerPrice = Math.max(0, val('rcPrimerPrice'));
+        const primerTotal = primerPacks * primerPrice;
 
-    renderProductCards(data);
-  }
+        const beaconsEnabled = checked('rcBeaconsEnabled');
+        const beaconCount = beaconsEnabled ? calcBeaconCount(rooms) : 0;
+        const beaconPrice = Math.max(0, val('rcBeaconPrice'));
+        const beaconTotal = beaconCount * beaconPrice;
 
-  function renderProductCards(data) {
-    const container = $("dpProductCards");
+        const meshEnabled = checked('rcMeshEnabled');
+        const meshPercent = Math.max(0, Math.min(100, val('rcMeshPercent'))) / 100;
+        const meshArea = meshEnabled ? wallArea * meshPercent * (1 + reserve) : 0;
+        const meshRollArea = Math.max(1, val('rcMeshRoll'));
+        const meshRolls = meshArea > 0 ? ceil(meshArea / meshRollArea) : 0;
+        const meshPrice = Math.max(0, val('rcMeshPrice'));
+        const meshTotal = meshRolls * meshPrice;
 
-    container.innerHTML = data.items.map((item) => {
-      const price = item.unitPrice || 0;
-      const total = item.total || 0;
-      const hasProduct = Boolean(item.image && item.url);
+        return {
+            rooms: roomRows, floorArea, perimeter, grossWallArea, openings, wallArea,
+            reserve: reserve * 100, thickness, consumption, bagWeight,
+            plasterKg, plasterBags, plasterPrice, plasterTotal,
+            primerEnabled, primerLitres, primerPack, primerPacks, primerPrice, primerTotal,
+            beaconsEnabled, beaconCount, beaconPrice, beaconTotal,
+            meshEnabled, meshArea, meshRollArea, meshRolls, meshPrice, meshTotal
+        };
+    }
 
-      const imageHTML = hasProduct
-        ? `<img src="${escapeHTML(item.image)}"
-                alt="${escapeHTML(item.productName)}"
-                loading="lazy">`
-        : `<div class="dp-product-placeholder"
-                style="width:105px;min-width:105px;min-height:105px;
-                display:flex;align-items:center;justify-content:center;
-                padding:8px;background:rgba(255,255,255,.07);
-                border-radius:8px;color:rgba(255,255,255,.55);
-                font-size:11px;text-align:center">
-                Фото не выбрано
-           </div>`;
+    function offerCard(product, quantity, unit, total, key, imageAlt) {
+        if (!product || quantity <= 0) return '';
+        const image = product.image
+            ? `<img src="${product.image}" alt="${safe(imageAlt || product.title)}" loading="lazy">`
+            : `<div style="width:90px;height:90px;flex:0 0 90px;display:grid;place-items:center;background:rgba(255,255,255,.08);border-radius:7px;color:#d4af37;font-size:12px;text-align:center;">Фото товара</div>`;
 
-      const linkHTML = hasProduct
-        ? `<a href="${escapeHTML(item.url)}"
-              target="_blank" rel="noopener noreferrer">
-              Открыть товар в ${escapeHTML(item.store)}
-           </a>`
-        : `<div class="dp-product-meta">
-              Нет подтверждённой ссылки на товар. Укажите цену выбранного материала.
-           </div>`;
+        const offers = product.offers.map((offer, index) => {
+            const offerTotal = offer.price > 0 ? offer.price * quantity : 0;
+            return `
+                <div class="rc-offer">
+                    <div class="rc-offer-head">
+                        <span class="rc-store">${safe(offer.store)}</span>
+                        <span class="rc-price">${offer.price > 0 ? money(offer.price) : 'Цена не указана'}</span>
+                    </div>
+                    <div class="rc-offer-detail">${safe(offer.note)}</div>
+                    <div class="rc-offer-controls">
+                        <div>
+                            <label>Цена за ${safe(unit)}, ₽</label>
+                            <input type="number" min="0" step="1"
+                                data-offer-price="${key}" data-offer-index="${index}"
+                                value="${offer.price || ''}" placeholder="Введите цену">
+                        </div>
+                        <div>
+                            <label>Сумма, ₽</label>
+                            <input type="text" readonly
+                                data-offer-total="${key}" data-offer-index="${index}"
+                                value="${offerTotal ? money(offerTotal) : '—'}">
+                        </div>
+                    </div>
+                    <a class="rc-product-link" href="${safe(offer.url)}" target="_blank" rel="noopener noreferrer">
+                        Открыть предложение ${safe(offer.store)}
+                    </a>
+                </div>`;
+        }).join('');
 
-      return `
-        <article class="dp-product">
-          ${imageHTML}
-          <div class="dp-product-info">
-            <div class="dp-product-name">${escapeHTML(item.productName)}</div>
-            <div class="dp-product-meta">
-              ${escapeHTML(item.pack || item.specification)} ·
-              к закупке: ${fmt(item.quantity, 0)} ${escapeHTML(item.unit)}
+        return `
+            <article class="rc-product">
+                <div class="rc-product-top">
+                    ${image}
+                    <div>
+                        <p class="rc-product-name">${safe(product.title)}</p>
+                        <div class="rc-product-meta">
+                            Расчётное количество: <strong>${number(quantity, 0)} ${safe(unit)}</strong><br>
+                            Количество округлено до целой упаковки.
+                        </div>
+                    </div>
+                </div>
+                ${offers}
+            </article>`;
+    }
+
+    function renderResults(data) {
+        if (!data.rooms.length || data.wallArea <= 0) {
+            $('rcResultContent').innerHTML = '<div class="rc-empty">Добавьте помещение и укажите его размеры.</div>';
+            $('rcSaveRow').classList.add('rc-hidden');
+            return;
+        }
+
+        const roomTable = data.rooms.map(room => `
+            <tr>
+                <td>${safe(room.name)}</td>
+                <td>${number(room.length)} × ${number(room.width)} × ${number(room.height)}</td>
+                <td>${number(room.floor)} м²</td>
+                <td>${number(room.perimeter)} м</td>
+                <td>${number(room.walls)} м²</td>
+            </tr>`).join('');
+
+        const plasterProduct = getPlasterProduct();
+        const plasterProductCard = plasterProduct
+            ? offerCard(plasterProduct, data.plasterBags, 'мешок', data.plasterTotal, 'plaster')
+            : '';
+
+        const primerProduct = data.primerEnabled
+            ? offerCard(PRODUCT_CATALOG.primer, data.primerPacks, 'канистра', data.primerTotal, 'primer')
+            : '';
+
+        const beaconProduct = data.beaconsEnabled
+            ? offerCard(PRODUCT_CATALOG.beacon, data.beaconCount, 'шт.', data.beaconTotal, 'beacon')
+            : '';
+
+        const meshProduct = data.meshEnabled
+            ? offerCard(PRODUCT_CATALOG.mesh, data.meshRolls, 'рулон', data.meshTotal, 'mesh')
+            : '';
+
+        const products = [plasterProductCard, primerProduct, beaconProduct, meshProduct].filter(Boolean).join('');
+        const total = data.plasterTotal + data.primerTotal + data.beaconTotal + data.meshTotal;
+
+        const rows = [
+            `<div class="rc-result-row"><span>Штукатурная смесь с запасом</span><strong>${number(data.plasterKg)} кг · ${data.plasterBags} меш.</strong></div>`,
+            data.primerEnabled ? `<div class="rc-result-row"><span>Ceresit CT 17 с запасом</span><strong>${number(data.primerLitres)} л · ${data.primerPacks} кан.</strong></div>` : '',
+            data.beaconsEnabled ? `<div class="rc-result-row"><span>Штукатурные маяки</span><strong>${data.beaconCount} шт.</strong></div>` : '',
+            data.meshEnabled ? `<div class="rc-result-row"><span>Армирующая сетка</span><strong>${number(data.meshArea)} м² · ${data.meshRolls} рул.</strong></div>` : ''
+        ].join('');
+
+        $('rcResultContent').innerHTML = `
+            <h3>Размеры помещений</h3>
+            <div class="rc-table-wrap">
+                <table class="rc-table">
+                    <thead><tr>
+                        <th>Помещение</th><th>Размеры</th><th>Пол</th><th>Периметр</th><th>Стены</th>
+                    </tr></thead>
+                    <tbody>${roomTable}</tbody>
+                </table>
             </div>
 
-            <div class="dp-product-price">
-              Цена за упаковку:
+            <div class="rc-total-grid">
+                <div class="rc-total"><span>Площадь пола</span><strong>${number(data.floorArea)} м²</strong></div>
+                <div class="rc-total"><span>Периметр помещений</span><strong>${number(data.perimeter)} м</strong></div>
+                <div class="rc-total"><span>Площадь стен к отделке</span><strong>${number(data.wallArea)} м²</strong></div>
             </div>
+            <p class="rc-help" style="margin-top:10px;">
+                Общая площадь стен до вычета проёмов: ${number(data.grossWallArea)} м².
+                Вычет проёмов: ${number(data.openings)} м².
+                Запас: ${number(data.reserve, 0)}%.
+            </p>
 
-            <input
-              class="dp-price-input"
-              type="number"
-              min="0"
-              step="1"
-              data-price-id="${escapeHTML(item.id)}"
-              value="${price > 0 ? price : ""}"
-              placeholder="Цена, ₽"
-              aria-label="Цена за единицу товара">
+            <h3>Ведомость материалов</h3>
+            ${rows}
 
-            <div class="dp-product-total">
-              ${price > 0
-                ? money(total)
-                : "Цена не указана"}
-            </div>
+            <h3>Товары и предложения магазинов</h3>
+            <p class="rc-muted">
+                Ссылки открываются в новой вкладке. Цены ориентировочные и могут отличаться
+                в зависимости от региона, наличия и выбранной разновидности товара.
+                Перед покупкой проверьте фасовку и характеристики.
+            </p>
+            <div class="rc-products">${products || '<div class="rc-empty">Выберите материалы для расчёта.</div>'}</div>
 
-            ${linkHTML}
-          </div>
-        </article>
-      `;
-    }).join("");
+            <div class="rc-grand">
+                <div class="rc-grand-line">
+                    <span>Стоимость по указанным ценам</span>
+                    <strong>${money(total)}</strong>
+                </div>
+                <p class="rc-help" style="margin:8px 0 0;">
+                    Итог рассчитывается по ценам, указанным в полях карточек и параметрах материалов.
+                    Неуказанные цены в сумму не входят.
+                </p>
+            </div>`;
 
-    $("dpGrandTotal").textContent = money(data.grandTotal);
-  }
-
-  function resetResultDisplay(message) {
-    $("dpFloorArea").textContent = "0 м²";
-    $("dpPerimeter").textContent = "0 м";
-    $("dpWallArea").textContent = "0 м²";
-
-    $("dpRoomRows").innerHTML = `
-      <tr>
-        <td colspan="7" class="dp-muted">${escapeHTML(message)}</td>
-      </tr>
-    `;
-
-    $("dpResultRows").innerHTML = `
-      <tr>
-        <td colspan="4" class="dp-muted">${escapeHTML(message)}</td>
-      </tr>
-    `;
-
-    $("dpProductCards").innerHTML =
-      `<p class="dp-muted">${escapeHTML(message)}</p>`;
-
-    $("dpGrandTotal").textContent = "0 ₽";
-  }
-
-  function updateCalculation() {
-    removeSavedEstimate();
-
-    lastCalculation = null;
-    $("dpSave").disabled = true;
-    $("dpSaveError").style.display = "none";
-    $("dpSaveSuccess").style.display = "none";
-    clearError();
-
-    updateRoomAreaLabels();
-
-    if (!roomsContainer.querySelector(".dp-room")) {
-      resetResultDisplay("Добавьте помещение, чтобы увидеть расчёт.");
-      return;
+        $('rcSaveRow').classList.remove('rc-hidden');
     }
 
-    try {
-      const result = calculate();
-      lastCalculation = result;
-      renderResults(result);
-      $("dpSave").disabled = false;
-    } catch (error) {
-      resetResultDisplay("Проверьте параметры расчёта.");
-      showError(error.message || "Не удалось выполнить расчёт.");
-    }
-  }
+    function updateCalculation() {
+        $('rcPrimerFields').classList.toggle('rc-hidden', !checked('rcPrimerEnabled'));
+        $('rcBeaconFields').classList.toggle('rc-hidden', !checked('rcBeaconsEnabled'));
+        $('rcMeshFields').classList.toggle('rc-hidden', !checked('rcMeshEnabled'));
 
-  function updateManualPrice(priceId, value) {
-    const price = Number(String(value).replace(",", "."));
-
-    if (value === "" || !Number.isFinite(price) || price < 0) {
-      manualPrices[priceId] = null;
-    } else {
-      manualPrices[priceId] = price;
+        lastCalculation = calculate();
+        renderResults(lastCalculation);
     }
 
-    if (!lastCalculation) return;
-
-    const focusedId = priceId;
-    const cursorPosition = document.activeElement
-      ? document.activeElement.selectionStart
-      : null;
-
-    const result = calculate();
-    lastCalculation = result;
-    renderResults(result);
-
-    const newInput = root.querySelector(
-      '[data-price-id="' + focusedId + '"]'
-    );
-
-    if (newInput) {
-      newInput.focus();
-      if (cursorPosition !== null && typeof newInput.setSelectionRange === "function") {
-        newInput.setSelectionRange(cursorPosition, cursorPosition);
-      }
-    }
-  }
-
-  function saveToEstimate() {
-    $("dpSaveError").style.display = "none";
-    $("dpSaveSuccess").style.display = "none";
-
-    if (!lastCalculation) {
-      setSaveMessage("Сначала заполните параметры и дождитесь расчёта.", "error");
-      return;
+    function updateOfferValues(target) {
+        const key = target.dataset.offerPrice;
+        const index = Number(target.dataset.offerIndex);
+        const price = Math.max(0, Number(target.value) || 0);
+        const quantity = {
+            plaster: lastCalculation?.plasterBags || 0,
+            primer: lastCalculation?.primerPacks || 0,
+            beacon: lastCalculation?.beaconCount || 0,
+            mesh: lastCalculation?.meshRolls || 0
+        }[key] || 0;
+        const total = price * quantity;
+        const totalInput = document.querySelector(`[data-offer-total="${key}"][data-offer-index="${index}"]`);
+        if (totalInput) totalInput.value = total > 0 ? money(total) : '—';
     }
 
-    if (window.parent === window) {
-      setSaveMessage(
-        "Сохранение доступно при открытии калькулятора внутри общего калькулятора DOKA-TEAM.",
-        "error"
-      );
-      return;
+    function saveToEstimate() {
+        if (!lastCalculation || !lastCalculation.wallArea) return;
+
+        const data = lastCalculation;
+        const items = [];
+
+        const addItem = (name, quantity, unit, price, product, store, specification) => {
+            if (!quantity || quantity <= 0) return;
+            items.push({
+                name,
+                productName: name,
+                quantity,
+                unit,
+                price: Number(price) || 0,
+                total: quantity * (Number(price) || 0),
+                image: product?.image || '',
+                url: product?.offers?.find(offer => offer.store === store)?.url || '',
+                store: store || '',
+                specification: specification || ''
+            });
+        };
+
+        const plasterProduct = getPlasterProduct();
+        addItem(
+            $('rcPlasterBrand').value.trim() || 'Штукатурная смесь',
+            data.plasterBags, 'меш.',
+            data.plasterPrice,
+            plasterProduct,
+            'Петрович',
+            `${number(data.plasterKg)} кг смеси, толщина слоя ${data.thickness} мм, мешок ${data.bagWeight} кг`
+        );
+
+        if (data.primerEnabled) {
+            addItem(
+                'Грунтовка Ceresit CT 17',
+                data.primerPacks, 'кан.',
+                data.primerPrice,
+                PRODUCT_CATALOG.primer,
+                'Петрович',
+                `${number(data.primerLitres)} л, фасовка ${data.primerPack} л`
+            );
+        }
+
+        if (data.beaconsEnabled) {
+            addItem(
+                'Маяк штукатурный',
+                data.beaconCount, 'шт.',
+                data.beaconPrice,
+                PRODUCT_CATALOG.beacon,
+                'Петрович',
+                `Длина ${$('rcBeaconLength').value} м, шаг установки ${$('rcBeaconSpacing').selectedOptions[0].textContent}`
+            );
+        }
+
+        if (data.meshEnabled) {
+            addItem(
+                'Сетка армирующая',
+                data.meshRolls, 'рул.',
+                data.meshPrice,
+                PRODUCT_CATALOG.mesh,
+                'Петрович',
+                `${number(data.meshArea)} м², площадь рулона ${data.meshRollArea} м²`
+            );
+        }
+
+        const roomDetails = data.rooms.map(room =>
+            `${room.name}: ${number(room.length)} × ${number(room.width)} × ${number(room.height)} м; стены ${number(room.walls)} м²`
+        ).join('; ');
+
+        const payload = {
+            type: 'doka:estimate-save',
+            sectionId: 'plaster',
+            id: 'plaster',
+            title: 'Штукатурка стен',
+            name: 'Штукатурка стен',
+            area: data.wallArea,
+            unit: 'м²',
+            items,
+            details: {
+                wallArea: data.wallArea,
+                floorArea: data.floorArea,
+                perimeter: data.perimeter,
+                openings: data.openings,
+                reserve: data.reserve,
+                rooms: roomDetails
+            }
+        };
+
+        window.parent.postMessage(payload, '*');
+        $('rcSaveStatus').textContent = 'Данные переданы в общую смету.';
     }
 
-    const section = {
-      id: "shtukaturka",
-      title: "Штукатурка стен",
-      total: lastCalculation.grandTotal,
-      currency: "RUB",
-      measurements: {
-        floorArea: lastCalculation.floorArea,
-        perimeter: lastCalculation.totalPerimeter,
-        wallArea: lastCalculation.wallArea,
-        rooms: lastCalculation.rooms.map((room) => ({
-          name: room.name,
-          length: room.length,
-          width: room.width,
-          height: room.height,
-          floorArea: room.floorArea,
-          perimeter: room.perimeter,
-          wallArea: room.wallArea
-        }))
-      },
-      items: lastCalculation.items.map((item) => ({
-        id: item.id,
-        name: item.name,
-        productName: item.productName,
-        quantity: item.quantity,
-        unit: item.unit,
-        category: item.category,
-        specification: item.specification,
-        calculated: item.calculated,
-        unitPrice: item.unitPrice,
-        price: item.unitPrice,
-        total: item.total,
-        image: item.image,
-        url: item.url,
-        store: item.store,
-        pack: item.pack
-      }))
-    };
+    $('rcAddRoom').addEventListener('click', () => createRoom());
 
-    window.parent.postMessage({
-      type: "doka:estimate-save",
-      section
-    }, window.location.origin);
+    $('rcRooms').addEventListener('click', event => {
+        const button = event.target.closest('[data-remove-room]');
+        if (!button) return;
+        const room = button.closest('.rc-room');
+        if (room) room.remove();
+        updateCalculation();
+    });
 
-    estimateSaved = true;
+    document.addEventListener('input', event => {
+        if (event.target.matches('[data-offer-price]')) {
+            updateOfferValues(event.target);
+            return;
+        }
+        if (event.target.closest('.rc-container')) updateCalculation();
+    });
 
-    setSaveMessage(
-      "Расчёт штукатурки с замерами, материалами и стоимостью отправлен в общую смету.",
-      "success"
-    );
-  }
+    document.addEventListener('change', event => {
+        if (event.target.matches('[data-offer-price]')) {
+            updateOfferValues(event.target);
+            return;
+        }
+        if (event.target.closest('.rc-container')) updateCalculation();
+    });
 
-  $("dpAddRoom").addEventListener("click", createRoom);
+    $('rcSave').addEventListener('click', saveToEstimate);
 
-  roomsContainer.addEventListener("click", (event) => {
-    const button = event.target.closest("[data-remove-room]");
-    if (!button) return;
-
-    const room = button.closest(".dp-room");
-    if (room) {
-      room.remove();
-      updateRoomNumbers();
-
-      if (!roomsContainer.querySelector(".dp-room")) {
-        roomsContainer.innerHTML = `
-          <div class="dp-empty">
-            Помещения удалены. Нажмите «Добавить помещение».
-          </div>
-        `;
-      }
-
-      updateCalculation();
-    }
-  });
-
-  roomsContainer.addEventListener("input", updateCalculation);
-  roomsContainer.addEventListener("change", updateCalculation);
-
-  root.addEventListener("input", (event) => {
-    if (roomsContainer.contains(event.target)) return;
-
-    if (event.target.matches("[data-price-id]")) {
-      updateManualPrice(event.target.dataset.priceId, event.target.value);
-      return;
-    }
-
-    if (event.target.matches("input")) {
-      updateCalculation();
-    }
-  });
-
-  root.addEventListener("change", (event) => {
-    if (roomsContainer.contains(event.target)) return;
-    if (event.target.matches("input, select")) updateCalculation();
-  });
-
-  $("dpSave").addEventListener("click", saveToEstimate);
-
-  resetResultDisplay("Добавьте помещение, чтобы увидеть расчёт.");
-
+    createRoom({
+        name: 'Помещение 1',
+        length: 4,
+        width: 3,
+        height: 2.7
+    });
 })();
 </script>
 </body>
