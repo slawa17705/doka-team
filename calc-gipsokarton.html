@@ -253,8 +253,9 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none}
             </div>
             <p class="parameters-note">
                 Укажите суммарную длину стен помещения. Площадь окон и дверей
-                вычитается из общей площади обшивки. Для точного подсчёта каркаса
-                учитывайте отдельные стены и усиление проёмов при монтаже.
+                вычитается из общей площади обшивки. Количество стоек рассчитывается
+                по суммарной длине. Усиление проёмов, вертикальные окончания отдельных
+                стен и дополнительные элементы каркаса учитываются отдельно.
             </p>
         </div>
 
@@ -286,6 +287,16 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none}
                     <option value="0.6" selected>60 см — стандартный шаг</option>
                 </select>
             </div>
+
+            <div class="field">
+                <label for="hangerStep" id="hangerStepLabel">Шаг подвесов по стойке</label>
+                <select id="hangerStep">
+                    <option value="0.6">60 см</option>
+                    <option value="0.8" selected>80 см</option>
+                    <option value="1">100 см</option>
+                </select>
+            </div>
+
             <div class="field">
                 <label for="sheetWidth">Ширина листа ГКЛ, м</label>
                 <input id="sheetWidth" type="number" min="0.1" step="0.1" value="1.2">
@@ -305,9 +316,10 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none}
         </div>
 
         <p class="parameters-note">
-            Выберите шаг профилей 40 или 60 см. Количество листов и комплектующих
-            пересчитывается автоматически. Фактический шаг зависит от выбранной
-            системы ГКЛ, толщины листа и требований производителя.
+            Шаг профилей выбирается отдельно от шага подвесов.
+            Для стен шаг подвесов считается по высоте стоек, для потолка —
+            вдоль потолочного профиля. Фактические расстояния необходимо сверять
+            с технической документацией выбранной системы ГКЛ.
         </p>
     </section>
 
@@ -409,13 +421,14 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none}
         <div class="product-list" id="productList"></div>
 
         <div class="cost-summary">
-            <span>Стоимость материалов по выбранным предложениям</span>
+            <span id="costSummaryLabel">Стоимость материалов по выбранным предложениям</span>
             <strong id="grandTotal">0 ₽</strong>
         </div>
 
         <p class="price-note">
             Цены являются ориентировочными и могут отличаться в зависимости от региона,
             магазина и наличия. Нулевую цену можно заполнить вручную.
+            Если цена не указана, позиция не включается в известную стоимость.
         </p>
     </section>
 
@@ -434,7 +447,6 @@ const round = value => Math.round((value + Number.EPSILON)*100)/100;
 let currentItems = [];
 let currentMode = "wall";
 let calculationValid = false;
-let currentQuantities = {};
 
 const PRODUCTS = {
     sheets:{
@@ -456,7 +468,7 @@ const PRODUCTS = {
         ]
     },
     mainProfile:{
-        name:"Профиль потолочный Knauf 60 × 27 мм",
+        name:"Профиль ПП 60 × 27 мм",
         pack:"Длина 3 м",
         image:"https://cs.p-static.ru/image/55428111/original-240x240-fit.jpg",
         unit:"шт.",
@@ -474,9 +486,9 @@ const PRODUCTS = {
         ]
     },
     guideProfile:{
-        name:"Профиль направляющий Knauf 28 × 27 мм",
+        name:"Профиль направляющий 28 × 27 мм",
         pack:"Длина 3 м",
-        image:"https://cs.p-static.ru/image/55428111/original-240x240-fit.jpg",
+        image:"",
         unit:"шт.",
         offers:[
             {
@@ -625,7 +637,6 @@ function addItem(key,name,quantity,unit,pack,specification){
 function invalidateResults(message){
     calculationValid = false;
     currentItems = [];
-    currentQuantities = {};
 
     $("areaResult").textContent = "—";
     $("sheetsResult").textContent = "—";
@@ -635,16 +646,26 @@ function invalidateResults(message){
     $("calculationNote").textContent = "Исправьте параметры, чтобы продолжить расчёт.";
     $("productList").innerHTML = "";
     $("grandTotal").textContent = "0 ₽";
+    $("costSummaryLabel").textContent = "Стоимость материалов";
     setStatus(message);
+    sendResize();
 }
 
 function calculate(){
-    currentMode = document.querySelector('input[name="construction"]:checked').value;
+    const construction = document.querySelector('input[name="construction"]:checked');
+    if(!construction) return;
+
+    currentMode = construction.value;
 
     $("wallFields").hidden = currentMode !== "wall";
     $("ceilingFields").hidden = currentMode !== "ceiling";
 
+    $("hangerStepLabel").textContent = currentMode === "wall"
+        ? "Шаг подвесов по стойке"
+        : "Шаг подвесов вдоль профиля";
+
     const step = number("profileStep");
+    const hangerStep = number("hangerStep");
     const sheetWidth = number("sheetWidth");
     const sheetHeight = number("sheetHeight");
     const reserve = number("reserve");
@@ -655,120 +676,189 @@ function calculate(){
         return;
     }
 
+    if(![0.6,0.8,1].includes(hangerStep)){
+        invalidateResults("Выберите шаг подвесов 60, 80 или 100 см.");
+        return;
+    }
+
     if(sheetWidth<=0 || sheetHeight<=0 || reserve<0 || reserve>50){
         invalidateResults("Проверьте размеры листа и процент запаса.");
         return;
     }
 
-    let area=0;
-    let profileLength=0;
-    let guideLength=0;
-    let hangers=0;
-    let screws=0;
-    let jointTape=0;
-    let puttyKg=0;
-    let primerLitres=0;
-    let profileCount=0;
-    let constructionName="";
+    let area = 0;
+    let profileLength = 0;
+    let guideLength = 0;
+    let hangers = 0;
+    let profileCount = 0;
+    let constructionName = "";
+    let guideNote = "";
 
-    if(currentMode==="wall"){
-        const length=number("wallLength");
-        const height=number("wallHeight");
-        const openings=number("openings");
+    if(currentMode === "wall"){
+        const length = number("wallLength");
+        const height = number("wallHeight");
+        const openings = number("openings");
 
         if(length<=0 || height<=0 || openings<0){
             invalidateResults("Проверьте длину, высоту стен и площадь проёмов.");
             return;
         }
 
-        const grossArea=length*height;
+        const grossArea = length * height;
 
-        if(openings>=grossArea){
+        if(openings >= grossArea){
             invalidateResults("Площадь проёмов должна быть меньше общей площади стен.");
             return;
         }
 
-        area=grossArea-openings;
+        area = grossArea - openings;
 
-        profileCount=ceil(length/step)+1;
-        profileLength=profileCount*height;
-        guideLength=2*length+2*height;
+        // Предварительное количество вертикальных стоек.
+        profileCount = ceil(length / step) + 1;
+        profileLength = profileCount * height;
 
-        const hangerRows=ceil(height/0.8)+1;
-        hangers=profileCount*hangerRows;
+        // Верхняя и нижняя направляющие.
+        // Вертикальные окончания отдельных стен здесь не учитываются.
+        guideLength = 2 * length;
 
-        constructionName="Обшивка стен";
+        const hangerRows = ceil(height / hangerStep) + 1;
+        hangers = profileCount * hangerRows;
+
+        constructionName = "Обшивка стен";
+        guideNote = "Учтены направляющие по полу и потолку. Вертикальные окончания стен, проёмы и усиления добавляются отдельно.";
     }else{
-        const length=number("ceilingLength");
-        const width=number("ceilingWidth");
+        const length = number("ceilingLength");
+        const width = number("ceilingWidth");
 
         if(length<=0 || width<=0){
             invalidateResults("Проверьте длину и ширину потолка.");
             return;
         }
 
-        area=length*width;
+        area = length * width;
 
-        profileCount=ceil(width/step)+1;
-        profileLength=profileCount*length;
-        guideLength=2*(length+width);
+        // Параллельные потолочные профили с шагом по ширине.
+        profileCount = ceil(width / step) + 1;
+        profileLength = profileCount * length;
 
-        const hangerRows=ceil(length/0.6)+1;
-        hangers=profileCount*hangerRows;
+        // Направляющий профиль по периметру.
+        guideLength = 2 * (length + width);
 
-        constructionName="Подвесной потолок";
+        // Подвесы по длине каждой линии профиля.
+        const hangerRows = ceil(length / hangerStep) + 1;
+        hangers = profileCount * hangerRows;
+
+        constructionName = "Подвесной потолок";
+        guideNote = "Учтён направляющий профиль по периметру. Перемычки и дополнительные уровни не включены.";
     }
 
-    const sheetArea=sheetWidth*sheetHeight;
+    const sheetArea = sheetWidth * sheetHeight;
+
     if(area<=0 || sheetArea<=0){
         invalidateResults("Не удалось определить площадь конструкции.");
         return;
     }
 
-    const sheets=ceil((area*layers/sheetArea)*(1+reserve/100));
-    const profilePieces=ceil(profileLength*(1+reserve/100)/3);
-    const guidePieces=ceil(guideLength*(1+reserve/100)/3);
-    const hangerCount=ceil(hangers*(1+reserve/100));
+    const reserveMultiplier = 1 + reserve / 100;
 
-    screws=ceil(area*30*layers*(1+reserve/100));
-    jointTape=area*1.2*layers*(1+reserve/100);
-    puttyKg=area*0.3*layers*(1+reserve/100);
-    primerLitres=area*0.1*(1+reserve/100);
+    const sheets = ceil((area * layers / sheetArea) * reserveMultiplier);
+    const profilePieces = ceil(profileLength * reserveMultiplier / 3);
+    const guidePieces = ceil(guideLength * reserveMultiplier / 3);
+    const hangerCount = ceil(hangers * reserveMultiplier);
 
-    const screwPacks=ceil(screws/1000);
-    const tapeRolls=ceil(jointTape/45);
-    const puttyBags=ceil(puttyKg/25);
-    const primerCans=ceil(primerLitres/10);
+    // Ориентировочно 30 саморезов на м² каждого слоя.
+    const screws = ceil(area * 30 * layers * reserveMultiplier);
 
-    currentItems=[];
-    currentQuantities={};
+    // Лента и шпаклёвка рассчитываются по наружной поверхности,
+    // поэтому автоматически не умножаются на число слоёв.
+    const jointTape = area * 1.2 * reserveMultiplier;
+    const puttyKg = area * 0.3 * reserveMultiplier;
+    const primerLitres = area * 0.1 * reserveMultiplier;
 
-    addItem("sheets","Гипсокартон Knauf",sheets,"шт.","Лист 1200 × 2500 мм",
-        layers+" слой(я); "+constructionName);
-    addItem("mainProfile","Профиль потолочный 60 × 27",profilePieces,"шт.","Профиль 3 м",
-        "Шаг профилей "+Math.round(step*100)+" см");
-    addItem("guideProfile","Профиль направляющий 28 × 27",guidePieces,"шт.","Профиль 3 м",
-        "Направляющие по периметру");
-    addItem("hangers","Подвес прямой",hangerCount,"шт.","1 штука",
-        "Предварительный расчёт расположения подвесов");
-    addItem("screws","Саморезы для гипсокартона",screwPacks,"упак.","Упаковка 1000 шт.",
-        "Ориентировочно "+screws+" саморезов");
-    addItem("tape","Лента для швов",tapeRolls,"рул.","Рулон 45 м",
-        "Расчётная длина "+fmt(jointTape)+" м");
-    addItem("putty","Шпаклёвка Knauf Фуген",puttyBags,"меш.","Мешок 25 кг",
-        "Ориентировочная потребность "+fmt(puttyKg)+" кг");
-    addItem("primer","Грунтовка Ceresit CT 17",primerCans,"кан.","Канистра 10 л",
-        "Ориентировочная потребность "+fmt(primerLitres)+" л");
+    const screwPacks = ceil(screws / 1000);
+    const tapeRolls = ceil(jointTape / 45);
+    const puttyBags = ceil(puttyKg / 25);
+    const primerCans = ceil(primerLitres / 10);
 
-    currentItems.forEach(item=>{
-        currentQuantities[item.key]=item.quantity;
-    });
+    currentItems = [];
 
-    $("areaResult").textContent=fmt(area)+" м²";
-    $("sheetsResult").textContent=sheets+" шт.";
-    $("stepResult").textContent=Math.round(step*100)+" см";
+    addItem(
+        "sheets",
+        "Гипсокартон Knauf",
+        sheets,
+        "шт.",
+        "Лист 1200 × 2500 мм",
+        layers + " слой(я); " + constructionName
+    );
 
-    $("materialsResult").innerHTML=currentItems.map(item=>`
+    addItem(
+        "mainProfile",
+        "Профиль ПП 60 × 27",
+        profilePieces,
+        "шт.",
+        "Профиль 3 м",
+        "Шаг профилей " + Math.round(step * 100) + " см"
+    );
+
+    addItem(
+        "guideProfile",
+        "Профиль направляющий 28 × 27",
+        guidePieces,
+        "шт.",
+        "Профиль 3 м",
+        "Расчётная длина направляющих " + fmt(guideLength) + " м"
+    );
+
+    addItem(
+        "hangers",
+        "Подвес прямой",
+        hangerCount,
+        "шт.",
+        "1 штука",
+        "Шаг подвесов " + Math.round(hangerStep * 100) + " см"
+    );
+
+    addItem(
+        "screws",
+        "Саморезы для гипсокартона",
+        screwPacks,
+        "упак.",
+        "Упаковка 1000 шт.",
+        "Ориентировочно " + screws + " саморезов"
+    );
+
+    addItem(
+        "tape",
+        "Лента для швов",
+        tapeRolls,
+        "рул.",
+        "Рулон 45 м",
+        "Расчётная длина " + fmt(jointTape) + " м"
+    );
+
+    addItem(
+        "putty",
+        "Шпаклёвка Knauf Фуген",
+        puttyBags,
+        "меш.",
+        "Мешок 25 кг",
+        "Ориентировочная потребность " + fmt(puttyKg) + " кг"
+    );
+
+    addItem(
+        "primer",
+        "Грунтовка Ceresit CT 17",
+        primerCans,
+        "кан.",
+        "Канистра 10 л",
+        "Ориентировочная потребность " + fmt(primerLitres) + " л"
+    );
+
+    $("areaResult").textContent = fmt(area) + " м²";
+    $("sheetsResult").textContent = sheets + " шт.";
+    $("stepResult").textContent = Math.round(step * 100) + " см";
+
+    $("materialsResult").innerHTML = currentItems.map(item=>`
         <tr>
             <td>${escapeHTML(item.name)}</td>
             <td>${escapeHTML(item.unit)}</td>
@@ -776,65 +866,88 @@ function calculate(){
         </tr>
     `).join("");
 
-    $("calculationNote").textContent=
-        "Конструкция: "+constructionName+". Площадь: "+fmt(area)+" м². "+
-        "Количество слоёв: "+layers+". Шаг профилей: "+Math.round(step*100)+
-        " см. Запас: "+reserve+"%. В расчёте предусмотрено "+profileCount+
-        " линий профиля и "+hangerCount+" подвесов. "+
-        "Перемычки, усиление проёмов, дополнительные уровни и сложные узлы "+
-        "рассчитываются отдельно.";
+    $("calculationNote").textContent =
+        "Конструкция: " + constructionName + ". Площадь: " + fmt(area) + " м². " +
+        "Количество слоёв: " + layers + ". Шаг профилей: " +
+        Math.round(step * 100) + " см. Шаг подвесов: " +
+        Math.round(hangerStep * 100) + " см. Запас: " + reserve + "%. " +
+        "Предварительно рассчитано " + profileCount + " линий профиля и " +
+        hangerCount + " подвесов. " + guideNote +
+        " Перемычки, усиление проёмов и сложные узлы рассчитываются отдельно. " +
+        "Расход ленты и шпаклёвки принят по наружной поверхности конструкции.";
 
-    calculationValid=true;
+    calculationValid = true;
     setStatus("");
+
     renderProducts();
     sendResize();
 }
 
 function selectedStore(key){
-    const checked=document.querySelector('input[name="store-'+key+'"]:checked');
+    const checked = document.querySelector('input[name="store-' + key + '"]:checked');
     return checked ? Number(checked.value) : 0;
 }
 
 function renderProducts(){
     if(!currentItems.length){
-        $("productList").innerHTML="";
-        $("grandTotal").textContent="0 ₽";
+        $("productList").innerHTML = "";
+        $("grandTotal").textContent = "0 ₽";
+        $("costSummaryLabel").textContent = "Стоимость материалов";
         return;
     }
 
-    $("productList").innerHTML=currentItems.map(item=>{
-        const product=PRODUCTS[item.key];
-        const selected=selectedStore(item.key);
+    $("productList").innerHTML = currentItems.map(item=>{
+        const product = PRODUCTS[item.key];
+        const selected = selectedStore(item.key);
 
-        const image=product.image
-            ? `<div class="product-photo"><img src="${product.image}" alt="${escapeHTML(product.name)}" loading="lazy"></div>`
-            : `<div class="product-photo"><span class="product-photo-placeholder">Материал<br>DOKA-TEAM</span></div>`;
+        const image = product.image
+            ? `<div class="product-photo">
+                    <img src="${escapeHTML(product.image)}"
+                         alt="${escapeHTML(product.name)}"
+                         loading="lazy">
+               </div>`
+            : `<div class="product-photo">
+                    <span class="product-photo-placeholder">Материал<br>DOKA-TEAM</span>
+               </div>`;
 
-        const offers=product.offers.map((offer,index)=>{
-            const price=offer.price;
-            const total=price*item.quantity;
+        const offers = product.offers.map((offer,index)=>{
+            const price = offer.price;
+            const total = price * item.quantity;
+            const inputId = "store-" + item.key + "-" + index;
 
             return `
                 <div class="offer ${selected===index?'selected-offer':''}">
                     <div class="offer-head">
                         <input type="radio"
+                            id="${inputId}"
                             name="store-${item.key}"
                             value="${index}"
                             ${selected===index?'checked':''}
                             data-store-choice="${item.key}">
-                        <label>${escapeHTML(offer.store)}</label>
+                        <label for="${inputId}">${escapeHTML(offer.store)}</label>
                     </div>
-                    <label class="offer-price-label">Цена за ${escapeHTML(product.unit)}, ₽</label>
+
+                    <label class="offer-price-label"
+                           for="price-${item.key}-${index}">
+                        Цена за ${escapeHTML(product.unit)}, ₽
+                    </label>
+
                     <input class="offer-price"
+                        id="price-${item.key}-${index}"
                         type="number" min="0" step="1"
-                        value="${price||''}" placeholder="Укажите цену"
+                        value="${price || ''}" placeholder="Укажите цену"
                         data-price-key="${item.key}"
                         data-price-index="${index}">
+
                     <div class="offer-total">
                         За ${item.quantity} ${escapeHTML(item.unit)}:
-                        <strong>${price?money(total):"цена не указана"}</strong>
+                        <strong>${price>0 ? money(total) : "цена не указана"}</strong>
                     </div>
-                    <a class="offer-link" href="${offer.url}" target="_blank" rel="noopener noreferrer">
+
+                    <a class="offer-link"
+                       href="${escapeHTML(offer.url)}"
+                       target="_blank"
+                       rel="noopener noreferrer">
                         Посмотреть в ${escapeHTML(offer.store)}
                     </a>
                 </div>
@@ -861,23 +974,37 @@ function renderProducts(){
 }
 
 function calculateTotal(){
-    let total=0;
+    let total = 0;
+    let missing = 0;
 
     currentItems.forEach(item=>{
-        const product=PRODUCTS[item.key];
-        const index=selectedStore(item.key);
-        const price=product.offers[index].price;
-        total+=price*item.quantity;
+        const product = PRODUCTS[item.key];
+        const index = selectedStore(item.key);
+        const price = Number(product.offers[index].price) || 0;
+
+        if(price <= 0){
+            missing++;
+        }else{
+            total += price * item.quantity;
+        }
     });
 
-    $("grandTotal").textContent=money(total);
+    $("grandTotal").textContent = money(total);
+
+    if(missing > 0){
+        $("costSummaryLabel").textContent =
+            "Известная стоимость. Не указана цена для " + missing + " поз.";
+    }else{
+        $("costSummaryLabel").textContent =
+            "Полная стоимость по выбранным предложениям";
+    }
 }
 
 function getSelectedItems(){
     return currentItems.map(item=>{
-        const product=PRODUCTS[item.key];
-        const index=selectedStore(item.key);
-        const offer=product.offers[index];
+        const product = PRODUCTS[item.key];
+        const index = selectedStore(item.key);
+        const offer = product.offers[index];
 
         return {
             name:item.name,
@@ -887,7 +1014,7 @@ function getSelectedItems(){
             pack:item.pack,
             specification:item.specification,
             price:offer.price,
-            total:offer.price*item.quantity,
+            total:offer.price * item.quantity,
             store:offer.store,
             url:offer.url,
             image:product.image || "",
@@ -902,12 +1029,12 @@ function saveEstimate(){
         return;
     }
 
-    if(window.parent===window){
+    if(window.parent === window){
         setStatus("Откройте калькулятор через страницу черновых материалов DOKA-TEAM.");
         return;
     }
 
-    const payload={
+    const payload = {
         type:"doka:estimate-save",
         section:{
             id:"gipsokarton",
@@ -918,11 +1045,11 @@ function saveEstimate(){
     };
 
     window.parent.postMessage(payload,window.location.origin);
-    setStatus("Расчёт сохранён.");
+    setStatus("Данные расчёта отправлены на сохранение.");
 }
 
 function sendResize(){
-    if(window.parent===window) return;
+    if(window.parent === window) return;
 
     requestAnimationFrame(()=>{
         window.parent.postMessage({
@@ -932,42 +1059,63 @@ function sendResize(){
     });
 }
 
-/* События формы */
+/* Переключение конструкции */
 
 document.querySelectorAll('input[name="construction"]').forEach(element=>{
     element.addEventListener("change",calculate);
 });
 
+/* Автоматический пересчёт параметров */
+
 [
-    "wallLength","wallHeight","openings",
-    "ceilingLength","ceilingWidth",
-    "profileStep","sheetWidth","sheetHeight",
-    "reserve","doubleLayer"
+    "wallLength",
+    "wallHeight",
+    "openings",
+    "ceilingLength",
+    "ceilingWidth",
+    "profileStep",
+    "hangerStep",
+    "sheetWidth",
+    "sheetHeight",
+    "reserve",
+    "doubleLayer"
 ].forEach(id=>{
     $(id).addEventListener("input",calculate);
     $(id).addEventListener("change",calculate);
 });
 
-/* Изменение цены или магазина в товарных карточках */
+/* Изменение цены в карточке материала */
 
 $("productList").addEventListener("input",event=>{
-    const input=event.target;
+    const input = event.target;
 
-    if(input.matches("[data-price-key]")){
-        const key=input.dataset.priceKey;
-        const index=Number(input.dataset.priceIndex);
-        PRODUCTS[key].offers[index].price=Math.max(0,Number(input.value)||0);
-        calculateTotal();
+    if(!input.matches("[data-price-key]")) return;
 
-        const item=currentItems.find(entry=>entry.key===key);
-        if(item){
-            const offer=input.closest(".offer");
-            const total=offer.querySelector(".offer-total strong");
-            const price=PRODUCTS[key].offers[index].price;
-            total.textContent=price?money(price*item.quantity):"цена не указана";
-        }
+    const key = input.dataset.priceKey;
+    const index = Number(input.dataset.priceIndex);
+    const rawPrice = input.value.trim();
+
+    const price = rawPrice === ""
+        ? 0
+        : Math.max(0,Number(rawPrice) || 0);
+
+    PRODUCTS[key].offers[index].price = price;
+
+    const item = currentItems.find(entry=>entry.key === key);
+
+    if(item){
+        const offer = input.closest(".offer");
+        const total = offer.querySelector(".offer-total strong");
+
+        total.textContent = price > 0
+            ? money(price * item.quantity)
+            : "цена не указана";
     }
+
+    calculateTotal();
 });
+
+/* Выбор магазина */
 
 $("productList").addEventListener("change",event=>{
     if(event.target.matches("[data-store-choice]")){
@@ -975,12 +1123,29 @@ $("productList").addEventListener("change",event=>{
     }
 });
 
+/* Резервное отображение, если фотография товара недоступна */
+
+$("productList").addEventListener("error",event=>{
+    if(event.target.tagName !== "IMG") return;
+
+    const photo = event.target.closest(".product-photo");
+    if(!photo) return;
+
+    photo.innerHTML =
+        '<span class="product-photo-placeholder">Фото<br>недоступно</span>';
+},{capture:true});
+
+/* Сохранение расчёта */
+
 $("saveEstimate").addEventListener("click",saveEstimate);
 
+/* Автоматическая высота iframe */
+
 if(window.ResizeObserver){
-    const observer=new ResizeObserver(sendResize);
+    const observer = new ResizeObserver(sendResize);
     observer.observe(document.body);
 }
+
 window.addEventListener("load",sendResize);
 
 calculate();
