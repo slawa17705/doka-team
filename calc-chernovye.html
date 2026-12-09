@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -5,2150 +6,657 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#17191d">
 
-<title>Калькулятор черновых материалов — DOKA-TEAM</title>
-<meta name="description" content="Практический расчёт потребности в черновых материалах для ремонта квартиры: штукатурка, заделка швов, стяжка, гипсокартон, профили, грунтовка и инженерные системы.">
-
+<title>Калькулятор черновых материалов для ремонта — DOKA-TEAM</title>
+<meta name="description" content="Рассчитайте черновые материалы для ремонта квартиры: штукатурку, стяжку, шпаклёвку, гипсокартон, профили, электрику, сантехнику и инженерные системы. Общая ведомость материалов DOKA-TEAM.">
+<meta name="robots" content="index, follow">
 <link rel="canonical" href="https://doka-team.ru/calc-chernovye.html">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Калькулятор черновых материалов — DOKA-TEAM">
+<meta property="og:description" content="Расчёт материалов для чернового этапа ремонта и единая ведомость закупки.">
+<meta property="og:url" content="https://doka-team.ru/calc-chernovye.html">
 
 <style>
 /* =========================================================
-   DOKA-TEAM — CALC-CHERNOVYE
-   Локальные стили. Не затрагивают другие страницы сайта.
+   DOKA-TEAM — ЦЕНТРАЛЬНАЯ СТРАНИЦА ЧЕРНОВЫХ МАТЕРИАЛОВ
+   Локальные стили. Основной дизайн сайта не затрагивается.
 ========================================================= */
 
-#doka-raw-calc {
-  --rc-bg: #17191d;
-  --rc-panel: #202329;
-  --rc-panel-2: #272b32;
-  --rc-border: rgba(255,255,255,.12);
-  --rc-text: #f2f2f2;
-  --rc-muted: #aeb3bd;
-  --rc-gold: #c5a45e;
-  --rc-gold-light: #dfc17d;
-  --rc-danger: #d66b6b;
-  --rc-success: #77b58a;
+#doka-raw-hub {
+    --hub-bg: #17191d;
+    --hub-panel: #202329;
+    --hub-panel-2: #272b32;
+    --hub-border: rgba(255,255,255,.12);
+    --hub-text: #f2f2f2;
+    --hub-muted: #aeb3bd;
+    --hub-gold: #c5a45e;
+    --hub-gold-light: #dfc17d;
 
-  color: var(--rc-text);
-  background: var(--rc-bg);
-  padding: 28px 16px 54px;
-  font-family: inherit;
-  line-height: 1.55;
+    color: var(--hub-text);
+    background: var(--hub-bg);
+    padding: 28px 16px 55px;
+    font-family: inherit;
+    line-height: 1.6;
 }
 
-#doka-raw-calc *,
-#doka-raw-calc *::before,
-#doka-raw-calc *::after {
-  box-sizing: border-box;
+#doka-raw-hub *,
+#doka-raw-hub *::before,
+#doka-raw-hub *::after {
+    box-sizing: border-box;
 }
 
-#doka-raw-calc .rc-container {
-  width: 100%;
-  max-width: 1080px;
-  margin: 0 auto;
+#doka-raw-hub .hub-container {
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
 }
 
-#doka-raw-calc h1,
-#doka-raw-calc h2,
-#doka-raw-calc h3,
-#doka-raw-calc p {
-  margin-top: 0;
+#doka-raw-hub h1,
+#doka-raw-hub h2,
+#doka-raw-hub h3,
+#doka-raw-hub p {
+    margin-top: 0;
 }
 
-#doka-raw-calc h1 {
-  font-size: clamp(26px, 4vw, 38px);
-  line-height: 1.2;
-  margin-bottom: 12px;
+#doka-raw-hub h1 {
+    font-size: clamp(27px, 4vw, 39px);
+    line-height: 1.2;
+    margin-bottom: 14px;
 }
 
-#doka-raw-calc h2 {
-  font-size: clamp(20px, 3vw, 25px);
-  margin-bottom: 12px;
+#doka-raw-hub h2 {
+    font-size: clamp(21px, 3vw, 27px);
+    line-height: 1.3;
+    margin-bottom: 14px;
 }
 
-#doka-raw-calc h3 {
-  font-size: 17px;
-  margin-bottom: 12px;
+#doka-raw-hub h3 {
+    font-size: 18px;
+    line-height: 1.35;
+    margin-bottom: 9px;
 }
 
-#doka-raw-calc .rc-intro {
-  color: var(--rc-muted);
-  max-width: 850px;
-  margin-bottom: 24px;
+#doka-raw-hub p {
+    margin-bottom: 13px;
 }
 
-#doka-raw-calc .rc-gold-line {
-  height: 2px;
-  width: 74px;
-  background: var(--rc-gold);
-  margin: 18px 0 24px;
+#doka-raw-hub .hub-intro {
+    max-width: 850px;
+    color: var(--hub-muted);
+    font-size: 16px;
 }
 
-#doka-raw-calc .rc-panel {
-  background: var(--rc-panel);
-  border: 1px solid var(--rc-border);
-  border-radius: 13px;
-  padding: 22px;
-  margin-bottom: 18px;
+#doka-raw-hub .hub-gold-line {
+    width: 74px;
+    height: 2px;
+    background: var(--hub-gold);
+    margin: 19px 0 25px;
 }
 
-#doka-raw-calc .rc-panel-title {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 14px;
-  margin-bottom: 18px;
+#doka-raw-hub .hub-section {
+    margin-top: 38px;
 }
 
-#doka-raw-calc .rc-panel-title p {
-  color: var(--rc-muted);
-  font-size: 13px;
-  margin: 4px 0 0;
+#doka-raw-hub .hub-section-intro {
+    max-width: 850px;
+    color: var(--hub-muted);
+    margin-bottom: 20px;
 }
 
-#doka-raw-calc .rc-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+#doka-raw-hub .hub-panel {
+    padding: 23px;
+    margin-bottom: 18px;
+    background: var(--hub-panel);
+    border: 1px solid var(--hub-border);
+    border-radius: 13px;
 }
 
-#doka-raw-calc .rc-grid-3 {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
+#doka-raw-hub .hub-hint {
+    padding: 14px 16px;
+    margin-top: 19px;
+    color: var(--hub-muted);
+    background: rgba(197,164,94,.08);
+    border-left: 3px solid var(--hub-gold);
+    border-radius: 0 8px 8px 0;
+    font-size: 13px;
 }
 
-#doka-raw-calc .rc-field {
-  min-width: 0;
+#doka-raw-hub .hub-hint strong {
+    color: var(--hub-gold-light);
 }
 
-#doka-raw-calc .rc-field label {
-  display: block;
-  color: var(--rc-muted);
-  font-size: 13px;
-  margin-bottom: 6px;
+#doka-raw-hub .hub-modules {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
 }
 
-#doka-raw-calc .rc-field input,
-#doka-raw-calc .rc-field select {
-  display: block;
-  width: 100%;
-  min-height: 45px;
-  padding: 10px 12px;
-  color: var(--rc-text);
-  background: #17191d;
-  border: 1px solid var(--rc-border);
-  border-radius: 8px;
-  font: inherit;
-  outline: none;
+#doka-raw-hub .hub-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 21px;
+    background: var(--hub-panel);
+    border: 1px solid var(--hub-border);
+    border-radius: 12px;
+    transition: border-color .2s ease, transform .2s ease;
 }
 
-#doka-raw-calc .rc-field input:focus,
-#doka-raw-calc .rc-field select:focus {
-  border-color: var(--rc-gold);
-  box-shadow: 0 0 0 2px rgba(197,164,94,.12);
+#doka-raw-hub .hub-card:hover {
+    border-color: rgba(197,164,94,.65);
+    transform: translateY(-2px);
 }
 
-#doka-raw-calc .rc-field input:disabled {
-  opacity: .45;
-  cursor: not-allowed;
+#doka-raw-hub .hub-card-number {
+    color: var(--hub-gold);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 9px;
 }
 
-#doka-raw-calc .rc-field small {
-  display: block;
-  color: var(--rc-muted);
-  font-size: 11px;
-  margin-top: 5px;
+#doka-raw-hub .hub-card h3 {
+    color: var(--hub-gold-light);
 }
 
-#doka-raw-calc .rc-checks {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 18px;
-  margin-top: 14px;
+#doka-raw-hub .hub-card p {
+    color: var(--hub-muted);
+    font-size: 14px;
+    flex: 1;
 }
 
-#doka-raw-calc .rc-check {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--rc-text);
-  font-size: 13px;
-  cursor: pointer;
+#doka-raw-hub .hub-card ul {
+    padding-left: 19px;
+    margin: 2px 0 18px;
+    color: var(--hub-muted);
+    font-size: 13px;
 }
 
-#doka-raw-calc .rc-check input {
-  accent-color: var(--rc-gold);
-  width: 17px;
-  height: 17px;
+#doka-raw-hub .hub-card li {
+    margin-bottom: 5px;
 }
 
-#doka-raw-calc .rc-muted {
-  color: var(--rc-muted);
+#doka-raw-hub .hub-card-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 9px 15px;
+    color: #17191d;
+    background: var(--hub-gold);
+    border: 1px solid var(--hub-gold);
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    transition: .2s ease;
 }
 
-#doka-raw-calc .rc-hint {
-  padding: 13px 15px;
-  border-left: 3px solid var(--rc-gold);
-  background: rgba(197,164,94,.08);
-  border-radius: 0 8px 8px 0;
-  color: var(--rc-muted);
-  font-size: 13px;
-  margin: 16px 0 0;
+#doka-raw-hub .hub-card-link:hover {
+    background: var(--hub-gold-light);
+    border-color: var(--hub-gold-light);
 }
 
-#doka-raw-calc .rc-room {
-  border: 1px solid var(--rc-border);
-  background: var(--rc-panel-2);
-  border-radius: 10px;
-  padding: 17px;
-  margin-bottom: 13px;
+#doka-raw-hub .hub-card-link-secondary {
+    color: var(--hub-gold-light);
+    background: transparent;
 }
 
-#doka-raw-calc .rc-room-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 14px;
+#doka-raw-hub .hub-card-link-secondary:hover {
+    color: #17191d;
 }
 
-#doka-raw-calc .rc-room-head strong {
-  font-size: 15px;
+#doka-raw-hub .hub-wide-card {
+    grid-column: 1 / -1;
 }
 
-#doka-raw-calc .rc-remove {
-  border: 1px solid rgba(214,107,107,.45);
-  color: #e69b9b;
-  background: transparent;
-  border-radius: 7px;
-  padding: 6px 10px;
-  cursor: pointer;
-  font-size: 12px;
+#doka-raw-hub .hub-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 13px;
 }
 
-#doka-raw-calc .rc-btn {
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
-  min-height: 43px;
-  padding: 10px 17px;
-  border-radius: 8px;
-  border: 1px solid var(--rc-gold);
-  background: var(--rc-gold);
-  color: #17191d;
-  font: inherit;
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: .2s ease;
+#doka-raw-hub .hub-step {
+    padding: 17px;
+    background: var(--hub-panel-2);
+    border: 1px solid var(--hub-border);
+    border-radius: 9px;
 }
 
-#doka-raw-calc .rc-btn:hover {
-  background: var(--rc-gold-light);
-  border-color: var(--rc-gold-light);
+#doka-raw-hub .hub-step strong {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--hub-gold-light);
 }
 
-#doka-raw-calc .rc-btn-secondary {
-  color: var(--rc-gold-light);
-  background: transparent;
+#doka-raw-hub .hub-step p {
+    margin: 0;
+    color: var(--hub-muted);
+    font-size: 13px;
 }
 
-#doka-raw-calc .rc-btn-secondary:hover {
-  color: #17191d;
+#doka-raw-hub .hub-article {
+    color: var(--hub-muted);
+    font-size: 15px;
 }
 
-#doka-raw-calc .rc-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 17px;
+#doka-raw-hub .hub-article h3 {
+    margin-top: 23px;
+    color: var(--hub-gold-light);
 }
 
-#doka-raw-calc .rc-section-toggle {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  cursor: pointer;
-  width: 100%;
-  border: 0;
-  background: transparent;
-  color: var(--rc-text);
-  padding: 0;
-  text-align: left;
-  font: inherit;
+#doka-raw-hub .hub-article ul {
+    padding-left: 21px;
 }
 
-#doka-raw-calc .rc-section-toggle span:last-child {
-  color: var(--rc-gold);
-  font-size: 20px;
+#doka-raw-hub .hub-article li {
+    margin-bottom: 7px;
 }
 
-#doka-raw-calc .rc-section-body {
-  margin-top: 18px;
+#doka-raw-hub .hub-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    margin-top: 15px;
 }
 
-#doka-raw-calc .rc-hidden {
-  display: none !important;
+#doka-raw-hub .hub-links a {
+    color: var(--hub-gold-light);
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
-#doka-raw-calc .rc-results {
-  border: 1px solid rgba(197,164,94,.45);
-  background: linear-gradient(145deg, #24262b, #1d2025);
+#doka-raw-hub .hub-faq details {
+    padding: 15px 0;
+    border-bottom: 1px solid var(--hub-border);
 }
 
-#doka-raw-calc .rc-results h2 {
-  color: var(--rc-gold-light);
+#doka-raw-hub .hub-faq details:first-child {
+    padding-top: 0;
 }
 
-#doka-raw-calc .rc-result-summary {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  margin: 18px 0;
+#doka-raw-hub .hub-faq summary {
+    color: var(--hub-gold-light);
+    font-weight: 600;
+    cursor: pointer;
 }
 
-#doka-raw-calc .rc-stat {
-  background: rgba(255,255,255,.045);
-  border: 1px solid var(--rc-border);
-  border-radius: 9px;
-  padding: 13px;
-}
-
-#doka-raw-calc .rc-stat span {
-  display: block;
-  color: var(--rc-muted);
-  font-size: 12px;
-}
-
-#doka-raw-calc .rc-stat strong {
-  display: block;
-  font-size: 23px;
-  margin-top: 4px;
-  color: var(--rc-gold-light);
-}
-
-#doka-raw-calc .rc-table-wrap {
-  width: 100%;
-  overflow-x: auto;
-  margin-top: 15px;
-}
-
-#doka-raw-calc table {
-  width: 100%;
-  border-collapse: collapse;
-  min-width: 600px;
-  font-size: 13px;
-}
-
-#doka-raw-calc th,
-#doka-raw-calc td {
-  border-bottom: 1px solid var(--rc-border);
-  padding: 11px 10px;
-  text-align: left;
-  vertical-align: top;
-}
-
-#doka-raw-calc th {
-  color: var(--rc-muted);
-  font-weight: 600;
-}
-
-#doka-raw-calc td strong {
-  color: var(--rc-gold-light);
-}
-
-#doka-raw-calc .rc-category-row td {
-  color: var(--rc-gold-light);
-  font-weight: 700;
-  padding-top: 19px;
-  background: rgba(197,164,94,.045);
-}
-
-#doka-raw-calc .rc-empty {
-  color: var(--rc-muted);
-  font-size: 13px;
-  padding: 14px 0;
-}
-
-#doka-raw-calc .rc-error {
-  display: none;
-  padding: 12px 14px;
-  margin: 14px 0;
-  color: #f0b0b0;
-  background: rgba(214,107,107,.1);
-  border: 1px solid rgba(214,107,107,.35);
-  border-radius: 8px;
-  font-size: 13px;
-}
-
-#doka-raw-calc .rc-footer-note {
-  font-size: 12px;
-  color: var(--rc-muted);
-  margin-top: 18px;
-}
-
-#doka-raw-calc .rc-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 20px;
-  margin-top: 16px;
-}
-
-#doka-raw-calc .rc-links a {
-  color: var(--rc-gold-light);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+#doka-raw-hub .hub-faq details p {
+    margin: 10px 0 0;
+    color: var(--hub-muted);
+    font-size: 14px;
 }
 
 @media (max-width: 700px) {
-  #doka-raw-calc {
-    padding: 20px 12px 38px;
-  }
+    #doka-raw-hub {
+        padding: 20px 12px 38px;
+    }
 
-  #doka-raw-calc .rc-panel {
-    padding: 17px 14px;
-  }
+    #doka-raw-hub .hub-panel,
+    #doka-raw-hub .hub-card {
+        padding: 17px 14px;
+    }
 
-  #doka-raw-calc .rc-grid,
-  #doka-raw-calc .rc-grid-3 {
-    grid-template-columns: 1fr;
-  }
+    #doka-raw-hub .hub-modules,
+    #doka-raw-hub .hub-steps {
+        grid-template-columns: 1fr;
+    }
 
-  #doka-raw-calc .rc-result-summary {
-    grid-template-columns: 1fr;
-  }
-
-  #doka-raw-calc .rc-stat strong {
-    font-size: 20px;
-  }
-
-  #doka-raw-calc .rc-actions .rc-btn {
-    width: 100%;
-  }
-}
-
-@media print {
-  body {
-    background: #fff !important;
-  }
-
-  #doka-raw-calc {
-    background: #fff !important;
-    color: #111 !important;
-    padding: 0 !important;
-  }
-
-  #doka-raw-calc .rc-panel {
-    background: #fff !important;
-    color: #111 !important;
-    border: 1px solid #ccc !important;
-    break-inside: avoid;
-  }
-
-  #doka-raw-calc .rc-muted,
-  #doka-raw-calc .rc-field label,
-  #doka-raw-calc .rc-stat span {
-    color: #555 !important;
-  }
-
-  #doka-raw-calc .rc-actions,
-  #doka-raw-calc .rc-no-print {
-    display: none !important;
-  }
-
-  #doka-raw-calc table {
-    color: #111 !important;
-  }
-
-  #doka-raw-calc td strong,
-  #doka-raw-calc .rc-results h2,
-  #doka-raw-calc .rc-category-row td {
-    color: #111 !important;
-  }
+    #doka-raw-hub .hub-wide-card {
+        grid-column: auto;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<main id="doka-raw-calc">
-<div class="rc-container">
-
-  <header>
-    <h1>Калькулятор черновых материалов</h1>
-    <div class="rc-gold-line"></div>
-
-    <p class="rc-intro">
-      Рассчитайте практическую потребность в материалах для чернового этапа ремонта.
-      Учитываются геометрия помещений, проёмы, средняя толщина выравнивания,
-      конструкция стяжки, гипсокартонные системы, профили, швы и инженерные коммуникации.
-    </p>
-
-    <div class="rc-hint">
-      <strong>Важно:</strong> калькулятор определяет количество материалов,
-      а не стоимость ремонта. Цены, магазины и закупочные предложения
-      относятся к отдельной закупочной ведомости.
-    </div>
-  </header>
-
-  <!-- =====================================================
-       1. ОБЩИЕ ПАРАМЕТРЫ ОБЪЕКТА
-  ====================================================== -->
-
-  <section class="rc-panel">
-    <div class="rc-panel-title">
-      <div>
-        <h2>1. Параметры объекта</h2>
-        <p>Общие данные для расчёта материалов.</p>
-      </div>
-    </div>
-
-    <div class="rc-grid">
-      <div class="rc-field">
-        <label for="rcObjectName">Название объекта (необязательно)</label>
-        <input id="rcObjectName" type="text" placeholder="Например, квартира, корпус, этаж">
-      </div>
-
-      <div class="rc-field">
-        <label for="rcReserve">Общий резерв на потери, %</label>
-        <input id="rcReserve" type="number" min="0" max="30" step="1" value="5">
-        <small>Применяется к расчётным количествам. Для отдельных материалов резерв можно изменить ниже.</small>
-      </div>
-    </div>
-  </section>
-
-  <!-- =====================================================
-       2. ПОМЕЩЕНИЯ И ГЕОМЕТРИЯ
-  ====================================================== -->
-
-  <section class="rc-panel">
-    <div class="rc-panel-title">
-      <div>
-        <h2>2. Помещения и геометрия</h2>
-        <p>Добавьте комнаты. Калькулятор отдельно определит площадь стен, пола и потолка.</p>
-      </div>
-    </div>
-
-    <div id="rcRooms"></div>
-
-    <div class="rc-actions rc-no-print">
-      <button type="button" class="rc-btn rc-btn-secondary" id="rcAddRoom">
-        + Добавить помещение
-      </button>
-    </div>
-
-    <div class="rc-hint">
-      Периметр можно указать вручную. Если он не указан, калькулятор
-      рассчитывает его по длине и ширине прямоугольного помещения.
-      Для сложной геометрии используйте ручной периметр.
-    </div>
-  </section>
-
-  <!-- =====================================================
-       3. ШТУКАТУРКА
-  ====================================================== -->
-
-  <section class="rc-panel">
-    <button class="rc-section-toggle" type="button" data-target="rcPlasterBody" aria-expanded="true">
-      <span>
-        <h2>3. Штукатурка стен</h2>
-        <span class="rc-muted">Расчёт по площади стен, средней толщине и расходу выбранной смеси.</span>
-      </span>
-      <span>−</span>
-    </button>
-
-    <div class="rc-section-body" id="rcPlasterBody">
-
-      <label class="rc-check">
-        <input type="checkbox" id="rcPlasterEnabled" checked>
-        Учитывать штукатурные работы
-      </label>
-
-      <div class="rc-grid" style="margin-top:16px">
-
-        <div class="rc-field">
-          <label for="rcPlasterMaterial">Тип штукатурки</label>
-          <select id="rcPlasterMaterial">
-            <option value="gypsum">Гипсовая</option>
-            <option value="cement">Цементная</option>
-            <option value="custom">Свой расход по технической карте</option>
-          </select>
-        </div>
-
-<div class="rc-field">
-    <label for="rcPlasterConsumption">Расход штукатурки на 1 м² при толщине слоя 10 мм, кг</label>
-    <input id="rcPlasterConsumption" type="number" min="1" max="50" step="0.1" value="8.5">
-    <small>Указывайте расход согласно технической карте выбранной штукатурной смеси.</small>
-</div>
-
-        <div class="rc-field">
-          <label for="rcPlasterThickness">Средняя толщина слоя, мм</label>
-          <input id="rcPlasterThickness" type="number" min="0" max="100" step="1" value="15">
-        </div>
-
-        <div class="rc-field">
-          <label for="rcPlasterBag">Масса мешка, кг</label>
-          <input id="rcPlasterBag" type="number" min="1" max="50" step="1" value="30">
-        </div>
-
-        <div class="rc-field">
-          <label for="rcPlasterReserve">Резерв для штукатурки, %</label>
-          <input id="rcPlasterReserve" type="number" min="0" max="30" step="1" value="5">
-        </div>
-
-        <div class="rc-field">
-          <label for="rcPlasterAreaManual">Дополнительная площадь, м²</label>
-          <input id="rcPlasterAreaManual" type="number" min="0" step="0.1" value="0">
-          <small>Например, откосы или поверхности, не внесённые в комнаты.</small>
-        </div>
-
-      </div>
-
-      <div class="rc-checks">
-        <label class="rc-check">
-          <input type="checkbox" id="rcPlasterDeductOpenings" checked>
-          Вычитать дверные и оконные проёмы
-        </label>
-      </div>
-
-      <div class="rc-hint">
-        Расход смеси задаётся по технической карте конкретного продукта.
-        Средняя толщина должна определяться по замерам плоскости, а не по самой глубокой впадине.
-      </div>
-    </div>
-  </section>
-
-  <!-- =====================================================
-       4. ЗАДЕЛКА ШВОВ И ТРЕЩИН
-  ====================================================== -->
-
-  <section class="rc-panel">
-    <button class="rc-section-toggle" type="button" data-target="rcJointsBody" aria-expanded="true">
-      <span>
-        <h2>4. Заделка швов и примыканий</h2>
-        <span class="rc-muted">Отдельная операция. Не растворяем её в общей площади штукатурки.</span>
-      </span>
-      <span>−</span>
-    </button>
-
-    <div class="rc-section-body" id="rcJointsBody">
-
-      <label class="rc-check">
-        <input type="checkbox" id="rcJointsEnabled" checked>
-        Учитывать заделку швов
-      </label>
-
-      <div class="rc-grid" style="margin-top:16px">
-
-        <div class="rc-field">
-          <label for="rcJointLength">Общая длина швов, пог. м</label>
-          <input id="rcJointLength" type="number" min="0" step="0.1" value="0">
-          <small>Например, межпанельные стыки, швы плит, стыки ГКЛ — учитывайте раздельно, если расход отличается.</small>
-        </div>
-
-        <div class="rc-field">
-          <label for="rcJointConsumption">Расход состава, кг/пог. м</label>
-          <input id="rcJointConsumption" type="number" min="0" step="0.01" value="0.25">
-          <small>Значение зависит от ширины и глубины шва и выбранного состава.</small>
-        </div>
-
-        <div class="rc-field">
-          <label for="rcJointBag">Фасовка состава, кг</label>
-          <input id="rcJointBag" type="number" min="1" step="1" value="5">
-        </div>
-
-        <div class="rc-field">
-          <label for="rcJointReserve">Резерв, %</label>
-          <input id="rcJointReserve" type="number" min="0" max="30" step="1" value="10">
-        </div>
-
-        <div class="rc-field">
-          <label for="rcJointTapeLength">Армирующая лента, пог. м</label>
-          <input id="rcJointTapeLength" type="number" min="0" step="0.1" value="0">
-          <small>Укажите фактическую длину ленты, если она предусмотрена технологией.</small>
-        </div>
-
-      </div>
-
-      <div class="rc-hint">
-        Заделка швов — самостоятельная позиция чернового этапа.
-        Даже небольшие участки должны попасть в ведомость, чтобы не возникали
-        незапланированные закупки в процессе работ.
-      </div>
-    </div>
-  </section>
-
-  <!-- =====================================================
-       5. СТЯЖКА
-  ====================================================== -->
-
-  <section class="rc-panel">
-    <button class="rc-section-toggle" type="button" data-target="rcScreedBody" aria-expanded="true">
-      <span>
-        <h2>5. Стяжка пола</h2>
-        <span class="rc-muted">Расчёт по площади и средней толщине слоя.</span>
-      </span>
-      <span>−</span>
-    </button>
-
-    <div class="rc-section-body" id="rcScreedBody">
-
-      <label class="rc-check">
-        <input type="checkbox" id="rcScreedEnabled" checked>
-        Учитывать стяжку
-      </label>
-
-      <div class="rc-grid" style="margin-top:16px">
-
-        <div class="rc-field">
-          <label for="rcScreedType">Тип стяжки</label>
-          <select id="rcScreedType">
-            <option value="dry">Цементно-песчаная / сухая смесь</option>
-            <option value="semi">Полусухая стяжка — расчёт по сухой смеси</option>
-            <option value="custom">Свой расход по проекту</option>
-          </select>
-        </div>
-
-<div class="rc-field">
-  <label for="rcScreedConsumption">Расход на 1 м² при толщине слоя 10 мм, кг</label>
-  <input id="rcScreedConsumption" type="number" min="1" max="50" step="0.1" value="18">
-  <small>Указывайте расход согласно техническим данным смеси или проектной рецептуре.</small>
-</div>
-
-        <div class="rc-field">
-          <label for="rcScreedThickness">Средняя толщина, мм</label>
-          <input id="rcScreedThickness" type="number" min="0" max="300" step="1" value="50">
-        </div>
-
-        <div class="rc-field">
-          <label for="rcScreedBag">Фасовка, кг</label>
-          <input id="rcScreedBag" type="number" min="1" step="1" value="25">
-        </div>
-
-        <div class="rc-field">
-          <label for="rcScreedReserve">Резерв, %</label>
-          <input id="rcScreedReserve" type="number" min="0" max="30" step="1" value="7">
-        </div>
-
-        <div class="rc-field">
-          <label for="rcScreedExtraArea">Дополнительная площадь, м²</label>
-          <input id="rcScreedExtraArea" type="number" min="0" step="0.1" value="0">
-        </div>
-
-      </div>
-
-      <div class="rc-checks">
-        <label class="rc-check">
-          <input type="checkbox" id="rcScreedFiber">
-          Учитывать фиброволокно
-        </label>
-        <label class="rc-check">
-          <input type="checkbox" id="rcScreedMesh">
-          Учитывать армирующую сетку
-        </label>
-      </div>
-
-      <div class="rc-grid" style="margin-top:14px">
-        <div class="rc-field">
-          <label for="rcFiberRate">Фиброволокно, кг/м³</label>
-          <input id="rcFiberRate" type="number" min="0" step="0.05" value="0.9">
-        </div>
-
-        <div class="rc-field">
-          <label for="rcMeshRollArea">Площадь сетки в рулоне, м²</label>
-          <input id="rcMeshRollArea" type="number" min="1" step="1" value="50">
-        </div>
-      </div>
-
-      <div class="rc-hint">
-        Расчёт не заменяет проверку конструкции пола. Толщина, армирование,
-        разделительные слои и необходимость утепления определяются проектом,
-        основанием и условиями эксплуатации.
-      </div>
-    </div>
-  </section>
-
-  <!-- =====================================================
-       6. ГИПСОКАРТОН
-  ====================================================== -->
-
-  <section class="rc-panel">
-    <button class="rc-section-toggle" type="button" data-target="rcDrywallBody" aria-expanded="true">
-      <span>
-        <h2>6. Гипсокартонные конструкции</h2>
-        <span class="rc-muted">Обшивка стен, перегородки и потолки — с отдельным учётом профилей.</span>
-      </span>
-      <span>−</span>
-    </button>
-
-    <div class="rc-section-body" id="rcDrywallBody">
-
-      <label class="rc-check">
-        <input type="checkbox" id="rcDrywallEnabled">
-        Учитывать гипсокартонные конструкции
-      </label>
-
-      <div class="rc-grid" style="margin-top:16px">
-
-        <div class="rc-field">
-          <label for="rcDrywallWallArea">Обшивка стен, м²</label>
-          <input id="rcDrywallWallArea" type="number" min="0" step="0.1" value="0">
-        </div>
-
-        <div class="rc-field">
-          <label for="rcDrywallCeilingArea">Потолки, м²</label>
-          <input id="rcDrywallCeilingArea" type="number" min="0" step="0.1" value="0">
-        </div>
-
-        <div class="rc-field">
-          <label for="rcDrywallPartitionArea">Перегородки, площадь одной стороны, м²</label>
-          <input id="rcDrywallPartitionArea" type="number" min="0" step="0.1" value="0">
-          <small>Для перегородок листы считаются с двух сторон.</small>
-        </div>
-
-        <div class="rc-field">
-          <label for="rcDrywallLayers">Количество слоёв ГКЛ</label>
-          <select id="rcDrywallLayers">
-            <option value="1">1 слой</option>
-            <option value="2">2 слоя</option>
-            <option value="3">3 слоя</option>
-          </select>
-        </div>
-
-        <div class="rc-field">
-          <label for="rcDrywallSheetArea">Площадь одного листа, м²</label>
-          <input id="rcDrywallSheetArea" type="number" min="1" step="0.01" value="3">
-          <small>Например, лист 1200 × 2500 мм = 3 м².</small>
-        </div>
-
-        <div class="rc-field">
-          <label for="rcDrywallReserve">Резерв листов, %</label>
-          <input id="rcDrywallReserve" type="number" min="0" max="30" step="1" value="10">
-        </div>
-
-        <div class="rc-field">
-          <label for="rcStudStep">Шаг стоек, мм</label>
-          <input id="rcStudStep" type="number" min="300" max="1000" step="50" value="600">
-        </div>
-
-        <div class="rc-field">
-          <label for="rcProfileLength">Длина одного профиля, м</label>
-          <input id="rcProfileLength" type="number" min="1" max="6" step="0.5" value="3">
-        </div>
-
-        <div class="rc-field">
-          <label for="rcDrywallProfileReserve">Резерв профилей, %</label>
-          <input id="rcDrywallProfileReserve" type="number" min="0" max="30" step="1" value="10">
-        </div>
-
-      </div>
-
-      <div class="rc-checks">
-        <label class="rc-check">
-          <input type="checkbox" id="rcDrywallInsulation">
-          Учитывать утеплитель / звукоизоляцию
-        </label>
-        <label class="rc-check">
-          <input type="checkbox" id="rcDrywallVapor">
-          Учитывать пароизоляцию
-        </label>
-      </div>
-
-      <div class="rc-grid" style="margin-top:14px">
-        <div class="rc-field">
-          <label for="rcInsulationPackArea">Площадь упаковки утеплителя, м²</label>
-          <input id="rcInsulationPackArea" type="number" min="0.1" step="0.1" value="5">
-        </div>
-
-        <div class="rc-field">
-          <label for="rcVaporRollArea">Площадь рулона мембраны, м²</label>
-          <input id="rcVaporRollArea" type="number" min="0.1" step="0.1" value="70">
-        </div>
-      </div>
-
-      <div class="rc-hint">
-        Это базовая оценка профилей по площади и шагу стоек.
-        Для сложных перегородок, дверных проёмов, усилений под навесную мебель,
-        ниш и многоуровневых потолков потребуется отдельная деталировка каркаса.
-      </div>
-    </div>
-  </section>
-
-  <!-- =====================================================
-       7. ПРОФИЛИ, МАЯКИ, УГЛЫ
-  ====================================================== -->
-
-  <section class="rc-panel">
-    <button class="rc-section-toggle" type="button" data-target="rcProfilesBody" aria-expanded="true">
-      <span>
-        <h2>7. Маяки, угловые профили и комплектующие</h2>
-        <span class="rc-muted">Учитываем отдельные элементы, которые часто забывают в расчёте.</span>
-      </span>
-      <span>−</span>
-    </button>
-
-    <div class="rc-section-body" id="rcProfilesBody">
-
-      <div class="rc-grid">
-
-        <div class="rc-field">
-          <label for="rcBeaconLength">Общая длина маяков, пог. м</label>
-          <input id="rcBeaconLength" type="number" min="0" step="0.1" value="0">
-          <small>Можно рассчитать по количеству стен и шагу установки либо указать после замера.</small>
-        </div>
-
-        <div class="rc-field">
-          <label for="rcBeaconPiece">Длина одного маяка, м</label>
-          <input id="rcBeaconPiece" type="number" min="1" step="0.5" value="3">
-        </div>
-
-        <div class="rc-field">
-          <label for="rcCornerLength">Общая длина угловых профилей, пог. м</label>
-          <input id="rcCornerLength" type="number" min="0" step="0.1" value="0">
-        </div>
-
-        <div class="rc-field">
-          <label for="rcCornerPiece">Длина одного углового профиля, м</label>
-          <input id="rcCornerPiece" type="number" min="1" step="0.5" value="3">
-        </div>
-
-        <div class="rc-field">
-          <label for="rcMeshArea">Армирующая сетка, м²</label>
-          <input id="rcMeshArea" type="number" min="0" step="0.1" value="0">
-        </div>
-
-        <div class="rc-field">
-          <label for="rcMeshReserve">Резерв сетки, %</label>
-          <input id="rcMeshReserve" type="number" min="0" max="30" step="1" value="10">
-        </div>
-
-      </div>
-
-      <div class="rc-hint">
-        Маяки и угловые профили считаются по фактической длине.
-        Не следует автоматически назначать их по всей площади:
-        количество зависит от геометрии стен, количества углов и технологии работ.
-      </div>
-    </div>
-  </section>
-
-  <!-- =====================================================
-       8. ГРУНТОВКА И РАСХОДНИКИ
-  ====================================================== -->
-
-  <section class="rc-panel">
-    <button class="rc-section-toggle" type="button" data-target="rcPrimerBody" aria-expanded="true">
-      <span>
-        <h2>8. Грунтовка и вспомогательные материалы</h2>
-        <span class="rc-muted">Грунт, крепёж и расходные позиции.</span>
-      </span>
-      <span>−</span>
-    </button>
-
-    <div class="rc-section-body" id="rcPrimerBody">
-
-      <div class="rc-grid-3">
-
-        <div class="rc-field">
-          <label for="rcPrimerArea">Площадь грунтования, м²</label>
-          <input id="rcPrimerArea" type="number" min="0" step="0.1" value="0">
-        </div>
-
-        <div class="rc-field">
-          <label for="rcPrimerConsumption">Расход грунтовки, л/м²</label>
-          <input id="rcPrimerConsumption" type="number" min="0.01" step="0.01" value="0.15">
-        </div>
-
-        <div class="rc-field">
-          <label for="rcPrimerLayers">Количество проходов</label>
-          <input id="rcPrimerLayers" type="number" min="1" max="5" step="1" value="1">
-        </div>
-
-        <div class="rc-field">
-          <label for="rcPrimerCan">Фасовка грунтовки, л</label>
-          <input id="rcPrimerCan" type="number" min="1" step="1" value="10">
-        </div>
-
-        <div class="rc-field">
-          <label for="rcFastenerPerM2">Крепёж, шт./м²</label>
-          <input id="rcFastenerPerM2" type="number" min="0" step="1" value="0">
-          <small>Укажите норму для конкретной конструкции.</small>
-        </div>
-
-        <div class="rc-field">
-          <label for="rcFastenerPack">Крепёж в упаковке, шт.</label>
-          <input id="rcFastenerPack" type="number" min="1" step="1" value="100">
-        </div>
-
-      </div>
-
-      <div class="rc-hint">
-        Грунтовка для разных оснований может отличаться.
-        Не объединяйте в одну норму грунт глубокого проникновения,
-        бетон-контакт и специализированные составы.
-      </div>
-    </div>
-  </section>
-
-  <!-- =====================================================
-       9. ИНЖЕНЕРНЫЕ СИСТЕМЫ
-  ====================================================== -->
-
-  <section class="rc-panel">
-    <button class="rc-section-toggle" type="button" data-target="rcEngineeringBody" aria-expanded="true">
-      <span>
-        <h2>9. Инженерные системы</h2>
-        <span class="rc-muted">Электрика, водоснабжение, канализация, отопление, вентиляция и другие коммуникации.</span>
-      </span>
-      <span>−</span>
-    </button>
-
-    <div class="rc-section-body" id="rcEngineeringBody">
-
-      <p class="rc-muted">
-        Инженерные системы — самостоятельная часть чернового этапа.
-        Их нельзя рассчитывать только по площади квартиры.
-        Здесь фиксируются реальные проектные длины трасс, точки и комплектующие.
-      </p>
-
-      <h3>Электрика</h3>
-
-      <div class="rc-grid">
-
-        <div class="rc-field">
-          <label for="rcCableLighting">Кабель освещения, пог. м</label>
-          <input id="rcCableLighting" type="number" min="0" step="1" value="0">
-        </div>
-
-        <div class="rc-field">
-          <label for="rcCableSockets">Кабель розеточных групп, пог. м</label>
-          <input id="rcCableSockets" type="number" min="0" step="1" value="0">
-        </div>
-
-        <div class="rc-field">
-          <label for="rcCablePower">Кабель отдельных мощных потребителей, пог. м</label>
-          <input id="rcCablePower" type="number" min="0" step="1" value="0">
-        </div>
-
-        <div class="rc-field">
-          <label for="rcCableReserve">Резерв кабеля, %</label>
-          <input id="rcCableReserve" type="number" min="0" max="30" step="1" value="10">
-        </div>
-
-        <div class="rc-field">
-          <label for="rcSocketBoxes">Подрозетники, шт.</label>
-          <input id="rcSocketBoxes" type="number" min="0" step="1" value="0">
-        </div>
-
-        <div class="rc-field">
-          <label for="rcJunctionBoxes">Распределительные коробки, шт.</label>
-          <input id="rcJunctionBoxes" type="number" min="0" step="1" value="0">
-        </div>
-
-        <div class="rc-field">
-          <label for="rcCorrugation">Гофра / труба, пог. м</label>
-          <input id="rcCorrugation" type="number" min="0" step="1" value="0">
-        </div>
-
-        <div class="rc-field">
-          <label for="rcCableClips">Крепления кабеля, шт.</label>
-          <input id="rcCableClips" type="number" min="0" step="1" value="0">
-        </div>
-
-      </div>
-
-      <div class="rc-hint">
-        Сечения и типы кабеля, способы прокладки, защитные аппараты,
-        группировка линий и требования пожарной безопасности определяются
-        электрическим проектом и расчётом электрика.
-        Этот раздел суммирует объёмы, но не назначает сечения и автоматы.
-      </div>
-
-      <hr style="border:0;border-top:1px solid var(--rc-border);margin:22px 0">
-
-      <h3>Водоснабжение и канализация</h3>
-
-      <div class="rc-grid">
-
-        <div class="rc-field">
-          <label for="rcColdPipe">Труба холодной воды, пог. м</label>
-          <input id="rcColdPipe" type="number" min="0" step="0.1" value="0">
-        </div>
-
-        <div class="rc-field">
-          <label for="rcHotPipe">Труба горячей воды, пог. м</label>
-          <input id="rcHotPipe" type="number" min="0" step="0.1" value="0">
-        </div>
-
-        <div class="rc-field">
-          <label for="rcSewerPipe">Канализационная труба, пог. м</label>
-          <input id="rcSewerPipe" type="number" min="0" step="0.1" value="0">
-        </div>
-
-        <div class="rc-field">
-          <label for="rcWaterPipeReserve">Резерв труб, %</label>
-          <input id="rcWaterPipeReserve" type="number" min="0" max="30" step="1" value="10">
-        </div>
-
-        <div class="rc-field">
-          <label for="rcWaterFittings">Фитинги и соединения, шт.</label>
-          <input id="rcWaterFittings" type="number" min="0" step="1" value="0">
-        </div>
-
-        <div class="rc-field">
-          <label for="rcWaterOutlets">Водорозетки / выводы, шт.</label>
-          <input id="rcWaterOutlets" type="number" min="0" step="1" value="0">
-        </div>
-
-        <div class="rc-field">
-          <label for="rcCollectors">Коллекторы, шт.</label>
-          <input id="rcCollectors" type="number" min="0" step="1" value="0">
-        </div>
-
-        <div class="rc-field">
-          <label for="rcShutoffValves">Запорная арматура, шт.</label>
-          <input id="rcShutoffValves" type="number" min="0" step="1" value="0">
-        </div>
-
-      </div>
-
-      <hr style="border:0;border-top:1px solid var(--rc-border);margin:22px 0">
-
-      <h3>Отопление</h3>
-
-      <div class="rc-grid">
-
-        <div class="rc-field">
-          <label for="rcHeatingPipe">Трубы отопления, пог. м</label>
-          <input id="rcHeatingPipe" type="number" min="0" step="0.1" value="0">
-        </div>
-
-        <div class="rc-field">
-          <label for="rcHeatingReserve">Резерв труб, %</label>
-          <input id="rcHeatingReserve" type="number" min="0" max="30" step="1" value="10">
-        </div>
-
-        <div class="rc-field">
-          <label for="rcRadiators">Радиаторы, шт.</label>
-          <input id="rcRadiators" type="number" min="0" step="1" value="0">
-        </div>
-
-        <div class="rc-field">
-          <label for="rcHeatingValves">Краны и термостатическая арматура, шт.</label>
-          <input id="rcHeatingValves" type="number" min="0" step="1" value="0">
-        </div>
-
-      </div>
-
-      <hr style="border:0;border-top:1px solid var(--rc-border);margin:22px 0">
-
-      <h3>Вентиляция и другие коммуникации</h3>
-
-      <div class="rc-grid">
-
-        <div class="rc-field">
-          <label for="rcVentDuct">Воздуховоды, пог. м</label>
-          <input id="rcVentDuct" type="number" min="0" step="0.1" value="0">
-        </div>
-
-        <div class="rc-field">
-          <label for="rcVentFittings">Фасонные элементы вентиляции, шт.</label>
-          <input id="rcVentFittings" type="number" min="0" step="1" value="0">
-        </div>
-
-        <div class="rc-field">
-          <label for="rcVentGrilles">Решётки и диффузоры, шт.</label>
-          <input id="rcVentGrilles" type="number" min="0" step="1" value="0">
-        </div>
-
-        <div class="rc-field">
-          <label for="rcOtherPipe">Другие коммуникации, пог. м</label>
-          <input id="rcOtherPipe" type="number" min="0" step="0.1" value="0">
-          <small>Например, трассы кондиционирования, слаботочные линии и другие проектные сети.</small>
-        </div>
-
-      </div>
-
-      <div class="rc-hint">
-        Важно: значения инженерного раздела вносятся по проекту или замерам.
-        Калькулятор не заменяет проектирование, гидравлический и электрический расчёт.
-        Для подробного расчёта электрики используйте отдельный
-        <a href="/calc-elekrika.html" style="color:var(--rc-gold-light)">калькулятор электрики DOKA-TEAM</a>.
-      </div>
-
-    </div>
-  </section>
-
-  <!-- =====================================================
-       10. РЕЗУЛЬТАТ
-  ====================================================== -->
-
-  <div class="rc-error" id="rcError" role="alert"></div>
-
-  <section class="rc-panel rc-results" id="rcResults" aria-live="polite">
-    <h2>Результат расчёта</h2>
-
-    <p class="rc-muted">
-      После заполнения параметров нажмите «Рассчитать материалы».
-      Результат можно распечатать или сохранить в PDF через браузер.
-    </p>
-
-    <div class="rc-result-summary">
-      <div class="rc-stat">
-        <span>Площадь пола</span>
-        <strong id="rcTotalFloor">0 м²</strong>
-      </div>
-
-      <div class="rc-stat">
-        <span>Площадь стен</span>
-        <strong id="rcTotalWalls">0 м²</strong>
-      </div>
-
-      <div class="rc-stat">
-        <span>Площадь потолков</span>
-        <strong id="rcTotalCeiling">0 м²</strong>
-      </div>
-    </div>
-
-    <div class="rc-table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Раздел</th>
-            <th>Материал / позиция</th>
-            <th>Расчётная потребность</th>
-            <th>К закупке</th>
-            <th>Ед.</th>
-          </tr>
-        </thead>
-
-        <tbody id="rcResultRows">
-          <tr>
-            <td colspan="5" class="rc-empty">
-              Расчёт ещё не выполнен.
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <p class="rc-footer-note">
-      Результаты являются расчётной оценкой по введённым данным.
-      Перед закупкой необходимо сверить объёмы с проектом, замерами,
-      техническими картами производителей и фактическими условиями объекта.
-    </p>
-
-    <div class="rc-actions rc-no-print">
-      <button type="button" class="rc-btn" id="rcCalculate">
-        Рассчитать материалы
-      </button>
-
-      <button type="button" class="rc-btn rc-btn-secondary" id="rcPrint">
-        Печать / PDF
-      </button>
-
-      <button type="button" class="rc-btn rc-btn-secondary" id="rcReset">
-        Сбросить расчёт
-      </button>
-    </div>
-  </section>
-
-  <div class="rc-panel">
-    <h2>Инструменты DOKA-TEAM</h2>
-    <p class="rc-muted">
-      Калькулятор черновых материалов решает задачу определения количества.
-      Стоимость ремонта и подробная закупка материалов рассчитываются отдельно.
-    </p>
-
-    <div class="rc-links">
-      <a href="/price.html">Калькулятор стоимости ремонта</a>
-      <a href="/calc-elekrika.html">Калькулятор электрики</a>
-      <a href="/blog.html">Статьи о ремонте</a>
-    </div>
-  </div>
+<main id="doka-raw-hub">
+<div class="hub-container">
+
+    <!-- ГЛАВНЫЙ ЭКРАН -->
+
+    <header>
+        <h1>Калькулятор черновых материалов для ремонта</h1>
+        <div class="hub-gold-line"></div>
+
+        <p class="hub-intro">
+            Планирование ремонта начинается с определения объёмов работ
+            и потребности в материалах. DOKA-TEAM объединяет отдельные
+            расчёты штукатурки, стяжки, шпаклёвки, гипсокартонных конструкций
+            и инженерных систем в единую ведомость черновых материалов.
+        </p>
+
+        <div class="hub-hint">
+            <strong>Назначение калькулятора:</strong>
+            определить ориентировочное количество материалов для подготовки
+            квартиры к чистовой отделке. Это не готовая смета подрядчика:
+            окончательные объёмы уточняются после замеров, обследования основания
+            и выбора конкретных материалов.
+        </div>
+    </header>
+
+    <!-- ОБЩАЯ СМЕТА -->
+
+    <section class="hub-section" id="obshchaya-smeta">
+        <h2>Общая ведомость черновых материалов</h2>
+
+        <p class="hub-section-intro">
+            Сюда будут собираться результаты всех отдельных калькуляторов.
+            Одинаковые материалы объединяются, если совпадают их название,
+            единица измерения и характеристика.
+        </p>
+
+        <div id="doka-estimate-summary"></div>
+    </section>
+
+    <!-- ОТДЕЛЬНЫЕ КАЛЬКУЛЯТОРЫ -->
+
+    <section class="hub-section" id="kalkulyatory">
+        <h2>Выберите нужный калькулятор</h2>
+
+        <p class="hub-section-intro">
+            Каждый раздел рассчитывает свою группу материалов.
+            Результаты можно последовательно добавлять в общую ведомость,
+            не смешивая разные технологии и характеристики продукции.
+        </p>
+
+        <div class="hub-modules">
+
+            <article class="hub-card">
+                <div class="hub-card-number">01 / СТЕНЫ</div>
+                <h3>Калькулятор штукатурки</h3>
+
+                <p>
+                    Расчёт сухой штукатурной смеси по площади стен,
+                    средней толщине слоя и расходу конкретного состава.
+                </p>
+
+                <ul>
+                    <li>Гипсовые и цементные смеси</li>
+                    <li>Учёт дверных и оконных проёмов</li>
+                    <li>Расход в килограммах и мешках</li>
+                    <li>Резерв на потери</li>
+                </ul>
+
+                <a class="hub-card-link" href="/calc-shtukaturka.html">
+                    Открыть калькулятор
+                </a>
+            </article>
+
+            <article class="hub-card">
+                <div class="hub-card-number">02 / ПОЛ</div>
+                <h3>Калькулятор стяжки</h3>
+
+                <p>
+                    Определение количества смеси для устройства
+                    и выравнивания основания пола.
+                </p>
+
+                <ul>
+                    <li>Площадь и средняя толщина</li>
+                    <li>Расход сухой смеси</li>
+                    <li>Фиброволокно и армирующая сетка</li>
+                    <li>Фасовка и закупочный резерв</li>
+                </ul>
+
+                <a class="hub-card-link" href="/calc-styazhka.html">
+                    Открыть калькулятор
+                </a>
+            </article>
+
+            <article class="hub-card">
+                <div class="hub-card-number">03 / ПОДГОТОВКА ПОВЕРХНОСТЕЙ</div>
+                <h3>Калькулятор шпаклёвки</h3>
+
+                <p>
+                    Расчёт материалов для подготовки стен и потолков
+                    под окраску, обои и другие виды чистовой отделки.
+                </p>
+
+                <ul>
+                    <li>Стартовая и финишная шпаклёвка</li>
+                    <li>Толщина и количество слоёв</li>
+                    <li>Расход по технической карте</li>
+                    <li>Мешки и общий вес материала</li>
+                </ul>
+
+                <a class="hub-card-link" href="/calc-shpaklevka.html">
+                    Открыть калькулятор
+                </a>
+            </article>
+
+            <article class="hub-card">
+                <div class="hub-card-number">04 / КОНСТРУКЦИИ</div>
+                <h3>Калькулятор гипсокартона</h3>
+
+                <p>
+                    Расчёт листов и металлического каркаса
+                    для облицовки стен, перегородок и подвесных потолков.
+                </p>
+
+                <ul>
+                    <li>Профили UW, CW, UD и CD</li>
+                    <li>Стойки, направляющие и подвесы</li>
+                    <li>Соединители, крабы и крепёж</li>
+                    <li>Листы, утеплитель и лента</li>
+                </ul>
+
+                <a class="hub-card-link" href="/calc-gipsokarton.html">
+                    Открыть калькулятор
+                </a>
+            </article>
+
+            <article class="hub-card hub-wide-card">
+                <div class="hub-card-number">05 / КОММУНИКАЦИИ</div>
+                <h3>Калькулятор инженерных систем</h3>
+
+                <p>
+                    Отдельный расчёт материалов и комплектующих инженерных сетей.
+                    Потребность определяется по трассам, точкам подключения,
+                    проектным решениям и фактической конфигурации квартиры,
+                    а не только по общей площади помещения.
+                </p>
+
+                <ul>
+                    <li>Электрика: кабель, гофра, подрозетники, коробки и крепёж</li>
+                    <li>Водоснабжение и канализация: трубы, фитинги, выводы и арматура</li>
+                    <li>Отопление: трубопроводы, радиаторы и регулирующая арматура</li>
+                    <li>Вентиляция: воздуховоды, фасонные элементы и решётки</li>
+                    <li>Другие коммуникации и комплектующие</li>
+                </ul>
+
+                <a class="hub-card-link" href="/calc-inzhenernye-sistemy.html">
+                    Открыть калькулятор
+                </a>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- ПОРЯДОК РАБОТЫ -->
+
+    <section class="hub-section">
+        <h2>Как пользоваться системой расчёта</h2>
+
+        <div class="hub-steps">
+
+            <div class="hub-step">
+                <strong>1. Выполните замеры</strong>
+                <p>
+                    Определите площади, периметры, высоты, проёмы,
+                    толщины слоёв и фактические длины коммуникаций.
+                </p>
+            </div>
+
+            <div class="hub-step">
+                <strong>2. Рассчитайте материалы</strong>
+                <p>
+                    Откройте нужные модули и внесите параметры.
+                    Каждый калькулятор сформирует собственный список материалов.
+                </p>
+            </div>
+
+            <div class="hub-step">
+                <strong>3. Соберите общую ведомость</strong>
+                <p>
+                    Сохраните результаты разделов. Общая ведомость
+                    объединит совпадающие позиции и покажет суммарную потребность.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="hub-hint">
+            Данные общей ведомости сохраняются в браузере на этом устройстве.
+            Очистка данных сайта или использование другого браузера может
+            привести к потере локально сохранённых расчётов.
+        </div>
+    </section>
+
+    <!-- ЭКСПЕРТНЫЙ ТЕКСТ -->
+
+    <section class="hub-section hub-panel hub-article">
+        <h2>Что входит в черновые материалы при ремонте квартиры</h2>
+
+        <p>
+            Черновые материалы используются на этапе подготовки помещения
+            к чистовой отделке. Их перечень зависит от состояния квартиры,
+            типа основания, проектных решений и выбранной технологии ремонта.
+            Поэтому универсальный расчёт только по площади квартиры
+            не может обеспечить точную закупочную ведомость.
+        </p>
+
+        <h3>Подготовка и выравнивание стен</h3>
+
+        <p>
+            Для выравнивания стен могут применяться гипсовые или цементные
+            штукатурные составы. Количество смеси зависит от площади
+            оштукатуриваемой поверхности, средней толщины слоя и заявленного
+            производителем расхода. Дополнительно могут потребоваться грунтовки,
+            маяки, угловые профили, армирующие материалы и составы для заделки швов.
+        </p>
+
+        <h3>Подготовка основания пола</h3>
+
+        <p>
+            При устройстве стяжки учитываются площадь пола, средняя толщина,
+            тип смеси и особенности конструкции. В зависимости от проекта
+            могут понадобиться армирование, фиброволокно, демпферная лента,
+            разделительные или теплоизоляционные слои.
+        </p>
+
+        <h3>Шпаклёвочные работы</h3>
+
+        <p>
+            Шпаклёвочные составы подбираются с учётом основания и будущего
+            покрытия. Стартовые и финишные материалы могут иметь разный расход,
+            допустимую толщину слоя и назначение. Поэтому их следует считать
+            раздельно, а не объединять в одну условную норму.
+        </p>
+
+        <h3>Гипсокартонные конструкции</h3>
+
+        <p>
+            Для гипсокартонных систем недостаточно определить только площадь
+            листов. Необходимо учитывать конструкцию каркаса, шаг стоек,
+            высоту помещения, количество слоёв обшивки, проёмы, усиления,
+            подвесы, соединители и крепёж. Для перегородок дополнительно
+            учитываются обе стороны конструкции.
+        </p>
+
+        <h3>Инженерные системы</h3>
+
+        <p>
+            Электрика, водоснабжение, канализация, отопление и вентиляция
+            формируют самостоятельную часть чернового этапа. Для их расчёта
+            нужны длины трасс, количество точек, диаметры и типы труб,
+            сечения кабелей, фитинги, соединения и монтажные комплектующие.
+            Эти объёмы нельзя достоверно вывести только из площади квартиры.
+        </p>
+
+        <h3>Почему важно разделять расчёты</h3>
+
+        <p>
+            Разные материалы имеют собственные единицы измерения,
+            нормы расхода и правила закупки. Разделение на отдельные
+            калькуляторы позволяет точнее учитывать технологию,
+            не смешивать несовместимые позиции и корректировать
+            расчёт без повторного заполнения всей ведомости.
+        </p>
+    </section>
+
+    <!-- FAQ -->
+
+    <section class="hub-section hub-panel hub-faq">
+        <h2>Частые вопросы о расчёте черновых материалов</h2>
+
+        <details>
+            <summary>Можно ли рассчитать все материалы только по площади квартиры?</summary>
+            <p>
+                Нет. Площадь полезна для предварительной оценки, но штукатурка
+                зависит от площади и геометрии стен, стяжка — от площади пола
+                и толщины слоя, гипсокартон — от конструкции каркаса,
+                а инженерные системы — от реальных трасс и точек подключения.
+            </p>
+        </details>
+
+        <details>
+            <summary>Почему для каждого материала нужен отдельный калькулятор?</summary>
+            <p>
+                У материалов разные расчётные параметры. Например, шпаклёвка
+                рассчитывается по толщине и числу слоёв, стяжка — по объёму
+                и расходу смеси, а гипсокартон — по листам, профилям,
+                соединителям и крепежу.
+            </p>
+        </details>
+
+        <details>
+            <summary>Сохраняются ли результаты разных калькуляторов?</summary>
+            <p>
+                Да. Результаты отдельных модулей собираются в общей ведомости
+                и сохраняются в локальном хранилище браузера на текущем устройстве.
+            </p>
+        </details>
+
+        <details>
+            <summary>Является ли результат точной сметой закупки?</summary>
+            <p>
+                Это расчётная потребность в материалах. Перед закупкой
+                необходимо проверить фактические размеры, технические карты
+                производителей, совместимость материалов, комплектацию систем
+                и условия монтажа.
+            </p>
+        </details>
+    </section>
+
+    <!-- ИНСТРУМЕНТЫ И ПОЛЕЗНЫЕ ССЫЛКИ -->
+
+    <section class="hub-section hub-panel">
+        <h2>Другие инструменты DOKA-TEAM</h2>
+
+        <p class="hub-section-intro">
+            Расчёт материалов — часть планирования ремонта.
+            Для оценки бюджета и последовательности работ используйте
+            дополнительные инструменты и материалы.
+        </p>
+
+        <div class="hub-links">
+            <a href="/price.html">Калькулятор стоимости ремонта</a>
+            <a href="/calc-elekrika.html">Калькулятор электрики</a>
+            <a href="/blog.html">Статьи о ремонте</a>
+            <a href="/blog-post-poetapnyj-remont-byudzhet.html">Этапы ремонта и бюджет</a>
+            <a href="/blog-post-shpaklevochnye-materialy.html">Шпаклёвочные материалы</a>
+            <a href="/blog-post-smeta-chernovyh-materialov.html">Смета черновых материалов</a>
+        </div>
+    </section>
 
 </div>
 </main>
 
-<script>
-(function () {
-  "use strict";
-
-  const root = document.getElementById("doka-raw-calc");
-  if (!root) return;
-
-  const $ = (id) => root.querySelector("#" + id);
-
-  const number = (id, fallback = 0) => {
-    const el = $(id);
-    if (!el) return fallback;
-    const value = Number(String(el.value).replace(",", "."));
-    return Number.isFinite(value) ? value : fallback;
-  };
-
-  const checked = (id) => Boolean($(id) && $(id).checked);
-
-  const safe = (value) => Math.max(0, Number(value) || 0);
-
-  const round = (value, digits = 2) => {
-    const p = Math.pow(10, digits);
-    return Math.round((value + Number.EPSILON) * p) / p;
-  };
-
-  const ceil = (value) => Math.ceil(Math.max(0, value));
-
-  const fmt = (value, digits = 2) =>
-    round(value, digits).toLocaleString("ru-RU", {
-      maximumFractionDigits: digits
-    });
-
-  const withReserve = (value, reserve) =>
-    value * (1 + safe(reserve) / 100);
-
-  const bags = (kg, bagWeight) =>
-    bagWeight > 0 ? ceil(kg / bagWeight) : 0;
-
-  const pieces = (length, pieceLength) =>
-    pieceLength > 0 ? ceil(length / pieceLength) : 0;
-
-  const resultRows = $("rcResultRows");
-
-  let roomCounter = 0;
-  let lastCalculation = null;
-
-  /* =======================================================
-     ПОМЕЩЕНИЯ
-  ======================================================= */
-
-  function createRoom(name = "") {
-    roomCounter++;
-
-    const id = roomCounter;
-    const room = document.createElement("div");
-
-    room.className = "rc-room";
-    room.dataset.roomId = id;
-
-    room.innerHTML = `
-      <div class="rc-room-head">
-        <strong>Помещение ${id}</strong>
-        <button type="button" class="rc-remove" data-remove-room="${id}">
-          Удалить
-        </button>
-      </div>
-
-      <div class="rc-grid-3">
-
-        <div class="rc-field">
-          <label>Название помещения</label>
-          <input type="text" data-room-name value="${escapeHtml(name)}"
-                 placeholder="Например, кухня">
-        </div>
-
-        <div class="rc-field">
-          <label>Длина, м</label>
-          <input type="number" min="0" step="0.01"
-                 data-room-length value="4">
-        </div>
-
-        <div class="rc-field">
-          <label>Ширина, м</label>
-          <input type="number" min="0" step="0.01"
-                 data-room-width value="3">
-        </div>
-
-        <div class="rc-field">
-          <label>Высота, м</label>
-          <input type="number" min="0" step="0.01"
-                 data-room-height value="2.7">
-        </div>
-
-        <div class="rc-field">
-          <label>Периметр, м</label>
-          <input type="number" min="0" step="0.01"
-                 data-room-perimeter placeholder="Автоматически">
-          <small>Если указано значение, оно заменяет расчёт по длине и ширине.</small>
-        </div>
-
-        <div class="rc-field">
-          <label>Площадь пола вручную, м²</label>
-          <input type="number" min="0" step="0.01"
-                 data-room-floor placeholder="Автоматически">
-        </div>
-
-      </div>
-
-      <div class="rc-grid" style="margin-top:14px">
-
-        <div class="rc-field">
-          <label>Площадь оконных проёмов, м²</label>
-          <input type="number" min="0" step="0.01"
-                 data-room-windows value="0">
-        </div>
-
-        <div class="rc-field">
-          <label>Площадь дверных проёмов, м²</label>
-          <input type="number" min="0" step="0.01"
-                 data-room-doors value="0">
-        </div>
-
-      </div>
-
-      <div class="rc-checks">
-        <label class="rc-check">
-          <input type="checkbox" data-room-plaster checked>
-          Штукатурить стены
-        </label>
-
-        <label class="rc-check">
-          <input type="checkbox" data-room-screed checked>
-          Делать стяжку
-        </label>
-
-        <label class="rc-check">
-          <input type="checkbox" data-room-ceiling checked>
-          Учитывать потолок
-        </label>
-      </div>
-    `;
-
-    $("rcRooms").appendChild(room);
-  }
-
-  function escapeHtml(value) {
-    return String(value)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#039;");
-  }
-
-  function getRooms() {
-    return Array.from(root.querySelectorAll(".rc-room")).map((room) => {
-      const val = (selector) => {
-        const el = room.querySelector(selector);
-        if (!el) return 0;
-        return safe(Number(String(el.value).replace(",", ".")));
-      };
-
-      const length = val("[data-room-length]");
-      const width = val("[data-room-width]");
-      const height = val("[data-room-height]");
-
-      const manualPerimeter = val("[data-room-perimeter]");
-      const manualFloor = val("[data-room-floor]");
-
-      const perimeter = manualPerimeter > 0
-        ? manualPerimeter
-        : 2 * (length + width);
-
-      const floor = manualFloor > 0
-        ? manualFloor
-        : length * width;
-
-      const ceiling = floor;
-
-      const openings = val("[data-room-windows]") + val("[data-room-doors]");
-      const wallGross = perimeter * height;
-
-      const wallNet = Math.max(0, wallGross - openings);
-
-      return {
-        name: room.querySelector("[data-room-name]").value.trim() || "Помещение",
-        perimeter,
-        height,
-        floor,
-        ceiling,
-        openings,
-        wallGross,
-        wallNet,
-        plaster: room.querySelector("[data-room-plaster]").checked,
-        screed: room.querySelector("[data-room-screed]").checked,
-        ceilingEnabled: room.querySelector("[data-room-ceiling]").checked
-      };
-    });
-  }
-
-  function getTotals(rooms) {
-    return rooms.reduce((total, room) => {
-      total.floor += room.floor;
-      total.ceiling += room.ceilingEnabled ? room.ceiling : 0;
-      total.wallsGross += room.wallGross;
-      total.wallsNet += room.wallNet;
-      total.plasterArea += room.plaster ? room.wallNet : 0;
-      total.screedArea += room.screed ? room.floor : 0;
-      total.openings += room.openings;
-      return total;
-    }, {
-      floor: 0,
-      ceiling: 0,
-      wallsGross: 0,
-      wallsNet: 0,
-      plasterArea: 0,
-      screedArea: 0,
-      openings: 0
-    });
-  }
-
-  /* =======================================================
-     СТРОКИ РЕЗУЛЬТАТА
-  ======================================================= */
-
-  function addRow(section, name, exact, purchase, unit) {
-    if (!(purchase > 0)) return;
-
-    lastCalculation.rows.push({
-      section,
-      name,
-      exact: round(exact, 2),
-      purchase: round(purchase, 2),
-      unit
-    });
-  }
-
-  function addCategory(title) {
-    lastCalculation.rows.push({
-      category: title
-    });
-  }
-
-  function renderRows() {
-    if (!lastCalculation || !lastCalculation.rows.length) {
-      resultRows.innerHTML = `
-        <tr>
-          <td colspan="5" class="rc-empty">
-            По введённым параметрам материалы для расчёта не определены.
-          </td>
-        </tr>`;
-      return;
-    }
-
-    resultRows.innerHTML = lastCalculation.rows.map((row) => {
-      if (row.category) {
-        return `
-          <tr class="rc-category-row">
-            <td colspan="5">${escapeHtml(row.category)}</td>
-          </tr>`;
-      }
-
-      return `
-        <tr>
-          <td>${escapeHtml(row.section)}</td>
-          <td>${escapeHtml(row.name)}</td>
-          <td>${fmt(row.exact)}</td>
-          <td><strong>${fmt(row.purchase)}</strong></td>
-          <td>${escapeHtml(row.unit)}</td>
-        </tr>`;
-    }).join("");
-  }
-
-  /* =======================================================
-     РАСЧЁТ
-  ======================================================= */
-
-  function calculate() {
-    const error = $("rcError");
-    error.style.display = "none";
-    error.textContent = "";
-
-    const rooms = getRooms();
-
-    if (!rooms.length) {
-      error.textContent = "Добавьте хотя бы одно помещение.";
-      error.style.display = "block";
-      return;
-    }
-
-    const totals = getTotals(rooms);
-
-    const reserveGlobal = number("rcReserve", 5);
-
-    if (reserveGlobal > 30 || reserveGlobal < 0) {
-      error.textContent = "Общий резерв должен быть от 0 до 30%.";
-      error.style.display = "block";
-      return;
-    }
-
-    lastCalculation = {
-      date: new Date(),
-      objectName: $("rcObjectName").value.trim(),
-      totals,
-      rows: []
-    };
-
-    const rows = lastCalculation.rows;
-
-    /* -------------------------------
-       ШТУКАТУРКА
-    -------------------------------- */
-
-    if (checked("rcPlasterEnabled")) {
-      const area = totals.plasterArea +
-        number("rcPlasterAreaManual");
-
-      const thickness = number("rcPlasterThickness");
-      const consumption = number("rcPlasterConsumption");
-      const bag = number("rcPlasterBag");
-      const reserve = number("rcPlasterReserve");
-
-      if (area > 0 && thickness > 0 && consumption > 0 && bag > 0) {
-        addCategory("ШТУКАТУРНЫЕ РАБОТЫ");
-
-        const exactKg = area * thickness * consumption / 10;
-        const purchaseKg = withReserve(exactKg, reserve);
-
-        addRow(
-          "Штукатурка",
-          "Сухая штукатурная смесь",
-          exactKg,
-          bags(purchaseKg, bag),
-          "мешков по " + bag + " кг"
-        );
-
-        addRow(
-          "Штукатурка",
-          "Общая масса смеси",
-          exactKg,
-          purchaseKg,
-          "кг"
-        );
-
-        lastCalculation.plasterArea = area;
-      }
-    }
-
-    /* -------------------------------
-       ЗАДЕЛКА ШВОВ
-    -------------------------------- */
-
-    if (checked("rcJointsEnabled")) {
-      const length = number("rcJointLength");
-      const consumption = number("rcJointConsumption");
-      const bag = number("rcJointBag");
-      const reserve = number("rcJointReserve");
-      const tape = number("rcJointTapeLength");
-
-      if (length > 0 && consumption > 0) {
-        addCategory("ЗАДЕЛКА ШВОВ И ПРИМЫКАНИЙ");
-
-        const exactKg = length * consumption;
-        const purchaseKg = withReserve(exactKg, reserve);
-
-        addRow(
-          "Швы",
-          "Состав для заделки швов",
-          exactKg,
-          bags(purchaseKg, bag),
-          "мешков по " + bag + " кг"
-        );
-
-        addRow(
-          "Швы",
-          "Общая масса состава",
-          exactKg,
-          purchaseKg,
-          "кг"
-        );
-      }
-
-      if (tape > 0) {
-        addRow(
-          "Швы",
-          "Армирующая лента",
-          tape,
-          withReserve(tape, reserve),
-          "пог. м"
-        );
-      }
-    }
-
-    /* -------------------------------
-       СТЯЖКА
-    -------------------------------- */
-
-    if (checked("rcScreedEnabled")) {
-      const area = totals.screedArea + number("rcScreedExtraArea");
-      const thickness = number("rcScreedThickness");
-      const consumption = number("rcScreedConsumption");
-      const bag = number("rcScreedBag");
-      const reserve = number("rcScreedReserve");
-
-      if (area > 0 && thickness > 0 && consumption > 0 && bag > 0) {
-        addCategory("СТЯЖКА ПОЛА");
-
-        const exactKg = area * thickness * consumption / 10;
-        const purchaseKg = withReserve(exactKg, reserve);
-
-        addRow(
-          "Стяжка",
-          "Сухая смесь для стяжки",
-          exactKg,
-          bags(purchaseKg, bag),
-          "мешков по " + bag + " кг"
-        );
-
-        addRow(
-          "Стяжка",
-          "Общая масса смеси",
-          exactKg,
-          purchaseKg,
-          "кг"
-        );
-
-        const volumeM3 = area * thickness / 1000;
-
-        if (checked("rcScreedFiber")) {
-          const fiber = volumeM3 * number("rcFiberRate");
-
-          addRow(
-            "Стяжка",
-            "Фиброволокно",
-            fiber,
-            withReserve(fiber, reserve),
-            "кг"
-          );
-        }
-
-        if (checked("rcScreedMesh")) {
-          const meshArea = number("rcMeshRollArea");
-          const meshReserve = number("rcMeshRollArea") > 0
-            ? 10
-            : reserve;
-
-          addRow(
-            "Стяжка",
-            "Армирующая сетка",
-            area,
-            meshArea > 0
-              ? ceil(withReserve(area, meshReserve) / meshArea)
-              : 0,
-            "рулонов"
-          );
-        }
-      }
-    }
-
-    /* -------------------------------
-       ГИПСОКАРТОН
-    -------------------------------- */
-
-    if (checked("rcDrywallEnabled")) {
-      const wall = number("rcDrywallWallArea");
-      const ceiling = number("rcDrywallCeilingArea");
-      const partition = number("rcDrywallPartitionArea");
-
-      const layers = number("rcDrywallLayers", 1);
-      const sheetArea = number("rcDrywallSheetArea", 3);
-      const sheetReserve = number("rcDrywallReserve", 10);
-
-      const totalSurface =
-        wall + ceiling + partition * 2;
-
-      const sheetAreaTotal = totalSurface * layers;
-
-      if (totalSurface > 0 && sheetArea > 0) {
-        addCategory("ГИПСОКАРТОННЫЕ КОНСТРУКЦИИ");
-
-        const exactSheets = sheetAreaTotal / sheetArea;
-        const purchaseSheets = ceil(
-          withReserve(sheetAreaTotal, sheetReserve) / sheetArea
-        );
-
-        addRow(
-          "ГКЛ",
-          "Листы гипсокартона",
-          exactSheets,
-          purchaseSheets,
-          "листов"
-        );
-
-        addRow(
-          "ГКЛ",
-          "Площадь листового материала",
-          sheetAreaTotal,
-          withReserve(sheetAreaTotal, sheetReserve),
-          "м²"
-        );
-
-        const step = number("rcStudStep", 600) / 1000;
-        const profileLength = number("rcProfileLength", 3);
-        const profileReserve = number("rcDrywallProfileReserve", 10);
-
-        if (step > 0 && profileLength > 0) {
-          const linearStuds =
-            (wall + partition) / step +
-            (ceiling / step);
-
-          const linearTracks =
-            2 * Math.sqrt(Math.max(0, wall + partition)) +
-            2 * Math.sqrt(Math.max(0, ceiling));
-
-          const totalProfileLength =
-            linearStuds + linearTracks;
-
-          addRow(
-            "ГКЛ",
-            "Профили каркаса — ориентировочно",
-            totalProfileLength,
-            pieces(
-              withReserve(totalProfileLength, profileReserve),
-              profileLength
-            ),
-            "штук по " + profileLength + " м"
-          );
-
-          addRow(
-            "ГКЛ",
-            "Общая длина профиля — ориентировочно",
-            totalProfileLength,
-            withReserve(totalProfileLength, profileReserve),
-            "пог. м"
-          );
-        }
-
-        if (checked("rcDrywallInsulation")) {
-          const packArea = number("rcInsulationPackArea");
-
-          if (packArea > 0) {
-            addRow(
-              "ГКЛ",
-              "Утеплитель / звукоизоляция",
-              totalSurface,
-              ceil(withReserve(totalSurface, sheetReserve) / packArea),
-              "упаковок по " + packArea + " м²"
-            );
-          }
-        }
-
-        if (checked("rcDrywallVapor")) {
-          const rollArea = number("rcVaporRollArea");
-
-          if (rollArea > 0) {
-            addRow(
-              "ГКЛ",
-              "Пароизоляционная мембрана",
-              totalSurface,
-              ceil(withReserve(totalSurface, sheetReserve) / rollArea),
-              "рулонов по " + rollArea + " м²"
-            );
-          }
-        }
-      }
-    }
-
-    /* -------------------------------
-       МАЯКИ И УГЛОВЫЕ ПРОФИЛИ
-    -------------------------------- */
-
-    const beaconLength = number("rcBeaconLength");
-    const beaconPiece = number("rcBeaconPiece", 3);
-
-    const cornerLength = number("rcCornerLength");
-    const cornerPiece = number("rcCornerPiece", 3);
-
-    const meshArea = number("rcMeshArea");
-    const meshReserve = number("rcMeshReserve", 10);
-
-    if (beaconLength > 0 || cornerLength > 0 || meshArea > 0) {
-      addCategory("МАЯКИ, УГЛОВЫЕ ПРОФИЛИ И АРМИРОВАНИЕ");
-    }
-
-    if (beaconLength > 0 && beaconPiece > 0) {
-      addRow(
-        "Комплектующие",
-        "Штукатурные маяки",
-        beaconLength,
-        pieces(withReserve(beaconLength, reserveGlobal), beaconPiece),
-        "штук по " + beaconPiece + " м"
-      );
-    }
-
-    if (cornerLength > 0 && cornerPiece > 0) {
-      addRow(
-        "Комплектующие",
-        "Угловые профили",
-        cornerLength,
-        pieces(withReserve(cornerLength, reserveGlobal), cornerPiece),
-        "штук по " + cornerPiece + " м"
-      );
-    }
-
-    if (meshArea > 0) {
-      addRow(
-        "Комплектующие",
-        "Армирующая сетка",
-        meshArea,
-        withReserve(meshArea, meshReserve),
-        "м²"
-      );
-    }
-
-    /* -------------------------------
-       ГРУНТОВКА
-    -------------------------------- */
-
-    const primerArea = number("rcPrimerArea");
-    const primerConsumption = number("rcPrimerConsumption");
-    const primerLayers = number("rcPrimerLayers", 1);
-    const primerCan = number("rcPrimerCan", 10);
-
-    if (primerArea > 0 && primerConsumption > 0 && primerCan > 0) {
-      addCategory("ГРУНТОВОЧНЫЕ И ВСПОМОГАТЕЛЬНЫЕ МАТЕРИАЛЫ");
-
-      const exactLiters =
-        primerArea * primerConsumption * primerLayers;
-
-      addRow(
-        "Грунтовка",
-        "Грунтовочный состав",
-        exactLiters,
-        ceil(withReserve(exactLiters, reserveGlobal) / primerCan),
-        "канистр по " + primerCan + " л"
-      );
-
-      addRow(
-        "Грунтовка",
-        "Общий объём грунтовки",
-        exactLiters,
-        withReserve(exactLiters, reserveGlobal),
-        "л"
-      );
-    }
-
-    const fastenerArea =
-      number("rcDrywallWallArea") +
-      number("rcDrywallCeilingArea") +
-      number("rcDrywallPartitionArea") * 2;
-
-    const fastenerCount =
-      fastenerArea * number("rcFastenerPerM2");
-
-    const fastenerPack = number("rcFastenerPack", 100);
-
-    if (fastenerCount > 0 && fastenerPack > 0) {
-      addRow(
-        "Расходники",
-        "Крепёж",
-        fastenerCount,
-        ceil(withReserve(fastenerCount, reserveGlobal) / fastenerPack),
-        "упаковок по " + fastenerPack + " шт."
-      );
-    }
-
-    /* -------------------------------
-       ИНЖЕНЕРНЫЕ СИСТЕМЫ
-    -------------------------------- */
-
-    const cableReserve = number("rcCableReserve", 10);
-    const pipeReserve = number("rcWaterPipeReserve", 10);
-    const heatingReserve = number("rcHeatingReserve", 10);
-
-    const cableItems = [
-      ["Кабель освещения", "rcCableLighting"],
-      ["Кабель розеточных групп", "rcCableSockets"],
-      ["Кабель отдельных мощных потребителей", "rcCablePower"]
-    ];
-
-    if (cableItems.some((item) => number(item[1]) > 0)) {
-      addCategory("ИНЖЕНЕРНЫЕ СИСТЕМЫ — ЭЛЕКТРИКА");
-
-      cableItems.forEach(([name, id]) => {
-        const exact = number(id);
-
-        if (exact > 0) {
-          addRow(
-            "Электрика",
-            name,
-            exact,
-            withReserve(exact, cableReserve),
-            "пог. м"
-          );
-        }
-      });
-    }
-
-    const electricalPieces = [
-      ["Подрозетники", "rcSocketBoxes"],
-      ["Распределительные коробки", "rcJunctionBoxes"],
-      ["Гофра / труба", "rcCorrugation"],
-      ["Крепления кабеля", "rcCableClips"]
-    ];
-
-    electricalPieces.forEach(([name, id]) => {
-      const exact = number(id);
-
-      if (exact > 0) {
-        addRow(
-          "Электрика",
-          name,
-          exact,
-          name === "Гофра / труба"
-            ? withReserve(exact, cableReserve)
-            : exact,
-          name === "Гофра / труба" ? "пог. м" : "шт."
-        );
-      }
-    });
-
-    const waterItems = [
-      ["Труба холодной воды", "rcColdPipe"],
-      ["Труба горячей воды", "rcHotPipe"],
-      ["Канализационная труба", "rcSewerPipe"]
-    ];
-
-    if (waterItems.some((item) => number(item[1]) > 0)) {
-      addCategory("ИНЖЕНЕРНЫЕ СИСТЕМЫ — ВОДОСНАБЖЕНИЕ И КАНАЛИЗАЦИЯ");
-
-      waterItems.forEach(([name, id]) => {
-        const exact = number(id);
-
-        if (exact > 0) {
-          addRow(
-            "Сантехника",
-            name,
-            exact,
-            withReserve(exact, pipeReserve),
-            "пог. м"
-          );
-        }
-      });
-    }
-
-    [
-      ["Фитинги и соединения", "rcWaterFittings"],
-      ["Водорозетки / выводы", "rcWaterOutlets"],
-      ["Коллекторы", "rcCollectors"],
-      ["Запорная арматура", "rcShutoffValves"]
-    ].forEach(([name, id]) => {
-      const exact = number(id);
-
-      if (exact > 0) {
-        addRow("Сантехника", name, exact, exact, "шт.");
-      }
-    });
-
-    const heatingPipe = number("rcHeatingPipe");
-
-    if (heatingPipe > 0 ||
-        number("rcRadiators") > 0 ||
-        number("rcHeatingValves") > 0) {
-      addCategory("ИНЖЕНЕРНЫЕ СИСТЕМЫ — ОТОПЛЕНИЕ");
-    }
-
-    if (heatingPipe > 0) {
-      addRow(
-        "Отопление",
-        "Трубы отопления",
-        heatingPipe,
-        withReserve(heatingPipe, heatingReserve),
-        "пог. м"
-      );
-    }
-
-    [
-      ["Радиаторы", "rcRadiators"],
-      ["Краны и термостатическая арматура", "rcHeatingValves"]
-    ].forEach(([name, id]) => {
-      const exact = number(id);
-
-      if (exact > 0) {
-        addRow("Отопление", name, exact, exact, "шт.");
-      }
-    });
-
-    const ventilationItems = [
-      ["Воздуховоды", "rcVentDuct", "пог. м"],
-      ["Фасонные элементы вентиляции", "rcVentFittings", "шт."],
-      ["Решётки и диффузоры", "rcVentGrilles", "шт."],
-      ["Другие коммуникации", "rcOtherPipe", "пог. м"]
-    ];
-
-    if (ventilationItems.some((item) => number(item[1]) > 0)) {
-      addCategory("ИНЖЕНЕРНЫЕ СИСТЕМЫ — ВЕНТИЛЯЦИЯ И ДРУГИЕ СЕТИ");
-
-      ventilationItems.forEach(([name, id, unit]) => {
-        const exact = number(id);
-
-        if (exact > 0) {
-          addRow(
-            "Инженерные сети",
-            name,
-            exact,
-            unit === "пог. м"
-              ? withReserve(exact, reserveGlobal)
-              : exact,
-            unit
-          );
-        }
-      });
-    }
-
-    /* -------------------------------
-       ИТОГОВЫЕ ПЛОЩАДИ
-    -------------------------------- */
-
-    $("rcTotalFloor").textContent = fmt(totals.floor) + " м²";
-    $("rcTotalWalls").textContent = fmt(totals.wallsNet) + " м²";
-    $("rcTotalCeiling").textContent = fmt(totals.ceiling) + " м²";
-
-    renderRows();
-
-    $("rcResults").scrollIntoView({
-      behavior: "smooth",
-      block: "start"
-    });
-  }
-
-  /* =======================================================
-     СОБЫТИЯ
-  ======================================================= */
-
-  $("rcAddRoom").addEventListener("click", () => {
-    createRoom();
-  });
-
-  $("rcRooms").addEventListener("click", (event) => {
-    const button = event.target.closest("[data-remove-room]");
-    if (!button) return;
-
-    const room = button.closest(".rc-room");
-    if (room) room.remove();
-  });
-
-  $("rcCalculate").addEventListener("click", calculate);
-
-  $("rcPrint").addEventListener("click", () => {
-    if (!lastCalculation) calculate();
-    window.print();
-  });
-
-  $("rcReset").addEventListener("click", () => {
-    if (!window.confirm("Сбросить все введённые данные?")) return;
-    window.location.reload();
-  });
-
-  root.querySelectorAll(".rc-section-toggle").forEach((button) => {
-    button.addEventListener("click", () => {
-      const target = $(button.dataset.target);
-      const isHidden = target.classList.toggle("rc-hidden");
-
-      button.setAttribute("aria-expanded", String(!isHidden));
-      button.querySelector("span:last-child").textContent =
-        isHidden ? "+" : "−";
-    });
-  });
-
-  /* =======================================================
-     СТАРТОВОЕ ПОМЕЩЕНИЕ
-  ======================================================= */
-
-  createRoom("Комната 1");
-
-})();
-</script>
+<!-- Общий механизм ведомости материалов -->
+<script src="/doka-estimate.js" defer></script>
 
 </body>
 </html>
