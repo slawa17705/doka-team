@@ -342,30 +342,7 @@ body{
    Сам фон и его положение не изменяются. */
 @media(max-width:767px){
     body,
-    .rc-wrap,
-    .rc-title,
-    .rc-description,
-    .rc-section,
-    .rc-section h2,
-    .rc-section h3,
-    .rc-field label,
-    .rc-field small,
-    .rc-room,
-    .rc-room-head,
-    .rc-measure,
-    .rc-measure span,
-    .rc-measure strong,
-    .rc-table,
-    .rc-table th,
-    .rc-table td,
-    .rc-product h3,
-    .rc-product-meta,
-    .rc-offer,
-    .rc-offer-name,
-    .rc-product-total,
-    .rc-result-note,
-    .rc-empty,
-    .rc-save-status{
+    body :not(input):not(select):not(textarea):not(button):not(a):not(img){
         color:#17191d!important;
         text-shadow:none!important;
     }
@@ -383,6 +360,8 @@ body{
     .rc-offer a{
         color:#594500!important;
     }
+    .rc-btn-danger,
+    .rc-btn-danger *{color:#fff!important}
     .rc-btn-secondary{
         color:#17191d!important;
         border-color:rgba(0,0,0,.3)!important;
