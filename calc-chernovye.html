@@ -11,6 +11,12 @@
 <link rel="canonical" href="https://doka-team.ru/calc-chernovye.html">
 
 <style>
+/* ОСНОВНАЯ ОБЛАСТЬ */
+
+body {
+    margin: 0;
+}
+
 #doka-raw-calc {
     --rc-bg: #17191d;
     --rc-panel: #202329;
@@ -23,9 +29,10 @@
 
     color: var(--rc-text);
     background: var(--rc-bg);
-    padding: 28px 16px 54px;
+    padding: 32px 16px 55px;
     font-family: inherit;
-    line-height: 1.55;
+    font-size: 15px;
+    line-height: 1.65;
 }
 
 #doka-raw-calc *,
@@ -36,18 +43,25 @@
 
 #doka-raw-calc .rc-container {
     width: 100%;
-    max-width: 1080px;
+    max-width: 1000px;
     margin: 0 auto;
 }
 
+/* ЗАГОЛОВКИ И ТЕКСТ */
+
 #doka-raw-calc h1 {
+    color: var(--rc-text);
     font-size: clamp(26px, 4vw, 38px);
-    line-height: 1.2;
-    margin: 0 0 12px;
+    line-height: 1.25;
+    font-weight: 600;
+    margin: 0 0 15px;
 }
 
 #doka-raw-calc h2 {
+    color: var(--rc-text);
     font-size: clamp(20px, 3vw, 25px);
+    line-height: 1.35;
+    font-weight: 600;
     margin: 0 0 12px;
 }
 
@@ -58,32 +72,35 @@
 #doka-raw-calc .rc-intro {
     color: var(--rc-muted);
     max-width: 850px;
-    margin-bottom: 25px;
+    margin-bottom: 22px;
+    line-height: 1.75;
 }
 
 #doka-raw-calc .rc-gold-line {
     height: 2px;
     width: 74px;
     background: var(--rc-gold);
-    margin: 18px 0 25px;
+    margin: 20px 0 30px;
 }
+
+/* ПАНЕЛИ */
 
 #doka-raw-calc .rc-panel {
     background: var(--rc-panel);
     border: 1px solid var(--rc-border);
-    border-radius: 13px;
-    padding: 22px;
-    margin-bottom: 20px;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 25px;
 }
 
 #doka-raw-calc .rc-section-title {
-    margin-bottom: 17px;
+    margin-bottom: 20px;
 }
 
 #doka-raw-calc .rc-section-title p {
     color: var(--rc-muted);
     font-size: 13px;
-    margin: 5px 0 0;
+    margin: 6px 0 0;
 }
 
 /* ВЫБОР РАЗДЕЛА */
@@ -92,32 +109,29 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 12px;
+    gap: 13px;
 }
 
 #doka-raw-calc .rc-choice {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 11px;
     padding: 0;
-    min-height: auto;
+    min-height: 28px;
     background: transparent;
     border: none;
     border-radius: 0;
+    color: var(--rc-text);
     cursor: pointer;
     transition: color .2s ease;
 }
 
 #doka-raw-calc .rc-choice:hover {
-    background: transparent;
-    border-color: transparent;
-    color: var(--rc-gold);
+    color: var(--rc-gold-light);
 }
 
 #doka-raw-calc .rc-choice:has(input:checked) {
-    background: transparent;
-    border-color: transparent;
-    color: var(--rc-gold);
+    color: var(--rc-gold-light);
 }
 
 #doka-raw-calc .rc-choice input {
@@ -142,11 +156,12 @@
 #doka-raw-calc .rc-choice small {
     display: none;
 }
+
 /* ОБЛАСТЬ КАЛЬКУЛЯТОРА */
 
 #doka-raw-calc .rc-module {
     display: none;
-    margin-top: 20px;
+    margin-top: 25px;
 }
 
 #doka-raw-calc .rc-module.rc-visible {
@@ -156,9 +171,9 @@
 #doka-raw-calc .rc-frame-wrap {
     overflow: hidden;
     width: 100%;
-    background: var(--rc-panel);
+    background: var(--rc-bg);
     border: 1px solid var(--rc-border);
-    border-radius: 13px;
+    border-radius: 12px;
 }
 
 #doka-raw-calc .rc-frame {
@@ -170,38 +185,57 @@
     background: var(--rc-bg);
 }
 
+/* ПУСТОЕ СОСТОЯНИЕ */
+
 #doka-raw-calc .rc-empty {
-    padding: 28px 20px;
+    padding: 25px 20px;
     color: var(--rc-muted);
     text-align: center;
     background: #191c21;
     border: 1px dashed rgba(197,164,94,.35);
     border-radius: 10px;
     font-size: 14px;
+    line-height: 1.6;
+}
+
+/* ОБЩАЯ СМЕТА */
+
+#doka-estimate-summary {
+    width: 100%;
+    max-width: 1000px;
+    margin: 35px auto 0;
 }
 
 /* АДАПТИВНОСТЬ */
 
 @media (max-width: 650px) {
     #doka-raw-calc {
-        padding: 22px 12px 40px;
+        padding: 23px 12px 40px;
     }
 
     #doka-raw-calc .rc-panel {
-        padding: 16px;
+        padding: 17px;
     }
 
     #doka-raw-calc .rc-choices {
-        grid-template-columns: 1fr;
+        gap: 14px;
     }
 
     #doka-raw-calc .rc-choice {
-        min-height: 59px;
+        min-height: 30px;
     }
 
     #doka-raw-calc .rc-frame {
         min-height: 1300px;
         height: 1300px;
+    }
+
+    #doka-raw-calc .rc-module {
+        margin-top: 18px;
+    }
+
+    #doka-estimate-summary {
+        margin-top: 25px;
     }
 }
 </style>
@@ -217,8 +251,8 @@
 
         <p class="rc-intro">
             Рассчитайте необходимое количество материалов для чернового этапа ремонта.
-            Выберите нужный раздел — калькулятор автоматически откроется ниже.
-            Результаты расчётов можно объединить в общую смету.
+            Выберите нужный раздел — соответствующий калькулятор откроется ниже.
+            Результаты расчётов можно объединить в общую смету материалов.
         </p>
 
         <div class="rc-gold-line"></div>
@@ -228,47 +262,50 @@
 
         <div class="rc-section-title">
             <h2 id="rcSelectTitle">Выберите раздел расчёта</h2>
-            <p>Выберите один вариант. На странице будет показан только соответствующий калькулятор.</p>
+            <p>
+                Выберите направление работ. На странице будет показан
+                соответствующий калькулятор.
+            </p>
         </div>
 
-<div class="rc-choices" role="radiogroup" aria-label="Разделы расчёта">
+        <div class="rc-choices" role="radiogroup" aria-label="Разделы расчёта">
 
-    <label class="rc-choice">
-        <input type="radio" name="rcModule" value="calc-shtukaturka.html">
-        <span class="rc-choice-text">
-            <strong>Штукатурка</strong>
-        </span>
-    </label>
+            <label class="rc-choice">
+                <input type="radio" name="rcModule" value="calc-shtukaturka.html">
+                <span class="rc-choice-text">
+                    <strong>Штукатурка стен</strong>
+                </span>
+            </label>
 
-    <label class="rc-choice">
-        <input type="radio" name="rcModule" value="calc-styazhka.html">
-        <span class="rc-choice-text">
-            <strong>Стяжка пола</strong>
-        </span>
-    </label>
+            <label class="rc-choice">
+                <input type="radio" name="rcModule" value="calc-styazhka.html">
+                <span class="rc-choice-text">
+                    <strong>Стяжка пола</strong>
+                </span>
+            </label>
 
-    <label class="rc-choice">
-        <input type="radio" name="rcModule" value="calc-shpaklevka.html">
-        <span class="rc-choice-text">
-            <strong>Шпаклёвка</strong>
-        </span>
-    </label>
+            <label class="rc-choice">
+                <input type="radio" name="rcModule" value="calc-shpaklevka.html">
+                <span class="rc-choice-text">
+                    <strong>Шпаклёвка</strong>
+                </span>
+            </label>
 
-    <label class="rc-choice">
-        <input type="radio" name="rcModule" value="calc-gipsokarton.html">
-        <span class="rc-choice-text">
-            <strong>Гипсокартон</strong>
-        </span>
-    </label>
+            <label class="rc-choice">
+                <input type="radio" name="rcModule" value="calc-gipsokarton.html">
+                <span class="rc-choice-text">
+                    <strong>Гипсокартон</strong>
+                </span>
+            </label>
 
-    <label class="rc-choice">
-        <input type="radio" name="rcModule" value="calc-inzhenernye-sistemy.html">
-        <span class="rc-choice-text">
-            <strong>Инженерные системы</strong>
-        </span>
-    </label>
+            <label class="rc-choice">
+                <input type="radio" name="rcModule" value="calc-inzhenernye-sistemy.html">
+                <span class="rc-choice-text">
+                    <strong>Инженерные системы</strong>
+                </span>
+            </label>
 
-</div>
+        </div>
 
         <div class="rc-module" id="rcModule">
             <div class="rc-frame-wrap">
@@ -295,6 +332,8 @@
 </div>
 </main>
 
+<!-- ОБЩИЙ ДВИЖОК СМЕТЫ -->
+
 <script src="/doka-estimate.js" defer></script>
 
 <script>
@@ -302,6 +341,7 @@
     "use strict";
 
     const root = document.getElementById("doka-raw-calc");
+
     if (!root) return;
 
     const choices = root.querySelectorAll('input[name="rcModule"]');
@@ -311,6 +351,7 @@
 
     let currentModule = "";
 
+    // Выбор калькулятора
     choices.forEach(function (radio) {
         radio.addEventListener("change", function () {
             if (!radio.checked) return;
@@ -326,6 +367,7 @@
 
             if (currentModule !== file) {
                 currentModule = file;
+                frame.style.height = "";
                 frame.src = "/" + file;
             }
 
@@ -336,59 +378,71 @@
         });
     });
 
+    // Приём сообщений от дочернего калькулятора
+    window.addEventListener("message", function (event) {
 
-window.addEventListener("message", function (event) {
-    if (event.origin !== window.location.origin) return;
-    if (event.source !== frame.contentWindow) return;
+        if (event.origin !== window.location.origin) return;
+        if (event.source !== frame.contentWindow) return;
 
-    const data = event.data;
+        const data = event.data;
 
-    if (!data || typeof data !== "object") return;
+        if (!data || typeof data !== "object") return;
 
-    // Автоматическая высота модуля
-    if (data.type === "doka:frame-resize") {
-        const height = Number(data.height);
+        // Автоматическая высота iframe
+        if (data.type === "doka:frame-resize") {
+            const height = Number(data.height);
 
-        if (!Number.isFinite(height)) return;
+            if (!Number.isFinite(height)) return;
 
-        frame.style.height =
-            Math.max(700, Math.min(10000, height)) + "px";
+            frame.style.height =
+                Math.max(700, Math.min(10000, height)) + "px";
 
-        return;
-    }
-// Удаление устаревшего расчёта из общей сметы
-if (data.type === "doka:estimate-remove") {
-    const sectionId = String(data.id || "").trim();
-
-    if (!/^[a-z0-9_-]+$/i.test(sectionId)) return;
-
-    if (!window.DOKAEstimate ||
-        typeof window.DOKAEstimate.removeSection !== "function") {
-        console.error("DOKAEstimate не загружен.");
-        return;
-    }
-
-    window.DOKAEstimate.removeSection(sectionId);
-    return;
-}
-    // Передача результатов в общую смету
-    if (data.type === "doka:estimate-save") {
-        if (!data.section || !Array.isArray(data.section.items)) return;
-
-        if (!window.DOKAEstimate ||
-            typeof window.DOKAEstimate.saveSection !== "function") {
-            console.error("DOKAEstimate не загружен.");
             return;
         }
 
-        window.DOKAEstimate.saveSection(data.section);
+        // Удаление раздела из общей сметы
+        if (data.type === "doka:estimate-remove") {
 
+            const sectionId = String(data.id || "").trim();
 
+            if (!/^[a-z0-9_-]+$/i.test(sectionId)) return;
 
-        console.log("Раздел добавлен в общую смету:", data.section.title);
-    }
-});
+            if (
+                !window.DOKAEstimate ||
+                typeof window.DOKAEstimate.removeSection !== "function"
+            ) {
+                console.error("DOKAEstimate не загружен.");
+                return;
+            }
 
+            window.DOKAEstimate.removeSection(sectionId);
+            return;
+        }
+
+        // Передача результатов в общую смету
+        if (data.type === "doka:estimate-save") {
+
+            if (!data.section || !Array.isArray(data.section.items)) {
+                return;
+            }
+
+            if (
+                !window.DOKAEstimate ||
+                typeof window.DOKAEstimate.saveSection !== "function"
+            ) {
+                console.error("DOKAEstimate не загружен.");
+                return;
+            }
+
+            window.DOKAEstimate.saveSection(data.section);
+
+            console.log(
+                "Раздел добавлен в общую смету:",
+                data.section.title
+            );
+        }
+
+    });
 
 })();
 </script>
