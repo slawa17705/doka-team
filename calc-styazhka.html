@@ -1,0 +1,787 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калькулятор стяжки пола — DOKA-TEAM</title>
+<meta name="description" content="Расчёт материалов для стяжки пола: сухая смесь, фиброволокно, армирующая сетка, демпферная лента и грунтовка.">
+
+<style>
+#doka-screed {
+    --gold:#d4af37;
+    --gold-light:#e5c76e;
+    --text:#fff;
+    --muted:rgba(255,255,255,.72);
+    --glass:rgba(255,255,255,.05);
+    --border:rgba(255,255,255,.15);
+    font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+    color:var(--text);
+    padding:25px 15px 45px;
+    background:transparent;
+    line-height:1.55;
+}
+#doka-screed * {box-sizing:border-box}
+#doka-screed .container {max-width:1050px;margin:auto}
+#doka-screed h1 {
+    text-align:center;
+    text-transform:uppercase;
+    font-size:24px;
+    font-weight:800;
+    margin:0 0 12px;
+}
+#doka-screed h2 {
+    color:var(--gold);
+    font-size:19px;
+    margin:0 0 12px;
+    padding-bottom:8px;
+    border-bottom:1px solid rgba(212,175,55,.35);
+}
+#doka-screed h3 {font-size:16px;margin:0 0 8px}
+#doka-screed p {margin-top:0}
+#doka-screed .intro {text-align:center;max-width:820px;margin:0 auto;color:var(--muted);font-size:14px}
+#doka-screed .gold-line {width:50px;height:3px;background:var(--gold);margin:18px auto 24px}
+#doka-screed .panel {
+    padding:21px;
+    margin-bottom:18px;
+    border:1px solid var(--border);
+    border-radius:14px;
+    background:rgba(255,255,255,.055);
+    box-shadow:0 12px 30px rgba(0,0,0,.13);
+}
+#doka-screed .panel-note {color:var(--muted);font-size:12px;margin:0 0 16px}
+#doka-screed .grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#doka-screed .grid3 {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#doka-screed .field {min-width:0}
+#doka-screed label {display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+#doka-screed input,
+#doka-screed select {
+    display:block;width:100%;min-height:43px;
+    padding:9px 11px;border:1px solid var(--border);
+    border-radius:7px;background:rgba(0,0,0,.25);
+    color:#fff;font:inherit;outline:none;
+}
+#doka-screed select option {background:#252525;color:#fff}
+#doka-screed input:focus,
+#doka-screed select:focus {border-color:var(--gold)}
+#doka-screed small {display:block;font-size:11px;color:var(--muted);margin-top:5px}
+#doka-screed .hint {
+    margin-top:15px;padding:12px 14px;
+    border-left:3px solid var(--gold);
+    background:rgba(212,175,55,.10);
+    color:var(--muted);font-size:12px;
+}
+#doka-screed .check {
+    display:flex;align-items:center;gap:9px;
+    color:#fff;font-size:13px;margin:12px 0;cursor:pointer
+}
+#doka-screed .check input {width:17px;height:17px;min-height:auto;accent-color:var(--gold)}
+#doka-screed .btn {
+    border:1px solid var(--gold);border-radius:7px;
+    padding:11px 18px;min-height:43px;
+    background:var(--gold);color:#171717;
+    font-weight:700;font-size:13px;cursor:pointer;
+}
+#doka-screed .btn:hover {background:var(--gold-light)}
+#doka-screed .btn-secondary {background:transparent;color:var(--gold-light)}
+#doka-screed .btn-secondary:hover {background:var(--gold);color:#171717}
+#doka-screed .actions {display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+#doka-screed .stats {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:17px 0}
+#doka-screed .stat {padding:14px;border:1px solid var(--border);border-radius:9px;background:var(--glass)}
+#doka-screed .stat span {display:block;color:var(--muted);font-size:12px}
+#doka-screed .stat strong {display:block;color:var(--gold-light);font-size:22px;margin-top:4px}
+#doka-screed .table-wrap {width:100%;overflow-x:auto}
+#doka-screed table {width:100%;min-width:570px;border-collapse:collapse;font-size:13px}
+#doka-screed th,#doka-screed td {padding:11px 9px;border-bottom:1px solid var(--border);text-align:left}
+#doka-screed th {color:var(--muted);font-weight:600}
+#doka-screed td strong {color:var(--gold-light)}
+#doka-screed .products {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#doka-screed .product {overflow:hidden;border:1px solid var(--border);border-radius:11px;background:rgba(0,0,0,.19)}
+#doka-screed .product img {display:block;width:100%;height:155px;object-fit:contain;background:rgba(255,255,255,.94);padding:10px}
+#doka-screed .product-content {padding:14px}
+#doka-screed .product h3 {color:var(--gold-light)}
+#doka-screed .product p {font-size:12px;color:var(--muted);margin-bottom:10px}
+#doka-screed .links {display:flex;flex-wrap:wrap;gap:8px 14px}
+#doka-screed .links a {font-size:12px;color:var(--gold-light);text-decoration:underline;text-underline-offset:3px}
+#doka-screed .product select {margin-top:7px;min-height:37px;font-size:12px}
+#doka-screed .error {display:none;color:#ffd0d0;background:rgba(150,0,0,.18);border:1px solid rgba(255,100,100,.35);padding:12px;border-radius:8px;margin:12px 0}
+#doka-screed .footer-note {font-size:11px;color:var(--muted);margin-top:16px}
+@media(max-width:650px) {
+    #doka-screed {padding:18px 10px 35px}
+    #doka-screed h1 {font-size:20px}
+    #doka-screed .panel {padding:15px}
+    #doka-screed .grid,#doka-screed .grid3,#doka-screed .products {grid-template-columns:1fr}
+    #doka-screed .stats {grid-template-columns:1fr}
+    #doka-screed .actions .btn {width:100%}
+}
+@media print {
+    #doka-screed {color:#111!important;background:#fff!important}
+    #doka-screed .panel,#doka-screed .product {background:#fff!important;color:#111!important}
+    #doka-screed .actions {display:none!important}
+    #doka-screed .no-print {display:none!important}
+}
+</style>
+</head>
+<body>
+
+<main id="doka-screed">
+<div class="container">
+
+<header>
+    <h1>Калькулятор стяжки пола</h1>
+    <div class="gold-line"></div>
+    <p class="intro">
+        Расчёт количества материалов для устройства стяжки пола.
+        Учитываются площадь, средняя толщина слоя, тип смеси,
+        армирование и вспомогательные материалы.
+    </p>
+</header>
+
+<section class="panel">
+    <h2>1. Площадь пола</h2>
+    <p class="panel-note">Добавьте площади помещений. Можно указать несколько комнат.</p>
+
+    <div id="screedRooms"></div>
+
+    <div class="actions no-print">
+        <button type="button" class="btn btn-secondary" id="addScreedRoom">+ Добавить помещение</button>
+    </div>
+
+    <div class="grid" style="margin-top:16px">
+        <div class="field">
+            <label for="extraArea">Дополнительная площадь, м²</label>
+            <input id="extraArea" type="number" min="0" step="0.1" value="0">
+            <small>Например, отдельные участки пола.</small>
+        </div>
+        <div class="field">
+            <label for="screedReserve">Резерв смеси, %</label>
+            <input id="screedReserve" type="number" min="0" max="30" value="7">
+        </div>
+    </div>
+</section>
+
+<section class="panel">
+    <h2>2. Параметры стяжки</h2>
+
+    <div class="grid">
+        <div class="field">
+            <label for="screedType">Тип стяжки</label>
+            <select id="screedType">
+                <option value="cement">Цементно-песчаная стяжка</option>
+                <option value="semi">Полусухая стяжка (расчёт по сухой смеси)</option>
+                <option value="factory">Готовая заводская смесь</option>
+                <option value="custom">Свой расход по проекту</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label for="screedThickness">Средняя толщина слоя, мм</label>
+            <input id="screedThickness" type="number" min="1" max="300" step="1" value="50">
+        </div>
+
+        <div class="field">
+            <label for="screedConsumption">Расход смеси на 1 м² при 10 мм, кг</label>
+            <input id="screedConsumption" type="number" min="1" max="50" step="0.1" value="18">
+            <small>Проверяйте расход по технической карте производителя.</small>
+        </div>
+
+        <div class="field">
+            <label for="screedBag">Вес мешка, кг</label>
+            <input id="screedBag" type="number" min="1" max="50" step="1" value="25">
+        </div>
+    </div>
+
+    <div class="hint">
+        Расчёт смеси выполняется по формуле: площадь × толщина × расход на 10 мм / 10.
+        Для полусухой стяжки фактическая рецептура и пропорции компонентов
+        определяются технологией и проектом. Калькулятор не подменяет подбор состава.
+    </div>
+</section>
+
+<section class="panel">
+    <h2>3. Армирование</h2>
+
+    <label class="check">
+        <input type="checkbox" id="fiberEnabled">
+        Учитывать фиброволокно
+    </label>
+
+    <div class="grid">
+        <div class="field">
+            <label for="fiberRate">Норма фиброволокна, кг/м³</label>
+            <input id="fiberRate" type="number" min="0" step="0.05" value="0.9">
+            <small>Примерная настройка. Уточняется по паспорту фибры и проекту.</small>
+        </div>
+        <div class="field">
+            <label for="fiberPack">Фасовка фибры, кг</label>
+            <input id="fiberPack" type="number" min="0.1" step="0.1" value="0.9">
+        </div>
+    </div>
+
+    <label class="check">
+        <input type="checkbox" id="meshEnabled">
+        Учитывать армирующую сетку
+    </label>
+
+    <div class="grid">
+        <div class="field">
+            <label for="meshRollArea">Площадь сетки в рулоне или карте, м²</label>
+            <input id="meshRollArea" type="number" min="1" step="1" value="50">
+        </div>
+        <div class="field">
+            <label for="meshReserve">Запас сетки, %</label>
+            <input id="meshReserve" type="number" min="0" max="30" step="1" value="10">
+        </div>
+    </div>
+
+    <div class="hint">
+        Фиброволокно и металлическая сетка не являются автоматически
+        взаимозаменяемыми решениями. Необходимость и тип армирования
+        определяются конструкцией пола и проектом.
+    </div>
+</section>
+
+<section class="panel">
+    <h2>4. Дополнительные материалы</h2>
+
+    <label class="check">
+        <input type="checkbox" id="tapeEnabled" checked>
+        Учитывать демпферную ленту
+    </label>
+
+    <div class="grid">
+        <div class="field">
+            <label for="roomPerimeter">Суммарный периметр помещений, м</label>
+            <input id="roomPerimeter" type="number" min="0" step="0.1" value="0">
+            <small>Если заполнены длина и ширина комнат, периметр рассчитается автоматически.</small>
+        </div>
+        <div class="field">
+            <label for="tapeRoll">Длина рулона ленты, м</label>
+            <input id="tapeRoll" type="number" min="1" step="1" value="20">
+        </div>
+    </div>
+
+    <label class="check">
+        <input type="checkbox" id="filmEnabled">
+        Учитывать разделительную плёнку
+    </label>
+
+    <div class="grid">
+        <div class="field">
+            <label for="filmRollArea">Площадь плёнки в рулоне, м²</label>
+            <input id="filmRollArea" type="number" min="1" step="1" value="100">
+        </div>
+        <div class="field">
+            <label for="filmReserve">Запас плёнки, %</label>
+            <input id="filmReserve" type="number" min="0" max="30" step="1" value="15">
+        </div>
+    </div>
+
+    <label class="check">
+        <input type="checkbox" id="primerEnabled">
+        Учитывать грунтовку основания
+    </label>
+
+    <div class="grid">
+        <div class="field">
+            <label for="primerRate">Расход грунтовки, л/м²</label>
+            <input id="primerRate" type="number" min="0.01" step="0.01" value="0.15">
+        </div>
+        <div class="field">
+            <label for="primerPack">Фасовка грунтовки, л</label>
+            <input id="primerPack" type="number" min="1" step="1" value="10">
+        </div>
+    </div>
+
+    <div class="hint">
+        Плёнка учитывается как предварительная оценка площади с запасом на нахлёсты.
+        Для плавающей стяжки, гидроизоляции и конструкций с утеплением
+        состав слоёв необходимо проверять по проекту.
+    </div>
+</section>
+
+<div class="error" id="screedError" role="alert"></div>
+
+<section class="panel">
+    <h2>5. Результат расчёта</h2>
+
+    <div class="stats">
+        <div class="stat">
+            <span>Общая площадь</span>
+            <strong id="resultArea">0 м²</strong>
+        </div>
+        <div class="stat">
+            <span>Объём стяжки</span>
+            <strong id="resultVolume">0 м³</strong>
+        </div>
+        <div class="stat">
+            <span>Сухая смесь</span>
+            <strong id="resultMix">0 кг</strong>
+        </div>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Материал</th>
+                    <th>Расчётная потребность</th>
+                    <th>Фасовка</th>
+                    <th>К закупке</th>
+                </tr>
+            </thead>
+            <tbody id="screedRows">
+                <tr><td colspan="4">Расчёт ещё не выполнен.</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="actions no-print">
+        <button type="button" class="btn" id="calculateScreed">Рассчитать материалы</button>
+        <button type="button" class="btn btn-secondary" id="saveScreed">Сохранить в общую смету</button>
+        <button type="button" class="btn btn-secondary" id="printScreed">Печать / PDF</button>
+    </div>
+
+    <p class="footer-note">
+        Результат является предварительным расчётом. Он не определяет
+        допустимую толщину стяжки, несущую способность перекрытия,
+        необходимость деформационных швов и конструкцию пола.
+        Эти параметры проверяются по проекту и условиям объекта.
+    </p>
+</section>
+
+<section class="panel">
+    <h2>6. Материалы и магазины</h2>
+    <p class="panel-note">Подбор категорий для проверки ассортимента и закупки.</p>
+
+    <div class="products">
+
+        <article class="product">
+            <img src="https://cs.p-static.ru/image/55426270/original.jpg"
+                 alt="Сухая строительная смесь" loading="lazy"
+                 onerror="this.style.display='none'">
+            <div class="product-content">
+                <h3>Смесь для стяжки</h3>
+                <p>Цементно-песчаные и заводские сухие смеси для устройства пола.</p>
+                <div class="links">
+                    <a href="https://moscow.petrovich.ru/" target="_blank" rel="noopener">Петрович</a>
+                    <a href="https://lemanapro.ru/" target="_blank" rel="noopener">Лемана ПРО</a>
+                </div>
+                <label for="mixStore">Магазин в общей смете</label>
+                <select id="mixStore">
+                    <option>Петрович</option>
+                    <option>Лемана ПРО</option>
+                </select>
+            </div>
+        </article>
+
+        <article class="product">
+            <img src="https://stroydwor.ru/images/product/2861/2861_1667555616-7778382.webp"
+                 alt="Строительное фиброволокно" loading="lazy"
+                 onerror="this.style.display='none'">
+            <div class="product-content">
+                <h3>Фиброволокно</h3>
+                <p>Полипропиленовая фибра для дисперсного армирования смеси.</p>
+                <div class="links">
+                    <a href="https://moscow.petrovich.ru/" target="_blank" rel="noopener">Петрович</a>
+                    <a href="https://lemanapro.ru/" target="_blank" rel="noopener">Лемана ПРО</a>
+                </div>
+                <label for="fiberStore">Магазин в общей смете</label>
+                <select id="fiberStore">
+                    <option>Петрович</option>
+                    <option>Лемана ПРО</option>
+                </select>
+            </div>
+        </article>
+
+        <article class="product">
+            <img src="https://tdvasya.ru/upload/resize_cache/webp/iblock/54e/54ef87762376bab24682da17490c6418.webp"
+                 alt="Армирующая сетка" loading="lazy"
+                 onerror="this.style.display='none'">
+            <div class="product-content">
+                <h3>Армирующая сетка</h3>
+                <p>Сетка для армирования стяжки по проектному решению.</p>
+                <div class="links">
+                    <a href="https://moscow.petrovich.ru/" target="_blank" rel="noopener">Петрович</a>
+                    <a href="https://lemanapro.ru/" target="_blank" rel="noopener">Лемана ПРО</a>
+                </div>
+                <label for="meshStore">Магазин в общей смете</label>
+                <select id="meshStore">
+                    <option>Петрович</option>
+                    <option>Лемана ПРО</option>
+                </select>
+            </div>
+        </article>
+
+        <article class="product">
+            <img src="https://tdvasya.ru/upload/resize_cache/webp/iblock/54e/54ef87762376bab24682da17490c6418.webp"
+                 alt="Демпферная лента" loading="lazy"
+                 onerror="this.style.display='none'">
+            <div class="product-content">
+                <h3>Демпферная лента</h3>
+                <p>Компенсация температурных и усадочных деформаций по периметру.</p>
+                <div class="links">
+                    <a href="https://moscow.petrovich.ru/" target="_blank" rel="noopener">Петрович</a>
+                    <a href="https://lemanapro.ru/" target="_blank" rel="noopener">Лемана ПРО</a>
+                </div>
+                <label for="tapeStore">Магазин в общей смете</label>
+                <select id="tapeStore">
+                    <option>Петрович</option>
+                    <option>Лемана ПРО</option>
+                </select>
+            </div>
+        </article>
+
+        <article class="product">
+            <img src="https://cdn.vseinstrumenti.ru/images/goods/krepezh/metizy/4853257/1200x800/64386037.jpg"
+                 alt="Разделительная плёнка" loading="lazy"
+                 onerror="this.style.display='none'">
+            <div class="product-content">
+                <h3>Разделительная плёнка</h3>
+                <p>Плёночный разделительный слой, если он предусмотрен конструкцией пола.</p>
+                <div class="links">
+                    <a href="https://moscow.petrovich.ru/" target="_blank" rel="noopener">Петрович</a>
+                    <a href="https://lemanapro.ru/" target="_blank" rel="noopener">Лемана ПРО</a>
+                </div>
+                <label for="filmStore">Магазин в общей смете</label>
+                <select id="filmStore">
+                    <option>Петрович</option>
+                    <option>Лемана ПРО</option>
+                </select>
+            </div>
+        </article>
+
+        <article class="product">
+            <img src="https://pub-47cb417b728b4c66b684d1a2e84ab002.r2.dev/md/2025/09/file_000000007a846230b9ef5a8a542707d1.webp"
+                 alt="Грунтовка для основания" loading="lazy"
+                 onerror="this.style.display='none'">
+            <div class="product-content">
+                <h3>Грунтовка</h3>
+                <p>Состав для подготовки основания в соответствии с системой пола.</p>
+                <div class="links">
+                    <a href="https://moscow.petrovich.ru/" target="_blank" rel="noopener">Петрович</a>
+                    <a href="https://lemanapro.ru/" target="_blank" rel="noopener">Лемана ПРО</a>
+                </div>
+                <label for="primerStore">Магазин в общей смете</label>
+                <select id="primerStore">
+                    <option>Петрович</option>
+                    <option>Лемана ПРО</option>
+                </select>
+            </div>
+        </article>
+
+    </div>
+</section>
+
+</div>
+</main>
+
+<script>
+(function () {
+"use strict";
+
+const root = document.getElementById("doka-screed");
+if (!root) return;
+
+const $ = id => root.querySelector("#" + id);
+const num = id => {
+    const el = $(id);
+    const v = el ? Number(String(el.value).replace(",", ".")) : 0;
+    return Number.isFinite(v) ? v : 0;
+};
+const checked = id => Boolean($(id) && $(id).checked);
+const ceil = value => Math.ceil(Math.max(0, value) - 1e-10);
+const fmt = value => Number(value.toFixed(2)).toLocaleString("ru-RU", {
+    maximumFractionDigits:2
+});
+
+let roomIndex = 0;
+let lastItems = [];
+let calculated = false;
+
+function addRoom(length = 4, width = 3) {
+    roomIndex++;
+    const id = roomIndex;
+    const div = document.createElement("div");
+    div.className = "panel";
+    div.style.marginTop = "12px";
+    div.dataset.room = id;
+
+    div.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px">
+            <strong style="color:var(--gold)">Помещение ${id}</strong>
+            <button type="button" class="btn btn-secondary" data-remove="${id}">Удалить</button>
+        </div>
+        <div class="grid">
+            <div class="field">
+                <label>Длина, м</label>
+                <input type="number" min="0" step="0.01" data-length value="${length}">
+            </div>
+            <div class="field">
+                <label>Ширина, м</label>
+                <input type="number" min="0" step="0.01" data-width value="${width}">
+            </div>
+        </div>
+        <p class="panel-note" style="margin-top:9px;margin-bottom:0" data-area>Площадь: ${fmt(length*width)} м²</p>
+    `;
+
+    $("screedRooms").appendChild(div);
+    sendResize();
+}
+
+function getGeometry() {
+    let area = 0;
+    let perimeter = 0;
+
+    root.querySelectorAll("[data-room]").forEach(room => {
+        const length = Number(room.querySelector("[data-length]").value);
+        const width = Number(room.querySelector("[data-width]").value);
+
+        if (!Number.isFinite(length) || !Number.isFinite(width) || length < 0 || width < 0) {
+            throw new Error("Проверьте длину и ширину помещений.");
+        }
+
+        const roomArea = length * width;
+        area += roomArea;
+        perimeter += 2 * (length + width);
+
+        room.querySelector("[data-area]").textContent =
+            "Площадь: " + fmt(roomArea) + " м²";
+    });
+
+    return {
+        area: area + num("extraArea"),
+        perimeter: num("roomPerimeter") > 0 ? num("roomPerimeter") : perimeter
+    };
+}
+
+function showError(message) {
+    $("screedError").textContent = message;
+    $("screedError").style.display = "block";
+}
+
+function clearError() {
+    $("screedError").textContent = "";
+    $("screedError").style.display = "none";
+}
+
+function makeItem(name, quantity, unit, pack, category, store, specification) {
+    return {
+        name,
+        quantity,
+        unit,
+        category,
+        pack,
+        specification,
+        store
+    };
+}
+
+function calculate() {
+    clearError();
+
+    try {
+        const geometry = getGeometry();
+        const area = geometry.area;
+
+        const thickness = num("screedThickness");
+        const consumption = num("screedConsumption");
+        const bag = num("screedBag");
+        const reserve = num("screedReserve");
+
+        if (area <= 0) throw new Error("Добавьте хотя бы одно помещение с положительной площадью.");
+        if (thickness <= 0 || consumption <= 0 || bag <= 0) {
+            throw new Error("Толщина, расход и фасовка смеси должны быть больше нуля.");
+        }
+        if (reserve < 0 || reserve > 30) throw new Error("Резерв смеси должен быть от 0 до 30%.");
+
+        const volume = area * thickness / 1000;
+        const exactMix = area * thickness * consumption / 10;
+        const purchaseMix = exactMix * (1 + reserve / 100);
+        const mixPacks = ceil(purchaseMix / bag);
+
+        const rows = [];
+        const items = [];
+
+        function add(name, exact, unit, pack, packs, store, category, specification) {
+            rows.push(`
+                <tr>
+                    <td><strong>${name}</strong></td>
+                    <td>${fmt(exact)} ${unit}</td>
+                    <td>${fmt(pack)} ${unit}</td>
+                    <td><strong>${packs} уп.</strong></td>
+                </tr>
+            `);
+            if (packs > 0) {
+                items.push(makeItem(name, packs, "уп.", pack + " " + unit, category, store, specification));
+            }
+        }
+
+        add(
+            "Смесь для стяжки",
+            exactMix,
+            "кг",
+            bag,
+            mixPacks,
+            $("mixStore").value,
+            "Материалы для стяжки",
+            "Расчётная потребность: " + fmt(purchaseMix) + " кг; тип: " + $("screedType").selectedOptions[0].text
+        );
+
+        if (checked("fiberEnabled")) {
+            const rate = num("fiberRate");
+            const fiberPack = num("fiberPack");
+            if (rate < 0 || fiberPack <= 0) throw new Error("Проверьте расход и фасовку фиброволокна.");
+
+            const fiberKg = volume * rate;
+            const fiberPurchase = fiberKg * (1 + reserve / 100);
+            const fiberPacks = ceil(fiberPurchase / fiberPack);
+
+            add("Фиброволокно", fiberKg, "кг", fiberPack, fiberPacks,
+                $("fiberStore").value, "Армирование",
+                "Расчёт по объёму стяжки; норму дозировки проверить по паспорту продукта.");
+        }
+
+        if (checked("meshEnabled")) {
+            const roll = num("meshRollArea");
+            const meshReserve = num("meshReserve");
+            if (roll <= 0 || meshReserve < 0 || meshReserve > 30) {
+                throw new Error("Проверьте площадь упаковки и запас сетки.");
+            }
+
+            const meshPurchase = area * (1 + meshReserve / 100);
+            const packs = ceil(meshPurchase / roll);
+
+            add("Армирующая сетка", area, "м²", roll, packs,
+                $("meshStore").value, "Армирование",
+                "Площадь без учёта сложной раскладки, нахлёстов и подрезки.");
+        }
+
+        if (checked("tapeEnabled")) {
+            const roll = num("tapeRoll");
+            if (roll <= 0) throw new Error("Длина рулона демпферной ленты должна быть больше нуля.");
+
+            const tapeLength = geometry.perimeter;
+            const tapePurchase = tapeLength * (1 + reserve / 100);
+            const packs = ceil(tapePurchase / roll);
+
+            add("Демпферная лента", tapeLength, "пог. м", roll, packs,
+                $("tapeStore").value, "Вспомогательные материалы",
+                "По периметру помещений; внутренние выступы и отдельные участки требуют проверки.");
+        }
+
+        if (checked("filmEnabled")) {
+            const roll = num("filmRollArea");
+            const filmReserve = num("filmReserve");
+            if (roll <= 0 || filmReserve < 0 || filmReserve > 30) {
+                throw new Error("Проверьте фасовку и запас плёнки.");
+            }
+
+            const filmPurchase = area * (1 + filmReserve / 100);
+            const packs = ceil(filmPurchase / roll);
+
+            add("Разделительная плёнка", area, "м²", roll, packs,
+                $("filmStore").value, "Вспомогательные материалы",
+                "Запас на нахлёсты и подрезку. Не является расчётом гидроизоляции.");
+        }
+
+        if (checked("primerEnabled")) {
+            const rate = num("primerRate");
+            const pack = num("primerPack");
+            if (rate <= 0 || pack <= 0) throw new Error("Проверьте расход и фасовку грунтовки.");
+
+            const litres = area * rate;
+            const packs = ceil(litres * (1 + reserve / 100) / pack);
+
+            add("Грунтовка основания", litres, "л", pack, packs,
+                $("primerStore").value, "Подготовка основания",
+                "Фактический расход зависит от впитываемости и выбранного состава.");
+        }
+
+        $("resultArea").textContent = fmt(area) + " м²";
+        $("resultVolume").textContent = fmt(volume) + " м³";
+        $("resultMix").textContent = fmt(exactMix) + " кг";
+
+        $("screedRows").innerHTML = rows.join("");
+        lastItems = items;
+        calculated = true;
+
+        $("screedRows").scrollIntoView({behavior:"smooth",block:"nearest"});
+        sendResize();
+
+    } catch (e) {
+        showError(e.message || "Не удалось выполнить расчёт.");
+    }
+}
+
+function saveEstimate() {
+    if (!calculated) {
+        showError("Сначала выполните расчёт материалов.");
+        return;
+    }
+    if (!lastItems.length) {
+        showError("Нет рассчитанных материалов для сохранения.");
+        return;
+    }
+
+    window.parent.postMessage({
+        type:"doka:estimate-save",
+        section:{
+            id:"styazhka",
+            title:"Стяжка пола",
+            items:lastItems,
+            savedAt:new Date().toISOString()
+        }
+    },window.location.origin);
+}
+
+function sendResize() {
+    const height = Math.max(
+        document.documentElement.scrollHeight,
+        document.body.scrollHeight
+    );
+    window.parent.postMessage({
+        type:"doka:frame-resize",
+        height:height
+    },window.location.origin);
+}
+
+$("addScreedRoom").addEventListener("click", () => addRoom(4,3));
+$("calculateScreed").addEventListener("click", calculate);
+$("saveScreed").addEventListener("click", saveEstimate);
+$("printScreed").addEventListener("click", () => window.print());
+
+$("screedRooms").addEventListener("click", event => {
+    const button = event.target.closest("[data-remove]");
+    if (!button) return;
+    const room = root.querySelector('[data-room="' + button.dataset.remove + '"]');
+    if (room) room.remove();
+    calculated = false;
+    sendResize();
+});
+
+root.addEventListener("input", event => {
+    if (event.target.matches("input")) {
+        calculated = false;
+    }
+});
+
+root.addEventListener("change", () => {
+    calculated = false;
+    sendResize();
+});
+
+if (window.ResizeObserver) {
+    new ResizeObserver(sendResize).observe(root);
+}
+
+window.addEventListener("load", sendResize);
+window.addEventListener("resize", sendResize);
+
+addRoom(4,3);
+addRoom(3,3);
+
+})();
+</script>
+</body>
+</html>
