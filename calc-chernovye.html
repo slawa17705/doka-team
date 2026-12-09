@@ -323,6 +323,26 @@ body {
 
 
 
+/* Мобильная версия: тёмный текст на светлом bodyMob.webp.
+   Фоновое изображение и его положение остаются без изменений. */
+@media (max-width: 767px) {
+    #doka-raw-calc,
+    #doka-raw-calc :not(input):not(button):not(a):not(img) {
+        color: #17191d !important;
+        text-shadow: none !important;
+    }
+
+    #doka-raw-calc .rc-home-button,
+    #doka-raw-calc .rc-home-button:hover {
+        color: #17191d !important;
+    }
+
+    #doka-raw-calc .rc-choice:hover,
+    #doka-raw-calc .rc-choice:has(input:checked) {
+        color: #17191d !important;
+    }
+}
+
 @media (max-width: 420px) {
     #doka-raw-calc {
         padding: 25px 14px;
@@ -340,63 +360,6 @@ body {
         min-height: 40px;
         padding: 8px 14px;
     }
-}
-/* ЕДИНАЯ ТЕМА DOKA-TEAM — одинаковая на компьютере и телефоне */
-html{scroll-behavior:smooth}
-body{
-  color:#fff!important;
-  background:url('image/ice-crystals-fon1.webp') no-repeat center center fixed!important;
-  background-size:cover!important;
-  font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif!important;
-}
-#doka-raw-calc{
-  color:#fff!important;
-  background:url('image/glass-bg1.webp') no-repeat center center!important;
-  background-size:cover!important;
-  border:1px solid rgba(255,255,255,.13)!important;
-  border-radius:14px!important;
-  box-shadow:0 25px 60px rgba(0,0,0,.5)!important;
-}
-#doka-raw-calc *:not(input):not(select):not(option):not(button):not(img):not(svg):not(.product-photo-placeholder){
-  color:#fff!important;
-}
-#doka-raw-calc :not(input):not(select):not(option):not(button):not(img):not(svg):not(.product-photo-placeholder):is(h1,h2,h3,.section-title,.section-heading,.room-title,.room-head strong,.total-cost strong,.total-cost,.total-line strong,.cost-summary strong,.stat strong,.metric strong,.auto-step strong,th,.product-visual span){color:#d4af37!important;}
-#doka-raw-calc a:not(input):not(select):not(option):not(button):not(img):not(svg):not(.product-photo-placeholder){color:#e5c158!important;}
-#doka-raw-calc input,#doka-raw-calc select,#doka-raw-calc textarea{
-  color:#fff!important;background:rgba(15,17,21,.82)!important;
-  border-color:rgba(255,255,255,.22)!important;
-}
-#doka-raw-calc select option{color:#fff!important;background:#202329!important}
-#doka-raw-calc button,#doka-raw-calc .btn,#doka-raw-calc .rc-btn,
-#doka-raw-calc .home-button,#doka-raw-calc .home-link,#doka-raw-calc .rc-home-button{
-  color:#17191d!important;background:#d4af37!important;border-color:#d4af37!important;
-}
-#doka-raw-calc .btn-secondary,#doka-raw-calc .rc-btn-secondary{
-  color:#fff!important;background:rgba(255,255,255,.08)!important;
-  border-color:rgba(212,175,55,.55)!important;
-}
-#doka-raw-calc .panel,#doka-raw-calc .rc-panel,#doka-raw-calc .rc-section,
-#doka-raw-calc .rc-room,#doka-raw-calc .room-panel,#doka-raw-calc .metric,
-#doka-raw-calc .stat,#doka-raw-calc .diagram-item,#doka-raw-calc .product,
-#doka-raw-calc .offer,#doka-raw-calc .rc-offer{
-  background:rgba(20,22,27,.68)!important;
-  border-color:rgba(255,255,255,.14)!important;
-}
-@media(max-width:767px){
-  body{
-    color:#fff!important;
-    background:url('image/ice-crystals-fon1.webp') no-repeat center center fixed!important;
-    background-size:cover!important;
-  }
-  #doka-raw-calc{padding-left:18px!important;padding-right:18px!important}
-  #doka-raw-calc *:not(input):not(select):not(option):not(button):not(img):not(svg):not(.product-photo-placeholder){
-    color:#fff!important;
-  }
-  #doka-raw-calc :not(input):not(select):not(option):not(button):not(img):not(svg):not(.product-photo-placeholder):is(h1,h2,h3,.section-title,.section-heading,.room-title,.room-head strong,.total-cost strong,.total-cost,.total-line strong,.cost-summary strong,.stat strong,.metric strong,.auto-step strong,th,.product-visual span){color:#d4af37!important;}
-  #doka-raw-calc a:not(input):not(select):not(option):not(button):not(img):not(svg):not(.product-photo-placeholder){color:#e5c158!important}
-  #doka-raw-calc button,#doka-raw-calc .btn,#doka-raw-calc .rc-btn,
-  #doka-raw-calc .home-button,#doka-raw-calc .home-link,#doka-raw-calc .rc-home-button{color:#17191d!important}
-  #doka-raw-calc .btn-secondary,#doka-raw-calc .rc-btn-secondary{color:#fff!important}
 }
 </style>
 </head>
