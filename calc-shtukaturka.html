@@ -337,6 +337,61 @@ body{
     .rc-product img{width:85px;height:85px}
     .rc-total-line{align-items:flex-start;flex-direction:column}
 }
+
+/* Мобильная версия: тёмная типографика на светлом фоне bodyMob.webp.
+   Сам фон и его положение не изменяются. */
+@media(max-width:767px){
+    body,
+    .rc-wrap,
+    .rc-title,
+    .rc-description,
+    .rc-section,
+    .rc-section h2,
+    .rc-section h3,
+    .rc-field label,
+    .rc-field small,
+    .rc-room,
+    .rc-room-head,
+    .rc-measure,
+    .rc-measure span,
+    .rc-measure strong,
+    .rc-table,
+    .rc-table th,
+    .rc-table td,
+    .rc-product h3,
+    .rc-product-meta,
+    .rc-offer,
+    .rc-offer-name,
+    .rc-product-total,
+    .rc-result-note,
+    .rc-empty,
+    .rc-save-status{
+        color:#17191d!important;
+        text-shadow:none!important;
+    }
+    .rc-description,
+    .rc-field label,
+    .rc-field small,
+    .rc-measure span,
+    .rc-product-meta,
+    .rc-result-note,
+    .rc-empty{
+        color:#333!important;
+    }
+    .rc-home-link,
+    .rc-product a,
+    .rc-offer a{
+        color:#594500!important;
+    }
+    .rc-btn-secondary{
+        color:#17191d!important;
+        border-color:rgba(0,0,0,.3)!important;
+    }
+    .rc-btn{
+        text-shadow:none!important;
+    }
+}
+
 </style>
 </head>
 
