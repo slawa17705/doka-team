@@ -356,7 +356,21 @@ window.addEventListener("message", function (event) {
 
         return;
     }
+// Удаление устаревшего расчёта из общей сметы
+if (data.type === "doka:estimate-remove") {
+    const sectionId = String(data.id || "").trim();
 
+    if (!/^[a-z0-9_-]+$/i.test(sectionId)) return;
+
+    if (!window.DOKAEstimate ||
+        typeof window.DOKAEstimate.removeSection !== "function") {
+        console.error("DOKAEstimate не загружен.");
+        return;
+    }
+
+    window.DOKAEstimate.removeSection(sectionId);
+    return;
+}
     // Передача результатов в общую смету
     if (data.type === "doka:estimate-save") {
         if (!data.section || !Array.isArray(data.section.items)) return;
