@@ -201,7 +201,7 @@
 #doka-screed .table-wrap {width:100%;overflow-x:auto}
 #doka-screed table {
     width:100%;
-    min-width:570px;
+    min-width:760px;
     border-collapse:collapse;
     font-size:13px;
 }
@@ -740,6 +740,7 @@ function invalidateCalculation() {
     lastItems = [];
     $("saveScreed").disabled = true;
     $("screedSuccess").style.display = "none";
+    if ($("screedTotal")) $("screedTotal").textContent = "Цена не указана";
 }
 
 function addRoom(length = 4, width = 3) {
