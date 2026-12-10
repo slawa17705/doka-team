@@ -250,11 +250,11 @@
         }
 
         const perimeter = 2 * (length + width);
-        const wallArea = height > 0 ? (perimeter * height) - openings : 0;
+        const wallArea = height > 0 ? Math.max(0, (perimeter * height) - openings) : 0;
         const ceilingArea = ceilingEnabled ? (length * width) : 0;
-        const totalArea = Math.max(0, wallArea) + ceilingArea;
+        const totalArea = wallArea + ceilingArea;
 
-        document.getElementById('wallArea').textContent = Math.max(0, wallArea).toFixed(1);
+        document.getElementById('wallArea').textContent = wallArea.toFixed(1);
         document.getElementById('ceilingArea').textContent = ceilingArea.toFixed(1);
 
         if (totalArea <= 0) { reset(); return; }
@@ -293,15 +293,15 @@
             html += renderCard(g, rolls);
         }
 
-        // 5. Обои (если не покраска)
-        if (document.getElementById('wallpaperEnabled').checked && !document.getElementById('paintEnabled').checked) {
+        // 5. Обои
+        if (document.getElementById('wallpaperEnabled').checked) {
             const w = PRODUCTS.wallpaper;
             const rolls = Math.ceil(totalArea / w.area);
             totalCost += rolls * w.price;
             html += renderCard(w, rolls);
         }
 
-        // 6. Покраска
+        // 6. Покраска (считается независимо от обоев, если галочка стоит)
         if (document.getElementById('paintEnabled').checked) {
             const p = PRODUCTS.paint;
             const cans = Math.ceil((totalArea * p.consumption) / p.volume);
