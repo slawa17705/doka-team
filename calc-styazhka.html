@@ -123,6 +123,19 @@
         align-items: center;
         text-align: center;
     }
+        .img-placeholder {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 60px;
+        background: #f0f0f0;
+        color: #555;
+        font-size: 10px;
+        font-weight: 600;
+        text-align: center;
+        border-radius: 4px;
+    }
     
     /* Две картинки в карточке */
     .product-images {
@@ -263,6 +276,7 @@
 
 <script>
     // === ДАННЫЕ ТОВАРОВ ===
+    // === ДАННЫЕ ТОВАРОВ ===
     const PRODUCTS = {
         wet: {
             name: 'Пескобетон М300 (40 кг)',
@@ -301,6 +315,20 @@
                 market: 'https://market.yandex.ru/search?text=наливной+пол+старатели+20+кг',
                 lemana: 'https://lemanapro.ru/product/nalivnoy-pol-starateli-bystrotverdeyushchiy-20-kg-18580189/',
                 petrovich: 'https://moscow.petrovich.ru/product/109120/'
+            }
+        },
+        // ДОБАВЛЕНА СЕТКА
+        mesh: {
+            name: 'Сетка арматурная (1х1 м)',
+            price: 255, // Цена за 1 шт
+            area: 1,    // Площадь одной сетки (1 м2)
+            img: 'image/mesh.jpg', // Картинка (если есть)
+            links: {
+                ozon: 'https://www.ozon.ru/search/?text=сетка+арматурная+1х1',
+                wb: 'https://www.wildberries.ru/catalog/0/search.aspx?search=сетка+арматурная',
+                market: 'https://market.yandex.ru/search?text=сетка+арматурная+1х1',
+                lemana: 'https://lemanapro.ru/catalogue/setka/',
+                petrovich: 'https://moscow.petrovich.ru/product/144425/'
             }
         }
     };
@@ -342,35 +370,65 @@
         let totalCost = 0;
         let html = '';
 
+        // 1. Смесь
         const mix = PRODUCTS[mixType];
         const consumptionRate = (mixType === 'self') ? 1.6 : 1.8;
         const mixKg = area * thickness * consumptionRate;
         const mixBags = Math.ceil(mixKg / mix.weight);
         const mixCost = mixBags * mix.price;
         totalCost += mixCost;
-
         html += renderCard(mix, mixBags);
+
+        // 2. Сетка (только для мокрой и полусухой)
+        if (mixType === 'wet' || mixType === 'semi') {
+            const mesh = PRODUCTS.mesh;
+            // Если сетка 1х1 м, то её площадь = 1 м2. 
+            // Нужно купить с запасом 10% (нахлесты).
+            const meshArea = area * 1.1;
+            const meshPacks = Math.ceil(meshArea / mesh.area); // mesh.area = 1
+            const meshCost = meshPacks * mesh.price;
+            
+            totalCost += meshCost; // ДОБАВЛЯЕМ В ОБЩУЮ СУММУ
+            html += renderCard(mesh, meshPacks);
+        }
+
+        // 3. Добавляем пленку (если она есть в PRODUCTS)
+        // (если ты хочешь пленку, раскомментируй этот блок)
+        /*
+        const film = PRODUCTS.film;
+        if (film) {
+            const filmRolls = Math.ceil((area * 1.2) / film.area);
+            const filmCost = filmRolls * film.price;
+            totalCost += filmCost;
+            html += renderCard(film, filmRolls);
+        }
+        */
 
         document.getElementById('resultCards').innerHTML = html;
         document.getElementById('totalPrice').textContent = totalCost.toLocaleString('ru-RU') + ' ₽';
     }
 
     function renderCard(product, qty) {
-        // Две картинки: одна с Лемана, другая с Петровича (или заглушки)
-        const imgLemana = product.img.replace('.jpg', '-lemana.jpg');
-        const imgPetrovich = product.img.replace('.jpg', '-petrovich.jpg');
+        // Если картинок нет, показываем заглушку с названием
+        const img1 = product.img.replace('.jpg', '-lemana.jpg');
+        const img2 = product.img.replace('.jpg', '-petrovich.jpg');
+
+        // Пометка для сетки
+        const nameSuffix = product.name.toLowerCase().includes('сетка') ? ' (обязательно)' : '';
 
         return `
             <div class="product-card">
                 <div class="product-images">
-                    <a href="${product.links.lemana}" target="_blank" rel="noopener">
-                        <img src="${imgLemana}" alt="${product.name} в Лемана" onerror="this.src='${product.img}'">
+                    <a href="${product.links.lemana || '#'}" target="_blank" rel="noopener">
+                        <img src="${img1}" alt="${product.name} в Лемана" 
+                             onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\\'img-placeholder\\'>${product.name}</span>'">
                     </a>
-                    <a href="${product.links.petrovich}" target="_blank" rel="noopener">
-                        <img src="${imgPetrovich}" alt="${product.name} в Петрович" onerror="this.src='${product.img}'">
+                    <a href="${product.links.petrovich || '#'}" target="_blank" rel="noopener">
+                        <img src="${img2}" alt="${product.name} в Петрович" 
+                             onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\\'img-placeholder\\'>${product.name}</span>'">
                     </a>
                 </div>
-                <div class="name">${product.name}</div>
+                <div class="name">${product.name}${nameSuffix}</div>
                 <div class="price">${product.price} ₽</div>
                 <div class="qty-needed">Нужно: ${qty} шт.</div>
                 <div class="store-buttons">
