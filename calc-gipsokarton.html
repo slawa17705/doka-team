@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Калькулятор гипсокартона — DOKA-TEAM</title>
-<meta name="description" content="Предварительный расчёт гипсокартона, профилей, подвесов, крепежа и комплектующих для облицовки стен и устройства потолков.">
+<meta name="description" content="Предварительный расчёт гипсокартона, профилей, подвесов, крепежа и комплектующих для облицовки стен, устройства потолков и перегородок.">
 <link rel="canonical" href="https://doka-team.ru/calc-gipsokarton.html">
 
 <style>
@@ -258,7 +258,7 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none}
   "@context": "https://schema.org",
   "@type": "WebApplication",
   "name": "Калькулятор гипсокартона",
-  "description": "Предварительный расчёт гипсокартона, профилей, подвесов, крепежа и комплектующих для облицовки стен и устройства потолков.",
+  "description": "Предварительный расчёт гипсокартона, профилей, подвесов, крепежа и комплектующих для облицовки стен, устройства потолков и перегородок.",
   "url": "https://doka-team.ru/calc-gipsokarton.html",
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "Any",
@@ -284,8 +284,8 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none}
         <h1>Калькулятор гипсокартона</h1>
         <p class="intro">
             Рассчитайте количество листов ГКЛ, металлического каркаса,
-            подвесов, крепежа и основных комплектующих для облицовки стен
-            или устройства подвесного потолка. Расчёт обновляется автоматически.
+            подвесов, крепежа и основных комплектующих для облицовки стен,
+            устройства подвесного потолка или перегородки. Расчёт обновляется автоматически.
         </p>
         <div class="gold-line"></div>
     </header>
@@ -301,6 +301,10 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none}
             <label>
                 <input type="radio" name="construction" value="ceiling">
                 Подвесной потолок
+            </label>
+            <label>
+                <input type="radio" name="construction" value="partition">
+                Перегородка
             </label>
         </div>
 
@@ -354,6 +358,44 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none}
                 количество потолочных профилей и подвесов будут рассчитаны автоматически.
             </p>
         </div>
+
+        <div id="partitionFields" hidden>
+            <div class="fields">
+                <div class="field">
+                    <label for="partitionLength">Длина перегородки, м</label>
+                    <input id="partitionLength" type="number" min="0.1" step="0.1" value="4">
+                </div>
+
+                <div class="field">
+                    <label for="partitionHeight">Высота перегородки, м</label>
+                    <input id="partitionHeight" type="number" min="0.1" step="0.1" value="2.8">
+                </div>
+
+                <div class="field">
+                    <label for="partitionProfile">Тип стоечного профиля (ПС)</label>
+                    <select id="partitionProfile">
+                        <option value="50">ПС 50 × 50</option>
+                        <option value="75" selected>ПС 75 × 50</option>
+                        <option value="100">ПС 100 × 50</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="partitionStep">Шаг стоек</label>
+                    <select id="partitionStep">
+                        <option value="0.4">400 мм (усиленный)</option>
+                        <option value="0.6" selected>600 мм (стандарт)</option>
+                    </select>
+                </div>
+            </div>
+
+            <p class="parameters-note">
+                Перегородка обшивается с двух сторон. Листы ГКЛ считаются на обе стороны.
+                Стоечные профили (ПС) устанавливаются вертикально внутри каркаса,
+                направляющие (ПН) — по полу и потолку.
+                Для высоты более 4 м или двухслойной обшивки рекомендуется шаг 400 мм.
+            </p>
+        </div>
     </section>
 
     <section class="panel">
@@ -372,12 +414,29 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none}
                 </div>
             </div>
 
-            <div class="field">
-                <label for="hangerStep" id="hangerStepLabel">Шаг подвесов по стойке</label>
+            <div class="field" id="hangerStepField">
+                <label for="hangerStep" id="hangerStepLabel">Шаг подвесов</label>
                 <select id="hangerStep">
                     <option value="0.6">60 см</option>
                     <option value="0.8" selected>80 см</option>
                     <option value="1">100 см</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="profileThickness">Толщина металла профиля</label>
+                <select id="profileThickness">
+                    <option value="0.5">0,5 мм (эконом)</option>
+                    <option value="0.6" selected>0,6 мм (стандарт)</option>
+                    <option value="0.7">0,7 мм (усиленный)</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="profileLength">Длина профиля</label>
+                <select id="profileLength">
+                    <option value="3" selected>3 м</option>
+                    <option value="4">4 м</option>
                 </select>
             </div>
 
@@ -407,13 +466,6 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none}
         <p class="parameters-note" id="automaticStepNote">
             Для выбранной конструкции шаг профилей назначается автоматически.
             При изменении типа конструкции или количества слоёв рекомендация пересчитывается.
-            Шаг подвесов остаётся отдельным параметром.
-        </p>
-
-        <p class="parameters-note">
-            В расчёте приняты стандартные листы толщиной 12,5 мм и металлический
-            каркас из потолочного профиля ПП 60 × 27 мм с направляющим ПН 28 × 27 мм.
-            Перегородки на стоечных профилях ПС/CW в этот калькулятор не входят.
         </p>
     </section>
 
@@ -442,9 +494,9 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none}
                 </svg>
 
                 <p>
-                    Вертикальные ПП-профили крепятся к существующей стене
+                    Вертикальные ПС-профили крепятся к существующей стене
                     прямыми подвесами. По полу и потолку устанавливаются
-                    направляющие профили.
+                    направляющие ПН-профили.
                 </p>
             </div>
 
@@ -468,8 +520,8 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none}
                 </svg>
 
                 <p>
-                    Параллельные потолочные профили крепятся к основанию
-                    подвесами. Направляющий профиль устанавливается по периметру.
+                    Параллельные потолочные профили ПП крепятся к основанию
+                    подвесами. Направляющий профиль ПН устанавливается по периметру.
                 </p>
             </div>
         </div>
@@ -522,7 +574,6 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none}
         </p>
 
         <div class="result-actions">
-            <!-- <button type="button" id="saveEstimate">Сохранить</button> -->
         </div>
 
         <div class="status" id="status" aria-live="polite"></div>
@@ -573,20 +624,6 @@ let currentItems = [];
 let currentMode = "wall";
 let calculationValid = false;
 
-/*
- * Фотографии:
- * ГКЛ и основной профиль — изображения из каталога Петрович.
- * Направляющий профиль — изображение из каталога Петрович.
- * Подвес — изображение продавца стройматериалов.
- * Саморезы — изображение продавца крепежа.
- * Лента — изображение продавца строительных материалов.
- * Фуген — изображение производителя Knauf.
- * CT 17 — фотография канистры Ceresit.
- *
- * Условия повторного использования фотографий следует проверять
- * по правилам соответствующих производителей и продавцов.
- */
-
 const PRODUCTS = {
     sheets:{
         name:"Гипсокартон Knauf 12,5 мм",
@@ -596,121 +633,138 @@ const PRODUCTS = {
         imageCredit:"Петрович",
         unit:"лист",
         offers:[
-            {
-                store:"Петрович",
-                price:1407,
-                url:"https://moscow.petrovich.ru/product/101931/"
-            },
-            {
-                store:"Лемана ПРО",
-                price:0,
-                url:"https://lemanapro.ru/search/?q=гипсокартон%20Knauf%2012.5%202500x1200"
-            }
+            {store:"Петрович", price:1407, url:"https://moscow.petrovich.ru/product/101931/"},
+            {store:"Лемана ПРО", price:0, url:"https://lemanapro.ru/search/?q=гипсокартон%20Knauf%2012.5%202500x1200"}
         ]
     },
 
     mainProfile:{
         name:"Профиль потолочный ПП 60 × 27 мм",
-        pack:"Длина 3 м",
+        pack:"Длина 3 / 4 м",
         image:"https://cs.p-static.ru/image/55428111/original-240x240-fit.jpg",
         imageSource:"https://moscow.petrovich.ru/product/624966/",
         imageCredit:"Петрович",
         unit:"шт.",
         offers:[
-            {
-                store:"Петрович",
-                price:360,
-                url:"https://moscow.petrovich.ru/product/624966/"
-            },
-            {
-                store:"Лемана ПРО",
-                price:301,
-                url:"https://lemanapro.ru/search/?q=профиль%20потолочный%20Knauf%2060x27%203000"
-            }
+            {store:"Петрович", price:360, url:"https://moscow.petrovich.ru/product/624966/"},
+            {store:"Лемана ПРО", price:301, url:"https://lemanapro.ru/search/?q=профиль%20потолочный%20Knauf%2060x27%203000"}
         ]
     },
 
     guideProfile:{
         name:"Профиль направляющий ПН 28 × 27 мм",
-        pack:"Длина 3 м",
+        pack:"Длина 3 / 4 м",
         image:"https://cs.p-static.ru/image/55426270/original.jpg",
         imageSource:"https://moscow.petrovich.ru/product/106483/",
         imageCredit:"Петрович",
         unit:"шт.",
         offers:[
-            {
-                store:"Петрович",
-                price:250,
-                url:"https://moscow.petrovich.ru/product/106483/"
-            },
-            {
-                store:"Лемана ПРО",
-                price:212,
-                url:"https://lemanapro.ru/search/?q=профиль%20направляющий%20Knauf%2028x27%203000"
-            }
+            {store:"Петрович", price:250, url:"https://moscow.petrovich.ru/product/106483/"},
+            {store:"Лемана ПРО", price:212, url:"https://lemanapro.ru/search/?q=профиль%20направляющий%20Knauf%2028x27%203000"}
+        ]
+    },
+
+    psProfile:{
+        name:"Профиль стоечный ПС (CW)",
+        pack:"Длина 3 / 4 м",
+        image:"https://cs.p-static.ru/image/55428111/original-240x240-fit.jpg",
+        imageSource:"https://moscow.petrovich.ru/",
+        imageCredit:"Петрович",
+        unit:"шт.",
+        offers:[
+            {store:"Петрович", price:380, url:"https://moscow.petrovich.ru/search/?q=профиль%20стоечный%20ПС"},
+            {store:"Лемана ПРО", price:350, url:"https://lemanapro.ru/search/?q=профиль%20стоечный%20ПС"}
+        ]
+    },
+
+    pnProfile:{
+        name:"Профиль направляющий ПН (UW)",
+        pack:"Длина 3 / 4 м",
+        image:"https://cs.p-static.ru/image/55426270/original.jpg",
+        imageSource:"https://moscow.petrovich.ru/product/106483/",
+        imageCredit:"Петрович",
+        unit:"шт.",
+        offers:[
+            {store:"Петрович", price:270, url:"https://moscow.petrovich.ru/search/?q=профиль%20направляющий%20ПН%20UW"},
+            {store:"Лемана ПРО", price:240, url:"https://lemanapro.ru/search/?q=профиль%20направляющий%20ПН%20UW"}
         ]
     },
 
     hangers:{
-        name:"Подвес прямой для профиля 60 × 27",
+        name:"Подвес прямой для профиля",
         pack:"1 штука",
         image:"https://stroydwor.ru/images/product/2861/2861_1667555616-7778382.webp",
         imageSource:"https://stroydwor.ru/komplektuyushhie-dlya-gipsokartona/podves-pryamoj-60h27-30h302-mm-0-9-mm-knauf",
         imageCredit:"Стройдвор",
         unit:"шт.",
         offers:[
-            {
-                store:"Петрович",
-                price:21,
-                url:"https://moscow.petrovich.ru/product/106238/"
-            },
-            {
-                store:"Лемана ПРО",
-                price:0,
-                url:"https://lemanapro.ru/search/?q=подвес%20прямой%20для%20профиля%2060x27"
-            }
+            {store:"Петрович", price:21, url:"https://moscow.petrovich.ru/product/106238/"},
+            {store:"Лемана ПРО", price:0, url:"https://lemanapro.ru/search/?q=подвес%20прямой"}
         ]
     },
 
-    screws:{
-        name:"Саморезы для гипсокартона по металлу",
+    screwsGKL:{
+        name:"Саморезы для ГКЛ по металлу 3,5 × 25",
         pack:"Упаковка 1000 шт.",
         image:"https://cdn.vseinstrumenti.ru/images/goods/krepezh/metizy/4853257/1200x800/64386037.jpg",
-        imageSource:"https://www.vseinstrumenti.ru/product/usilennyj-samorez-fastenpro-shsgm-3-5x25-1000-sht-fp-b-pl-kont-1150-ml-14-0020618-4853257/",
+        imageSource:"https://www.vseinstrumenti.ru/",
         imageCredit:"ВсеИнструменты",
         unit:"упак.",
         offers:[
-            {
-                store:"Петрович",
-                price:0,
-                url:"https://moscow.petrovich.ru/search/?q=саморезы%20гипсокартон%20металл%203.5x25"
-            },
-            {
-                store:"Лемана ПРО",
-                price:0,
-                url:"https://lemanapro.ru/search/?q=саморезы%20гипсокартон%20металл%203.5x25"
-            }
+            {store:"Петрович", price:0, url:"https://moscow.petrovich.ru/search/?q=саморезы%20гипсокартон%203.5x25"},
+            {store:"Лемана ПРО", price:0, url:"https://lemanapro.ru/search/?q=саморезы%20гипсокартон%203.5x25"}
+        ]
+    },
+
+    screwsFrame:{
+        name:"Саморезы по металлу 3,5 × 9 (каркас)",
+        pack:"Упаковка 1000 шт.",
+        image:"https://cdn.vseinstrumenti.ru/images/goods/krepezh/metizy/4853257/1200x800/64386037.jpg",
+        imageSource:"https://www.vseinstrumenti.ru/",
+        imageCredit:"ВсеИнструменты",
+        unit:"упак.",
+        offers:[
+            {store:"Петрович", price:0, url:"https://moscow.petrovich.ru/search/?q=саморезы%20по%20металлу%203.5x9"},
+            {store:"Лемана ПРО", price:0, url:"https://lemanapro.ru/search/?q=саморезы%20по%20металлу%203.5x9"}
+        ]
+    },
+
+    dowels:{
+        name:"Дюбель-гвоздь 6 × 40",
+        pack:"Упаковка 100 шт.",
+        image:"",
+        imageSource:"",
+        imageCredit:"",
+        unit:"упак.",
+        offers:[
+            {store:"Петрович", price:0, url:"https://moscow.petrovich.ru/search/?q=дюбель-гвоздь%206x40"},
+            {store:"Лемана ПРО", price:0, url:"https://lemanapro.ru/search/?q=дюбель-гвоздь%206x40"}
         ]
     },
 
     tape:{
-        name:"Лента для армирования швов",
+        name:"Лента для армирования швов (серпянка)",
         pack:"Рулон 45 м",
         image:"https://tdvasya.ru/upload/resize_cache/webp/iblock/54e/54ef87762376bab24682da17490c6418.webp",
         imageSource:"https://tdvasya.ru/setki-stroitelnye/setka-serpyanka/lenta-samokleyaschayasya-dlya-gkl-serpyanka-45-mm-h-45-m.html",
         imageCredit:"ТД Вася",
         unit:"рул.",
         offers:[
-            {
-                store:"Петрович",
-                price:0,
-                url:"https://moscow.petrovich.ru/search/?q=лента%20серпянка%2045%20м"
-            },
-            {
-                store:"Лемана ПРО",
-                price:0,
-                url:"https://lemanapro.ru/search/?q=лента%20серпянка%2045%20м"
-            }
+            {store:"Петрович", price:0, url:"https://moscow.petrovich.ru/search/?q=лента%20серпянка%2045%20м"},
+            {store:"Лемана ПРО", price:0, url:"https://lemanapro.ru/search/?q=лента%20серпянка%2045%20м"}
+        ]
+    },
+
+    sealingTape:{
+        name:"Лента уплотнительная (Дихтунгсбанд)",
+        pack:"Рулон 30 м",
+        image:"",
+        imageSource:"",
+        imageCredit:"",
+        unit:"рул.",
+        offers:[
+            {store:"Петрович", price:0, url:"https://moscow.petrovich.ru/search/?q=лента%20уплотнительная%20для%20профиля"},
+            {store:"Лемана ПРО", price:0, url:"https://lemanapro.ru/search/?q=лента%20уплотнительная%20для%20профиля"}
         ]
     },
 
@@ -718,20 +772,12 @@ const PRODUCTS = {
         name:"Шпаклёвка Knauf Фуген",
         pack:"Мешок 25 кг",
         image:"https://media.knauf.com/a/4BGCVPR1q5U6NF1ZniunyA?fit=wrap&fmt=webp&hei=400&wid=632",
-        imageSource:"https://knauf.com/kk-KZ/p/onim/knauf-fugen-20804_0268",
+        imageSource:"https://knauf.com/",
         imageCredit:"Knauf",
         unit:"меш.",
         offers:[
-            {
-                store:"Петрович",
-                price:827,
-                url:"https://moscow.petrovich.ru/search/?q=Knauf%20Фуген%2025%20кг"
-            },
-            {
-                store:"Лемана ПРО",
-                price:0,
-                url:"https://lemanapro.ru/search/?q=Knauf%20Фуген%2025%20кг"
-            }
+            {store:"Петрович", price:827, url:"https://moscow.petrovich.ru/search/?q=Knauf%20Фуген%2025%20кг"},
+            {store:"Лемана ПРО", price:0, url:"https://lemanapro.ru/search/?q=Knauf%20Фуген%2025%20кг"}
         ]
     },
 
@@ -743,16 +789,21 @@ const PRODUCTS = {
         imageCredit:"Ceresit",
         unit:"кан.",
         offers:[
-            {
-                store:"Петрович",
-                price:0,
-                url:"https://moscow.petrovich.ru/search/?q=Ceresit%20CT%2017%2010%20л"
-            },
-            {
-                store:"Лемана ПРО",
-                price:1348,
-                url:"https://lemanapro.ru/search/?q=Ceresit%20CT%2017%2010%20л"
-            }
+            {store:"Петрович", price:0, url:"https://moscow.petrovich.ru/search/?q=Ceresit%20CT%2017%2010%20л"},
+            {store:"Лемана ПРО", price:1348, url:"https://lemanapro.ru/search/?q=Ceresit%20CT%2017%2010%20л"}
+        ]
+    },
+
+    insulation:{
+        name:"Минеральная вата (для перегородки)",
+        pack:"Плита / рулон",
+        image:"",
+        imageSource:"",
+        imageCredit:"",
+        unit:"м²",
+        offers:[
+            {store:"Петрович", price:0, url:"https://moscow.petrovich.ru/search/?q=минеральная%20вата"},
+            {store:"Лемана ПРО", price:0, url:"https://lemanapro.ru/search/?q=минеральная%20вата"}
         ]
     }
 };
@@ -791,38 +842,28 @@ function escapeHTML(value){
 }
 
 
-/*
- * АВТОМАТИЧЕСКИЙ ВЫБОР ШАГА ПРОФИЛЕЙ
- *
- * Стандартная однослойная облицовка стен — 60 см.
- * Двухслойная облицовка стен — 40 см.
- * Потолок — 40 см как более частый предварительный шаг.
- *
- * Для конкретного объекта шаг обязательно сверяется
- * с документацией выбранной комплектной системы.
- */
-
 function getRecommendedProfileStep(){
     const layers = $("doubleLayer").checked ? 2 : 1;
+    const height = currentMode === "partition"
+        ? number("partitionHeight")
+        : currentMode === "wall" ? number("wallHeight") : 0;
 
     if(currentMode === "ceiling"){
-        return {
-            value:0.4,
-            reason:"Для потолка принят более частый шаг 40 см."
-        };
+        return {value:0.4, reason:"Для потолка принят более частый шаг 40 см."};
+    }
+
+    if(currentMode === "partition"){
+        if(height > 4 || layers === 2){
+            return {value:0.4, reason:"Для перегородки высотой более 4 м или двухслойной обшивки принят усиленный шаг 40 см."};
+        }
+        return {value:0.6, reason:"Для стандартной перегородки принят шаг 60 см."};
     }
 
     if(layers === 2){
-        return {
-            value:0.4,
-            reason:"Для двухслойной облицовки стен принят шаг 40 см."
-        };
+        return {value:0.4, reason:"Для двухслойной облицовки стен принят шаг 40 см."};
     }
 
-    return {
-        value:0.6,
-        reason:"Для однослойной облицовки стен принят шаг 60 см."
-    };
+    return {value:0.6, reason:"Для однослойной облицовки стен принят шаг 60 см."};
 }
 
 
@@ -837,8 +878,7 @@ function updateRecommendedStep(){
     $("automaticStepNote").textContent =
         "Автоматически назначен шаг " + centimeters +
         " см. " + recommendation.reason +
-        " Это предварительная настройка для стандартного листа 12,5 мм. " +
-        "Окончательное решение принимается по документации выбранной системы.";
+        " Окончательное решение принимается по документации выбранной системы.";
 }
 
 
@@ -890,6 +930,9 @@ function calculate(){
 
     $("wallFields").hidden = currentMode !== "wall";
     $("ceilingFields").hidden = currentMode !== "ceiling";
+    $("partitionFields").hidden = currentMode !== "partition";
+
+    $("hangerStepField").hidden = currentMode === "partition";
 
     $("hangerStepLabel").textContent =
         currentMode === "wall"
@@ -897,18 +940,21 @@ function calculate(){
             : "Шаг подвесов вдоль профиля";
 
     const recommendation = getRecommendedProfileStep();
-    const step = recommendation.value;
+    const step = currentMode === "partition"
+        ? number("partitionStep") || recommendation.value
+        : recommendation.value;
 
     const hangerStep = number("hangerStep");
     const sheetWidth = number("sheetWidth");
     const sheetHeight = number("sheetHeight");
     const reserve = number("reserve");
+    const profileLengthM = number("profileLength") || 3;
 
     const layers = $("doubleLayer").checked ? 2 : 1;
 
     updateRecommendedStep();
 
-    if(![0.6,0.8,1].includes(hangerStep)){
+    if(currentMode !== "partition" && ![0.6,0.8,1].includes(hangerStep)){
         invalidateResults("Проверьте шаг подвесов.");
         return;
     }
@@ -927,15 +973,7 @@ function calculate(){
     let constructionName = "";
     let guideNote = "";
     let calculationDetails = "";
-
-    /*
-     * РАСЧЁТ ОБЛИЦОВКИ СТЕН
-     *
-     * Профили ПП 60 × 27 располагаются вертикально.
-     * Профиль ПН 28 × 27 учитывается по полу и потолку.
-     * Количество стоек корректируется с учётом количества
-     * отдельных участков стен.
-     */
+    let isPartition = false;
 
     if(currentMode === "wall"){
         const length = number("wallLength");
@@ -945,9 +983,7 @@ function calculate(){
 
         if(length <= 0 || height <= 0 || openings < 0 ||
            wallSegments < 1 || !Number.isInteger(wallSegments)){
-            invalidateResults(
-                "Проверьте длину, высоту, количество участков стен и площадь проёмов."
-            );
+            invalidateResults("Проверьте длину, высоту, количество участков стен и площадь проёмов.");
             return;
         }
 
@@ -959,51 +995,25 @@ function calculate(){
         const grossArea = length * height;
 
         if(openings >= grossArea){
-            invalidateResults(
-                "Площадь проёмов должна быть меньше общей площади стен."
-            );
+            invalidateResults("Площадь проёмов должна быть меньше общей площади стен.");
             return;
         }
 
         area = grossArea - openings;
 
-        /*
-         * Суммарная длина не позволяет точно восстановить
-         * расположение каждой стены. Поэтому добавляем по одной
-         * условной стойке на каждый отдельный участок.
-         */
         profileCount = ceil(length / step) + wallSegments;
-
         profileLength = profileCount * height;
-
-        // Верхняя и нижняя направляющие.
         guideLength = 2 * length;
 
-        // Подвесы по высоте каждой вертикальной стойки.
         const hangerRows = ceil(height / hangerStep) + 1;
-
         hangers = profileCount * hangerRows;
 
         constructionName = "Облицовка существующих стен";
-
-        guideNote =
-            "Учтены направляющие по полу и потолку. " +
-            "Вертикальные окончания стен, усиление оконных и дверных проёмов, " +
-            "закладные и дополнительные элементы не включены.";
-
-        calculationDetails =
-            "Количество отдельных участков стен: " + wallSegments + ".";
+        guideNote = "Учтены направляющие по полу и потолку. Усиление проёмов, закладные и дополнительные элементы не включены.";
+        calculationDetails = "Количество отдельных участков стен: " + wallSegments + ".";
     }
 
-    /*
-     * РАСЧЁТ ПОТОЛКА
-     *
-     * Профили идут параллельными линиями.
-     * Количество линий определяется шириной помещения.
-     * Подвесы рассчитываются отдельно по длине каждой линии.
-     */
-
-    else{
+    else if(currentMode === "ceiling"){
         const length = number("ceilingLength");
         const width = number("ceilingWidth");
 
@@ -1013,27 +1023,46 @@ function calculate(){
         }
 
         area = length * width;
-
         profileCount = ceil(width / step) + 1;
-
         profileLength = profileCount * length;
-
-        // Направляющий профиль по всему периметру.
         guideLength = 2 * (length + width);
 
-        // Подвесы вдоль каждой потолочной линии профиля.
         const hangerRows = ceil(length / hangerStep) + 1;
-
         hangers = profileCount * hangerRows;
 
         constructionName = "Одноуровневый каркас подвесного потолка";
+        guideNote = "Учтён направляющий профиль по периметру. Поперечные перемычки, соединители и дополнительные уровни не включены.";
+        calculationDetails = "Размер потолка: " + fmt(length) + " × " + fmt(width) + " м.";
+    }
 
-        guideNote =
-            "Учтён направляющий профиль по периметру. " +
-            "Поперечные перемычки, соединители и дополнительные уровни не включены.";
+    else{
+        isPartition = true;
 
-        calculationDetails =
-            "Размер потолка: " + fmt(length) + " × " + fmt(width) + " м.";
+        const length = number("partitionLength");
+        const height = number("partitionHeight");
+        const profileType = $("partitionProfile").value;
+
+        if(length <= 0 || height <= 0){
+            invalidateResults("Проверьте длину и высоту перегородки.");
+            return;
+        }
+
+        area = length * height;
+
+        // ПС: шаг 600 → 2,0 пог.м/м²; шаг 400 → 2,5 пог.м/м²
+        const psPerM2 = step <= 0.4 ? 2.5 : 2.0;
+        profileLength = area * psPerM2;
+
+        // ПН: по полу и потолку + торцы (длина × 2)
+        guideLength = length * 2;
+
+        // Для перегородки подвесы не используются
+        hangers = 0;
+        profileCount = 0;
+
+        constructionName = "Перегородка на профиле ПС " + profileType;
+        guideNote = "Стоечные профили ПС " + profileType + " с шагом " + Math.round(step * 100) + " мм. Направляющие ПН по полу и потолку. Подвесы не используются.";
+        calculationDetails = "Длина: " + fmt(length) + " м, высота: " + fmt(height) + " м. Обшивка с двух сторон.";
     }
 
     const sheetArea = sheetWidth * sheetHeight;
@@ -1045,142 +1074,103 @@ function calculate(){
 
     const reserveMultiplier = 1 + reserve / 100;
 
-    /*
-     * ЛИСТЫ И КАРКАС
-     */
-
+    // Листы ГКЛ: для перегородки — с двух сторон
+    const sheetSides = isPartition ? 2 : 1;
     const sheets = ceil(
-        (area * layers / sheetArea) * reserveMultiplier
+        (area * layers * sheetSides / sheetArea) * reserveMultiplier
     );
 
-    const profilePieces = ceil(
-        profileLength * reserveMultiplier / 3
-    );
+    const profilePieces = ceil(profileLength * reserveMultiplier / profileLengthM);
+    const guidePieces = ceil(guideLength * reserveMultiplier / profileLengthM);
+    const hangerCount = ceil(hangers * reserveMultiplier);
 
-    const guidePieces = ceil(
-        guideLength * reserveMultiplier / 3
-    );
+    // Саморезы для ГКЛ
+    let screwsPerSquareMetre;
+    if(currentMode === "wall"){
+        screwsPerSquareMetre = layers === 1 ? 22 : 38;
+    }else if(currentMode === "ceiling"){
+        screwsPerSquareMetre = layers === 1 ? 28 : 45;
+    }else{
+        screwsPerSquareMetre = layers === 1 ? 29 : 45;
+    }
+    const screwsGKL = ceil(area * screwsPerSquareMetre * reserveMultiplier);
 
-    const hangerCount = ceil(
-        hangers * reserveMultiplier
-    );
+    // Саморезы для каркаса (профиль-профиль)
+    const screwsFramePerM2 = 5;
+    const screwsFrame = ceil(area * screwsFramePerM2 * reserveMultiplier);
 
-    /*
-     * КРЕПЁЖ И ОТДЕЛКА
-     *
-     * Расходы ориентировочные.
-     * Для шпаклёвки применены разные нормы для одного
-     * и двух слоёв обшивки.
-     */
+    // Дюбель-гвозди для направляющих
+    const dowelStep = 0.4; // 40 см
+    const dowels = ceil((guideLength / dowelStep) * reserveMultiplier);
 
-    const screwsPerSquareMetre =
-        currentMode === "wall"
-            ? (layers === 1 ? 17 : 23)
-            : (layers === 1 ? 20 : 30);
+    // Лента уплотнительная под направляющие
+    const sealingTapeM = guideLength * 1.2 * reserveMultiplier;
 
-    const screws = ceil(
-        area * screwsPerSquareMetre * reserveMultiplier
-    );
+    // Серпянка
+    const jointTape = area * (isPartition ? 1.5 : 1.0) * reserveMultiplier;
 
-    // Лента учитывается по наружной поверхности.
-    const jointTape = area * 0.75 * reserveMultiplier;
+    // Шпаклёвка
+    const puttyConsumption = layers === 1 ? 0.4 : 0.6;
+    const puttyKg = area * puttyConsumption * reserveMultiplier;
 
-    // Ориентировочная потребность в шпаклёвке для швов.
-    const puttyConsumption = layers === 1 ? 0.3 : 0.5;
+    // Грунтовка
+    const primerLitres = area * 0.1 * reserveMultiplier;
 
-    const puttyKg =
-        area * puttyConsumption * reserveMultiplier;
-
-    // Предварительный расход грунтовки.
-    const primerLitres =
-        area * 0.1 * reserveMultiplier;
-
-    const screwPacks = ceil(screws / 1000);
+    // Упаковки
+    const screwPacksGKL = ceil(screwsGKL / 1000);
+    const screwPacksFrame = ceil(screwsFrame / 1000);
+    const dowelPacks = ceil(dowels / 100);
     const tapeRolls = ceil(jointTape / 45);
+    const sealingTapeRolls = ceil(sealingTapeM / 30);
     const puttyBags = ceil(puttyKg / 25);
     const primerCans = ceil(primerLitres / 10);
 
-    /*
-     * ФОРМИРОВАНИЕ СПИСКА МАТЕРИАЛОВ
-     */
-
     currentItems = [];
 
-    addItem(
-        "sheets",
-        "Гипсокартон Knauf",
-        sheets,
-        "лист.",
-        "Лист 1200 × 2500 мм",
-        layers + " слой(я); " + constructionName
-    );
+    addItem("sheets","Гипсокартон Knauf", sheets, "лист.", "Лист 1200 × 2500 мм",
+        layers + " слой(я); " + constructionName);
 
-    addItem(
-        "mainProfile",
-        "Профиль потолочный ПП 60 × 27",
-        profilePieces,
-        "шт.",
-        "Профиль 3 м",
-        "Шаг профилей " + Math.round(step * 100) + " см"
-    );
+    if(isPartition){
+        addItem("psProfile","Профиль стоечный ПС", profilePieces, "шт.", "Профиль " + profileLengthM + " м",
+            "Шаг " + Math.round(step * 100) + " мм");
+        addItem("pnProfile","Профиль направляющий ПН", guidePieces, "шт.", "Профиль " + profileLengthM + " м",
+            "Расчётная длина " + fmt(guideLength) + " м");
+    }else{
+        addItem("mainProfile","Профиль потолочный ПП 60 × 27", profilePieces, "шт.", "Профиль " + profileLengthM + " м",
+            "Шаг " + Math.round(step * 100) + " см");
+        addItem("guideProfile","Профиль направляющий ПН 28 × 27", guidePieces, "шт.", "Профиль " + profileLengthM + " м",
+            "Расчётная длина " + fmt(guideLength) + " м");
+        if(hangerCount > 0){
+            addItem("hangers","Подвес прямой", hangerCount, "шт.", "1 штука",
+                "Шаг " + Math.round(hangerStep * 100) + " см");
+        }
+    }
 
-    addItem(
-        "guideProfile",
-        "Профиль направляющий ПН 28 × 27",
-        guidePieces,
-        "шт.",
-        "Профиль 3 м",
-        "Расчётная длина направляющих " + fmt(guideLength) + " м"
-    );
+    addItem("screwsGKL","Саморезы для ГКЛ 3,5 × 25", screwPacksGKL, "упак.", "Упаковка 1000 шт.",
+        "Ориентировочно " + screwsGKL + " шт.");
 
-    addItem(
-        "hangers",
-        "Подвес прямой",
-        hangerCount,
-        "шт.",
-        "1 штука",
-        "Шаг подвесов " + Math.round(hangerStep * 100) + " см"
-    );
+    addItem("screwsFrame","Саморезы для каркаса 3,5 × 9", screwPacksFrame, "упак.", "Упаковка 1000 шт.",
+        "Ориентировочно " + screwsFrame + " шт.");
 
-    addItem(
-        "screws",
-        "Саморезы для гипсокартона по металлу",
-        screwPacks,
-        "упак.",
-        "Упаковка 1000 шт.",
-        "Ориентировочно " + screws + " саморезов"
-    );
+    addItem("dowels","Дюбель-гвоздь 6 × 40", dowelPacks, "упак.", "Упаковка 100 шт.",
+        "Ориентировочно " + dowels + " шт.");
 
-    addItem(
-        "tape",
-        "Лента для армирования швов",
-        tapeRolls,
-        "рул.",
-        "Рулон 45 м",
-        "Расчётная длина " + fmt(jointTape) + " м"
-    );
+    addItem("sealingTape","Лента уплотнительная", sealingTapeRolls, "рул.", "Рулон 30 м",
+        "Расчётная длина " + fmt(sealingTapeM) + " м");
 
-    addItem(
-        "putty",
-        "Шпаклёвка Knauf Фуген",
-        puttyBags,
-        "меш.",
-        "Мешок 25 кг",
-        "Ориентировочная потребность " + fmt(puttyKg) + " кг"
-    );
+    addItem("tape","Лента для армирования швов", tapeRolls, "рул.", "Рулон 45 м",
+        "Расчётная длина " + fmt(jointTape) + " м");
 
-    addItem(
-        "primer",
-        "Грунтовка Ceresit CT 17",
-        primerCans,
-        "кан.",
-        "Канистра 10 л",
-        "Ориентировочная потребность " + fmt(primerLitres) + " л"
-    );
+    addItem("putty","Шпаклёвка Knauf Фуген", puttyBags, "меш.", "Мешок 25 кг",
+        "Ориентировочная потребность " + fmt(puttyKg) + " кг");
 
-    /*
-     * ВЫВОД РЕЗУЛЬТАТОВ
-     */
+    addItem("primer","Грунтовка Ceresit CT 17", primerCans, "кан.", "Канистра 10 л",
+        "Ориентировочная потребность " + fmt(primerLitres) + " л");
+
+    if(isPartition){
+        addItem("insulation","Минеральная вата", area, "м²", "Плита / рулон",
+            "Заполнение полости перегородки");
+    }
 
     $("areaResult").textContent = fmt(area) + " м²";
     $("sheetsResult").textContent = sheets + " шт.";
@@ -1199,42 +1189,25 @@ function calculate(){
         "Площадь: " + fmt(area) + " м². " +
         "Количество слоёв: " + layers + ". " +
         "Шаг профилей: " + Math.round(step * 100) + " см. " +
-        "Шаг подвесов: " + Math.round(hangerStep * 100) + " см. " +
         "Запас: " + reserve + "%. " +
-        "Количество линий профиля: " + profileCount + ". " +
-        "Предварительное количество подвесов: " + hangerCount + ". " +
-        calculationDetails + " " +
-        guideNote + " " +
-        "Расход ленты и шпаклёвки принят по наружной поверхности. " +
+        calculationDetails + " " + guideNote + " " +
+        "Расход саморезов, ленты и шпаклёвки ориентировочный. " +
         "Расчёт не учитывает раскладку каждого листа, перемычки, " +
         "усиление проёмов, закладные и сложные узлы. " +
         "Перед закупкой требуется сверка с проектом и системой производителя.";
 
     calculationValid = true;
-
     setStatus("");
-
     renderProducts();
     sendResize();
 }
 
 
-/*
- * ВЫБРАННЫЙ МАГАЗИН
- */
-
 function selectedStore(key){
-    const checked = document.querySelector(
-        'input[name="store-' + key + '"]:checked'
-    );
-
+    const checked = document.querySelector('input[name="store-' + key + '"]:checked');
     return checked ? Number(checked.value) : 0;
 }
 
-
-/*
- * КАРТОЧКИ ТОВАРОВ
- */
 
 function renderProducts(){
     if(!currentItems.length){
@@ -1246,30 +1219,22 @@ function renderProducts(){
 
     $("productList").innerHTML = currentItems.map(item=>{
         const product = PRODUCTS[item.key];
+        if(!product) return "";
+
         const selected = selectedStore(item.key);
 
         const image = product.image
             ? `
                 <div class="product-photo">
-                    <img
-                        src="${escapeHTML(product.image)}"
-                        alt="${escapeHTML(product.name)}"
-                        loading="lazy">
+                    <img src="${escapeHTML(product.image)}" alt="${escapeHTML(product.name)}" loading="lazy">
                 </div>
                 <small class="photo-credit">
-                    Фото:
-                    <a href="${escapeHTML(product.imageSource)}"
-                       target="_blank"
-                       rel="noopener noreferrer">
-                        ${escapeHTML(product.imageCredit)}
-                    </a>
+                    Фото: <a href="${escapeHTML(product.imageSource)}" target="_blank" rel="noopener noreferrer">${escapeHTML(product.imageCredit)}</a>
                 </small>
               `
             : `
                 <div class="product-photo">
-                    <span class="product-photo-placeholder">
-                        Материал<br>DOKA-TEAM
-                    </span>
+                    <span class="product-photo-placeholder">Материал<br>DOKA-TEAM</span>
                 </div>
               `;
 
@@ -1281,48 +1246,21 @@ function renderProducts(){
             return `
                 <div class="offer ${selected === index ? "selected-offer" : ""}">
                     <div class="offer-head">
-                        <input
-                            type="radio"
-                            id="${inputId}"
-                            name="store-${item.key}"
-                            value="${index}"
-                            ${selected === index ? "checked" : ""}
-                            data-store-choice="${item.key}">
-
-                        <label for="${inputId}">
-                            ${escapeHTML(offer.store)}
-                        </label>
+                        <input type="radio" id="${inputId}" name="store-${item.key}" value="${index}"
+                            ${selected === index ? "checked" : ""} data-store-choice="${item.key}">
+                        <label for="${inputId}">${escapeHTML(offer.store)}</label>
                     </div>
-
-                    <label
-                        class="offer-price-label"
-                        for="price-${item.key}-${index}">
+                    <label class="offer-price-label" for="price-${item.key}-${index}">
                         Цена за ${escapeHTML(product.unit)}, ₽
                     </label>
-
-                    <input
-                        class="offer-price"
-                        id="price-${item.key}-${index}"
-                        type="number"
-                        min="0"
-                        step="1"
-                        value="${price > 0 ? price : ""}"
-                        placeholder="Укажите цену"
-                        data-price-key="${item.key}"
-                        data-price-index="${index}">
-
+                    <input class="offer-price" id="price-${item.key}-${index}" type="number" min="0" step="1"
+                        value="${price > 0 ? price : ""}" placeholder="Укажите цену"
+                        data-price-key="${item.key}" data-price-index="${index}">
                     <div class="offer-total">
                         За ${item.quantity} ${escapeHTML(item.unit)}:
-                        <strong>
-                            ${price > 0 ? money(total) : "цена не указана"}
-                        </strong>
+                        <strong>${price > 0 ? money(total) : "цена не указана"}</strong>
                     </div>
-
-                    <a
-                        class="offer-link"
-                        href="${escapeHTML(offer.url)}"
-                        target="_blank"
-                        rel="noopener noreferrer">
+                    <a class="offer-link" href="${escapeHTML(offer.url)}" target="_blank" rel="noopener noreferrer">
                         Посмотреть в ${escapeHTML(offer.store)}
                     </a>
                 </div>
@@ -1331,29 +1269,14 @@ function renderProducts(){
 
         return `
             <article class="product-card">
-                <div>
-                    ${image}
-                </div>
-
+                <div>${image}</div>
                 <div class="product-info">
-                    <div class="product-name">
-                        ${escapeHTML(product.name)}
-                    </div>
-
-                    <p class="product-spec">
-                        ${escapeHTML(product.pack)}
-                    </p>
-
+                    <div class="product-name">${escapeHTML(product.name)}</div>
+                    <p class="product-spec">${escapeHTML(product.pack)}</p>
                     <p class="product-quantity">
-                        Расчётное количество:
-                        <strong>
-                            ${item.quantity} ${escapeHTML(item.unit)}
-                        </strong>
+                        Расчётное количество: <strong>${item.quantity} ${escapeHTML(item.unit)}</strong>
                     </p>
-
-                    <div class="product-offers">
-                        ${offers}
-                    </div>
+                    <div class="product-offers">${offers}</div>
                 </div>
             </article>
         `;
@@ -1363,16 +1286,13 @@ function renderProducts(){
 }
 
 
-/*
- * ПЕРЕСЧЁТ СТОИМОСТИ
- */
-
 function calculateTotal(){
     let total = 0;
     let missing = 0;
 
     currentItems.forEach(item=>{
         const product = PRODUCTS[item.key];
+        if(!product) return;
         const index = selectedStore(item.key);
         const price = Number(product.offers[index].price) || 0;
 
@@ -1395,77 +1315,8 @@ function calculateTotal(){
 }
 
 
-/*
- * ДАННЫЕ ДЛЯ СОХРАНЕНИЯ В ОБЩЕЙ СМЕТЕ
- */
-
-function getSelectedItems(){
-    return currentItems.map(item=>{
-        const product = PRODUCTS[item.key];
-        const index = selectedStore(item.key);
-        const offer = product.offers[index];
-
-        return {
-            name:item.name,
-            productName:product.name,
-            quantity:item.quantity,
-            unit:item.unit,
-            pack:item.pack,
-            specification:item.specification,
-            price:Number(offer.price) || 0,
-            total:(Number(offer.price) || 0) * item.quantity,
-            store:offer.store,
-            url:offer.url,
-            image:product.image || "",
-            category:item.category
-        };
-    });
-}
-
-
-/*
- * СОХРАНЕНИЕ
- *
- * Используется прежний протокол родительской страницы:
- * doka:estimate-save
- */
-
-// function saveEstimate(){
-//     if(!calculationValid || !currentItems.length){
-//         setStatus("Сначала проверьте параметры расчёта.");
-//         return;
-//     }
-
-//     if(window.parent === window){
-//         setStatus(
-//             "Откройте калькулятор через страницу черновых материалов DOKA-TEAM."
-//         );
-//         return;
-//     }
-
-//     const payload = {
-//         type:"doka:estimate-save",
-//         section:{
-//             id:"gipsokarton",
-//             title:"Гипсокартон",
-//             items:getSelectedItems(),
-//             savedAt:new Date().toISOString()
-//         }
-//     };
-
-//     window.parent.postMessage(payload,window.location.origin);
-
-//     setStatus("Данные расчёта отправлены на сохранение.");
-// }
-
-
-/*
- * АВТОМАТИЧЕСКАЯ ВЫСОТА IFRAME
- */
-
 function sendResize(){
     if(window.parent === window) return;
-
     requestAnimationFrame(()=>{
         window.parent.postMessage({
             type:"doka:frame-resize",
@@ -1475,74 +1326,46 @@ function sendResize(){
 }
 
 
-/*
- * ПЕРЕКЛЮЧЕНИЕ КОНСТРУКЦИИ
- */
-
 document.querySelectorAll('input[name="construction"]').forEach(element=>{
     element.addEventListener("change",calculate);
 });
 
-
-/*
- * АВТОМАТИЧЕСКИЙ ПЕРЕСЧЁТ ПАРАМЕТРОВ
- */
-
 [
-    "wallLength",
-    "wallHeight",
-    "wallSegments",
-    "openings",
-    "ceilingLength",
-    "ceilingWidth",
-    "hangerStep",
-    "sheetWidth",
-    "sheetHeight",
-    "reserve",
-    "doubleLayer"
+    "wallLength","wallHeight","wallSegments","openings",
+    "ceilingLength","ceilingWidth",
+    "partitionLength","partitionHeight","partitionProfile","partitionStep",
+    "hangerStep","profileThickness","profileLength",
+    "sheetWidth","sheetHeight","reserve","doubleLayer"
 ].forEach(id=>{
-    $(id).addEventListener("input",calculate);
-    $(id).addEventListener("change",calculate);
+    const el = $(id);
+    if(el){
+        el.addEventListener("input",calculate);
+        el.addEventListener("change",calculate);
+    }
 });
 
 
-/*
- * ИЗМЕНЕНИЕ ЦЕНЫ В КАРТОЧКЕ
- */
-
 $("productList").addEventListener("input",event=>{
     const input = event.target;
-
     if(!input.matches("[data-price-key]")) return;
 
     const key = input.dataset.priceKey;
     const index = Number(input.dataset.priceIndex);
     const rawPrice = input.value.trim();
-
-    const price = rawPrice === ""
-        ? 0
-        : Math.max(0,Number(rawPrice) || 0);
+    const price = rawPrice === "" ? 0 : Math.max(0,Number(rawPrice) || 0);
 
     PRODUCTS[key].offers[index].price = price;
 
     const item = currentItems.find(entry=>entry.key === key);
-
     if(item){
         const offer = input.closest(".offer");
         const total = offer.querySelector(".offer-total strong");
-
-        total.textContent = price > 0
-            ? money(price * item.quantity)
-            : "цена не указана";
+        total.textContent = price > 0 ? money(price * item.quantity) : "цена не указана";
     }
 
     calculateTotal();
 });
 
-
-/*
- * ВЫБОР МАГАЗИНА
- */
 
 $("productList").addEventListener("change",event=>{
     if(event.target.matches("[data-store-choice]")){
@@ -1551,31 +1374,13 @@ $("productList").addEventListener("change",event=>{
 });
 
 
-/*
- * ЕСЛИ ФОТОГРАФИЯ НЕ ЗАГРУЗИЛАСЬ
- */
-
 $("productList").addEventListener("error",event=>{
     if(event.target.tagName !== "IMG") return;
-
     const photo = event.target.closest(".product-photo");
     if(!photo) return;
-
-    photo.innerHTML =
-        '<span class="product-photo-placeholder">Фото<br>недоступно</span>';
+    photo.innerHTML = '<span class="product-photo-placeholder">Фото<br>недоступно</span>';
 },{capture:true});
 
-
-/*
- * СОХРАНЕНИЕ РАСЧЁТА
- */
-
-// $("saveEstimate").addEventListener("click",saveEstimate);
-
-
-/*
- * АВТОМАТИЧЕСКАЯ ВЫСОТА IFRAME
- */
 
 if(window.ResizeObserver){
     const observer = new ResizeObserver(sendResize);
@@ -1583,11 +1388,6 @@ if(window.ResizeObserver){
 }
 
 window.addEventListener("load",sendResize);
-
-
-/*
- * ПЕРВЫЙ РАСЧЁТ
- */
 
 calculate();
 sendResize();
