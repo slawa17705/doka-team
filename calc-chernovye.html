@@ -276,6 +276,70 @@ body {
     margin: 25px auto 0;
 }
 
+        /* ========== МОДАЛЬНОЕ ОКНО ========== */
+    .rc-modal-overlay {
+        display: none; /* Скрыто по умолчанию */
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.8);
+        z-index: 9999;
+        justify-content: center;
+        align-items: center;
+        padding: 10px;
+    }
+
+    .rc-modal-overlay.active {
+        display: flex; /* Показываем при активации */
+    }
+
+    .rc-modal-content {
+        background: #1a1a1a; /* Темный фон */
+        width: 100%;
+        max-width: 1000px; /* Ограничиваем ширину на десктопе */
+        height: 90vh; /* Высота на весь экран */
+        border-radius: 12px;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+        display: flex;
+        flex-direction: column;
+    }
+
+    .rc-modal-close {
+        position: absolute;
+        top: 10px;
+        right: 15px;
+        background: transparent;
+        border: none;
+        color: #fff;
+        font-size: 30px;
+        cursor: pointer;
+        z-index: 10000;
+        line-height: 1;
+    }
+
+    .rc-modal-close:hover {
+        color: #d4af37;
+    }
+
+    /* Скрываем старый блок с модулем (он больше не нужен в основном потоке) */
+    .rc-module {
+        display: none !important; 
+    }
+
+    /* Стили для iframe внутри модалки */
+    .rc-modal-content .rc-frame {
+        width: 100%;
+        height: 100%;
+        border: none;
+        background: transparent;
+    }
+
+
+
 /* АДАПТИВНОСТЬ */
 
 @media (max-width: 767px) {
@@ -340,7 +404,19 @@ body {
     }
 }
 
-
+    /* Адаптация под мобилки */
+    @media (max-width: 600px) {
+        .rc-modal-content {
+            height: 100vh; /* На телефоне на весь экран */
+            max-height: 100vh;
+            border-radius: 0;
+        }
+        .rc-modal-close {
+            top: 15px;
+            right: 15px;
+            font-size: 35px;
+        }
+    }
 
 
 @media (max-width: 420px) {
@@ -450,33 +526,20 @@ body {
 
         </div>
 
-        <div class="rc-module" id="rcModule">
-<div class="rc-frame-wrap">
-    <iframe class="rc-frame"
-        data-module="calc-shtukaturka.html"
-        title="Калькулятор штукатурки"
-        loading="lazy"
-        allow="clipboard-read; clipboard-write"></iframe>
-
-    <iframe class="rc-frame"
-        data-module="calc-styazhka.html"
-        title="Калькулятор стяжки"
-        loading="lazy"
-        allow="clipboard-read; clipboard-write"></iframe>
-
-    <iframe class="rc-frame"
-        data-module="calc-shpaklevka.html"
-        title="Калькулятор шпаклёвки"
-        loading="lazy"
-        allow="clipboard-read; clipboard-write"></iframe>
-
-    <iframe class="rc-frame"
-        data-module="calc-gipsokarton.html"
-        title="Калькулятор гипсокартона"
-        loading="lazy"
-        allow="clipboard-read; clipboard-write"></iframe>
-</div>
+    <!-- Модальное окно для калькулятора -->
+    <div class="rc-modal-overlay" id="rcModalOverlay">
+        <div class="rc-modal-content">
+            <button class="rc-modal-close" id="rcModalClose" aria-label="Закрыть калькулятор">&times;</button>
+            <div class="rc-module" id="rcModule">
+                <div class="rc-frame-wrap">
+                    <iframe class="rc-frame" data-module="calc-shtukaturka.html" title="Калькулятор штукатурки" loading="lazy"></iframe>
+                    <iframe class="rc-frame" data-module="calc-styazhka.html" title="Калькулятор стяжки" loading="lazy"></iframe>
+                    <iframe class="rc-frame" data-module="calc-shpaklevka.html" title="Калькулятор шпаклёвки" loading="lazy"></iframe>
+                    <iframe class="rc-frame" data-module="calc-gipsokarton.html" title="Калькулятор гипсокартона" loading="lazy"></iframe>
+                </div>
+            </div>
         </div>
+    </div>
 
         <div class="rc-empty" id="rcEmpty" aria-live="polite">
             Выберите раздел расчёта, чтобы открыть соответствующий калькулятор.
@@ -488,6 +551,12 @@ body {
     <div id="doka-estimate-summary"></div>
 
 </div>
+        <!-- Блок общей сметы -->
+    <div class="rc-summary-block" id="rcSummaryBlock" style="display: none; margin-top: 30px; padding: 20px; background: rgba(0,0,0,.3); border: 1px solid var(--gold); border-radius: 12px;">
+        <h2 style="color: var(--gold); margin-bottom: 15px;">Ваша общая смета</h2>
+        <div id="doka-estimate-summary"></div>
+        <button id="sendEstimateBtn" class="rc-home-button" style="margin-top: 15px; background: var(--gold); color: #000; width: 100%;">Отправить заявку с этой сметой</button>
+    </div>
 </main>
 
 <!-- ОБЩИЙ ДВИЖОК СОХРАНЕНИЯ РАЗДЕЛОВ -->
@@ -514,8 +583,29 @@ body {
         "calc-gipsokarton.html"
     ]);
 
-    let currentModule = "";
-    let currentFrame = null;
+        radio.addEventListener("change", function () {
+            if (!radio.checked) return;
+            const file = radio.value;
+            if (!allowedModules.has(file)) return;
+
+            const selectedFrame = getFrame(file);
+            if (!selectedFrame) return;
+
+            // Скрываем все iframe, показываем нужный
+            frames.forEach(item => item.classList.remove("rc-frame-active"));
+            selectedFrame.classList.add("rc-frame-active");
+
+            // Загружаем iframe, если еще не загружен
+            if (selectedFrame.dataset.loaded !== "true") {
+                selectedFrame.dataset.loaded = "true";
+                selectedFrame.src = "/" + file;
+            }
+
+            // Открываем модальное окно
+            const modal = document.getElementById('rcModalOverlay');
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden'; // Блокируем прокрутку страницы
+        });
 
     // Получение iframe по имени файла
     function getFrame(file) {
@@ -715,7 +805,49 @@ body {
         }
 
     });
+    // Показ блока сметы, если есть сохраненные данные
+    function updateSummaryVisibility() {
+        const block = document.getElementById('rcSummaryBlock');
+        if (!block) return;
+        
+        // Проверяем, есть ли данные в sessionStorage
+        const saved = sessionStorage.getItem('dokaTeamMaterialsEstimate_v2');
+        if (saved) {
+            try {
+                const data = JSON.parse(saved);
+                if (data.sections && Object.keys(data.sections).length > 0) {
+                    block.style.display = 'block';
+                    return;
+                }
+            } catch (e) {}
+        }
+        block.style.display = 'none';
+    }
 
+    // Вызываем при загрузке и при каждом обновлении сметы
+    window.addEventListener('DOMContentLoaded', updateSummaryVisibility);
+    window.addEventListener('doka:estimate-updated', updateSummaryVisibility);
+
+        // Закрытие модального окна
+    const modal = document.getElementById('rcModalOverlay');
+    const closeBtn = document.getElementById('rcModalClose');
+
+    if (closeBtn) {
+        closeBtn.addEventListener('click', () => {
+            modal.classList.remove('active');
+            document.body.style.overflow = ''; // Возвращаем прокрутку
+        });
+    }
+
+    // Закрытие по клику на фон (оверлей)
+    if (modal) {
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        });
+    }
 })();
 </script>
 </body>
