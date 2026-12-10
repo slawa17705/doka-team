@@ -322,7 +322,7 @@
     <!-- Карточки товаров -->
     <div class="products-grid" id="resultCards"></div>
 
-    <button class="btn-main" id="saveBtn" onclick="saveToEstimate()">Сохранить в смету</button>
+    <!-- <button class="btn-main" id="saveBtn" onclick="saveToEstimate()">Сохранить в смету</button> -->
 </main>
 
 <script>
@@ -521,30 +521,30 @@
         `;
     }
 
-    function saveToEstimate() {
-        const area = document.getElementById('wallAreaDisplay').textContent;
+    // function saveToEstimate() {
+    //     const area = document.getElementById('wallAreaDisplay').textContent;
         
-        const section = {
-            id: 'plaster',
-            title: 'Штукатурка стен',
-            items: [
-                { name: 'Штукатурка стен', quantity: area, unit: 'м²', specification: 'Площадь стен' }
-            ]
-        };
+    //     const section = {
+    //         id: 'plaster',
+    //         title: 'Штукатурка стен',
+    //         items: [
+    //             { name: 'Штукатурка стен', quantity: area, unit: 'м²', specification: 'Площадь стен' }
+    //         ]
+    //     };
 
-        window.parent.postMessage({
-            type: 'doka:estimate-save',
-            section: section
-        }, window.location.origin);
+    //     window.parent.postMessage({
+    //         type: 'doka:estimate-save',
+    //         section: section
+    //     }, window.location.origin);
 
-        const btn = document.getElementById('saveBtn');
-        btn.textContent = '✅ Сохранено!';
-        btn.disabled = true;
-        setTimeout(() => {
-            btn.textContent = 'Сохранить в смету';
-            btn.disabled = false;
-        }, 3000);
-    }
+    //     const btn = document.getElementById('saveBtn');
+    //     btn.textContent = '✅ Сохранено!';
+    //     btn.disabled = true;
+    //     setTimeout(() => {
+    //         btn.textContent = 'Сохранить в смету';
+    //         btn.disabled = false;
+    //     }, 3000);
+    // }
 
     // Инициализация
     calculate();
