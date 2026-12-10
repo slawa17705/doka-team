@@ -522,7 +522,7 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none}
         </p>
 
         <div class="result-actions">
-            <button type="button" id="saveEstimate">Сохранить</button>
+            <!-- <button type="button" id="saveEstimate">Сохранить</button> -->
         </div>
 
         <div class="status" id="status" aria-live="polite"></div>
@@ -1430,33 +1430,33 @@ function getSelectedItems(){
  * doka:estimate-save
  */
 
-function saveEstimate(){
-    if(!calculationValid || !currentItems.length){
-        setStatus("Сначала проверьте параметры расчёта.");
-        return;
-    }
+// function saveEstimate(){
+//     if(!calculationValid || !currentItems.length){
+//         setStatus("Сначала проверьте параметры расчёта.");
+//         return;
+//     }
 
-    if(window.parent === window){
-        setStatus(
-            "Откройте калькулятор через страницу черновых материалов DOKA-TEAM."
-        );
-        return;
-    }
+//     if(window.parent === window){
+//         setStatus(
+//             "Откройте калькулятор через страницу черновых материалов DOKA-TEAM."
+//         );
+//         return;
+//     }
 
-    const payload = {
-        type:"doka:estimate-save",
-        section:{
-            id:"gipsokarton",
-            title:"Гипсокартон",
-            items:getSelectedItems(),
-            savedAt:new Date().toISOString()
-        }
-    };
+//     const payload = {
+//         type:"doka:estimate-save",
+//         section:{
+//             id:"gipsokarton",
+//             title:"Гипсокартон",
+//             items:getSelectedItems(),
+//             savedAt:new Date().toISOString()
+//         }
+//     };
 
-    window.parent.postMessage(payload,window.location.origin);
+//     window.parent.postMessage(payload,window.location.origin);
 
-    setStatus("Данные расчёта отправлены на сохранение.");
-}
+//     setStatus("Данные расчёта отправлены на сохранение.");
+// }
 
 
 /*
@@ -1570,7 +1570,7 @@ $("productList").addEventListener("error",event=>{
  * СОХРАНЕНИЕ РАСЧЁТА
  */
 
-$("saveEstimate").addEventListener("click",saveEstimate);
+// $("saveEstimate").addEventListener("click",saveEstimate);
 
 
 /*
