@@ -1,580 +1,157 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#17191d">
-
 <title>Калькулятор черновых материалов — DOKA-TEAM</title>
 <meta name="description" content="Калькуляторы черновых материалов для ремонта квартиры: штукатурка стен, стяжка пола, шпаклёвка и гипсокартон. Расчёт количества и стоимости материалов DOKA-TEAM.">
 <link rel="canonical" href="https://doka-team.ru/calc-chernovye.html">
 
 <style>
-body {
-    margin: 0;
-}
-
-#doka-raw-calc {
-    --rc-gold: #d4af37;
-    --rc-gold-light: #e5c158;
-    --rc-text: #fff;
-    --rc-muted: rgba(255,255,255,.78);
-    --rc-glass: rgba(255,255,255,.05);
-    --rc-border: rgba(255,255,255,.13);
-
-    box-sizing: border-box;
-    width: 100%;
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 45px 40px;
-    color: var(--rc-text);
-    background: url('image/glass-bg1.webp') no-repeat center center;
-    background-size: cover;
-    border-radius: 14px;
-    box-shadow: 0 25px 60px rgba(0,0,0,.5);
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    font-size: 15px;
-    line-height: 1.65;
-    text-shadow: 0 1px 2px rgba(0,0,0,.25);
-}
-
-#doka-raw-calc *,
-#doka-raw-calc *::before,
-#doka-raw-calc *::after {
-    box-sizing: border-box;
-}
-
-/* ОСНОВНОЙ КОНТЕЙНЕР */
-
-#doka-raw-calc .rc-container {
-    width: 100%;
-    max-width: 1000px;
-    margin: 0 auto;
-}
-
-/* ВЕРХНЯЯ НАВИГАЦИЯ */
-
-#doka-raw-calc .rc-top-nav {
-    display: flex;
-    justify-content: flex-start;
-    margin-bottom: 25px;
-}
-
-#doka-raw-calc .rc-home-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 9px;
-    min-height: 42px;
-    padding: 9px 18px;
-    color: #17191d;
-    background: var(--rc-gold);
-    border: 1px solid var(--rc-gold);
-    border-radius: 7px;
-    font-size: 14px;
-    font-weight: 700;
-    line-height: 1.3;
-    text-decoration: none;
-    text-shadow: none;
-    transition: background .2s ease, transform .2s ease;
-}
-
-#doka-raw-calc .rc-home-button:hover {
-    color: #17191d;
-    background: var(--rc-gold-light);
-    border-color: var(--rc-gold-light);
-    transform: translateY(-2px);
-}
-
-#doka-raw-calc .rc-home-button:focus-visible {
-    outline: 2px solid #fff;
-    outline-offset: 3px;
-}
-
-/* ЗАГОЛОВКИ */
-
-#doka-raw-calc h1 {
-    margin: 0;
-    color: #fff;
-    font-size: 24px;
-    line-height: 1.35;
-    font-weight: 800;
-    text-align: center;
-    text-transform: uppercase;
-}
-
-#doka-raw-calc h2 {
-    margin: 0 0 12px;
-    color: var(--rc-gold);
-    font-size: 19px;
-    line-height: 1.4;
-    font-weight: 700;
-}
-
-#doka-raw-calc p {
-    margin-top: 0;
-}
-
-#doka-raw-calc .rc-intro {
-    max-width: 850px;
-    margin: 20px auto 0;
-    color: var(--rc-muted);
-    font-size: 15px;
-    line-height: 1.75;
-    text-align: center;
-}
-
-#doka-raw-calc .rc-gold-line {
-    width: 50px;
-    height: 3px;
-    margin: 22px auto 32px;
-    background: var(--rc-gold);
-    border-radius: 2px;
-}
-
-/* СЕКЦИЯ ВЫБОРА */
-
-#doka-raw-calc .rc-panel {
-    padding: 25px;
-    margin-bottom: 25px;
-    background: rgba(255,255,255,.045);
-    border: 1px solid var(--rc-border);
-    border-radius: 12px;
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-}
-
-#doka-raw-calc .rc-section-title {
-    margin-bottom: 20px;
-    padding-bottom: 13px;
-    border-bottom: 1px solid rgba(255,255,255,.12);
-}
-
-#doka-raw-calc .rc-section-title p {
-    margin: 5px 0 0;
-    color: var(--rc-muted);
-    font-size: 13px;
-    line-height: 1.6;
-}
-
-/* ВЕРТИКАЛЬНЫЙ СПИСОК КАЛЬКУЛЯТОРОВ */
-
-#doka-raw-calc .rc-choices {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 13px;
-}
-
-#doka-raw-calc .rc-choice {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    width: 100%;
-    min-height: 30px;
-    padding: 0;
-    color: #fff;
-    background: transparent;
-    border: 0;
-    cursor: pointer;
-    text-align: left;
-    transition: color .2s ease;
-}
-
-#doka-raw-calc .rc-choice:hover,
-#doka-raw-calc .rc-choice:has(input:checked) {
-    color: var(--rc-gold-light);
-}
-
-#doka-raw-calc .rc-choice input {
-    width: 18px;
-    height: 18px;
-    flex: 0 0 18px;
-    margin: 0;
-    accent-color: var(--rc-gold);
-    cursor: pointer;
-}
-
-#doka-raw-calc .rc-choice input:focus-visible {
-    outline: 2px solid #fff;
-    outline-offset: 3px;
-}
-
-#doka-raw-calc .rc-choice-text {
-    min-width: 0;
-}
-
-#doka-raw-calc .rc-choice strong {
-    display: block;
-    font-size: 15px;
-    font-weight: 600;
-}
-
-#doka-raw-calc .rc-choice small {
-    display: none;
-}
-
-/* КАЛЬКУЛЯТОР В IFRAME */
-
-#doka-raw-calc .rc-module {
-    display: none;
-    width: 100%;
-    margin-top: 25px;
-    scroll-margin-top: 20px;
-}
-
-#doka-raw-calc .rc-module.rc-visible {
-    display: block;
-}
-
-#doka-raw-calc .rc-frame-wrap {
-    width: 100%;
-    overflow: hidden;
-    background: transparent;
-    border: 1px solid rgba(255,255,255,.13);
-    border-radius: 12px;
-}
-
-#doka-raw-calc .rc-frame {
-    display: none;
-    width: 100%;
-    min-height: 900px;
-    height: 1100px;
-    border: 0;
-    background: transparent;
-}
-
-#doka-raw-calc .rc-frame.rc-frame-active {
-    display: block;
-}
-
-#doka-raw-calc .rc-frame:focus-visible {
-    outline: 2px solid var(--rc-gold);
-    outline-offset: -2px;
-}
-
-/* ПУСТОЕ СОСТОЯНИЕ */
-
-#doka-raw-calc .rc-empty {
-    padding: 18px 20px;
-    margin-top: 20px;
-    color: var(--rc-muted);
-    background: rgba(255,255,255,.035);
-    border-left: 3px solid var(--rc-gold);
-    border-radius: 0 8px 8px 0;
-    font-size: 14px;
-    line-height: 1.65;
-    text-align: left;
-}
-
-/* СОХРАНЁННЫЕ РАЗДЕЛЫ */
-
-#doka-estimate-summary {
-    width: 100%;
-    max-width: 1000px;
-    margin: 25px auto 0;
-}
-
-        /* ========== МОДАЛЬНОЕ ОКНО ========== */
-    .rc-modal-overlay {
-        display: none; /* Скрыто по умолчанию */
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: rgba(0, 0, 0, 0.8);
-        z-index: 9999;
-        justify-content: center;
-        align-items: center;
-        padding: 10px;
-    }
-
-    .rc-modal-overlay.active {
-        display: flex; /* Показываем при активации */
-    }
-
-    .rc-modal-content {
-        background: #1a1a1a; /* Темный фон */
-        width: 100%;
-        max-width: 1000px; /* Ограничиваем ширину на десктопе */
-        height: 90vh; /* Высота на весь экран */
-        border-radius: 12px;
-        position: relative;
-        overflow: hidden;
-        box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
-        display: flex;
-        flex-direction: column;
-    }
-
-    .rc-modal-close {
-        position: absolute;
-        top: 10px;
-        right: 15px;
-        background: transparent;
-        border: none;
-        color: #fff;
-        font-size: 30px;
-        cursor: pointer;
-        z-index: 10000;
-        line-height: 1;
-    }
-
-    .rc-modal-close:hover {
-        color: #d4af37;
-    }
-
-    /* Скрываем старый блок с модулем (он больше не нужен в основном потоке) */
-    .rc-module {
-        display: none !important; 
-    }
-
-    /* Стили для iframe внутри модалки */
-    .rc-modal-content .rc-frame {
-        width: 100%;
-        height: 100%;
-        border: none;
-        background: transparent;
-    }
-
-
-
-/* АДАПТИВНОСТЬ */
-
-@media (max-width: 767px) {
+    body { margin: 0; }
     #doka-raw-calc {
-        padding: 30px 20px;
-        color: #17191d;
-        font-size: 16px;
-        background: url('image/bodyMob.webp') no-repeat center center fixed;
+        --rc-gold: #d4af37;
+        --rc-gold-light: #e5c158;
+        --rc-text: #fff;
+        --rc-muted: rgba(255,255,255,.78);
+        --rc-glass: rgba(255,255,255,.05);
+        --rc-border: rgba(255,255,255,.13);
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 45px 40px;
+        color: var(--rc-text);
+        background: url('image/glass-bg1.webp') no-repeat center center;
         background-size: cover;
-        border-radius: 10px;
+        border-radius: 14px;
+        box-shadow: 0 25px 60px rgba(0,0,0,.5);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        font-size: 15px;
+        line-height: 1.65;
+        text-shadow: 0 1px 2px rgba(0,0,0,.25);
     }
-
-    /* На светлом мобильном фоне весь текст — тёмный и читаемый. */
-    #doka-raw-calc :is(h1, h2, p, span, strong, small, label, .rc-choice) {
-        color: #17191d !important;
-        text-shadow: none;
+    #doka-raw-calc * { box-sizing: border-box; }
+    
+    .rc-container { width: 100%; max-width: 1000px; margin: 0 auto; }
+    .rc-top-nav { display: flex; justify-content: flex-start; margin-bottom: 25px; }
+    .rc-home-button {
+        display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+        min-height: 42px; padding: 9px 18px; color: #17191d; background: var(--rc-gold);
+        border: 1px solid var(--rc-gold); border-radius: 7px; font-size: 14px; font-weight: 700;
+        text-decoration: none; transition: 0.2s;
     }
+    .rc-home-button:hover { background: var(--rc-gold-light); transform: translateY(-2px); }
 
-    #doka-raw-calc .rc-intro {
-        font-size: 16px;
+    h1 { margin: 0; color: #fff; font-size: 24px; text-align: center; text-transform: uppercase; }
+    h2 { margin: 0 0 12px; color: var(--rc-gold); font-size: 19px; }
+    .rc-intro { max-width: 850px; margin: 20px auto 0; color: var(--rc-muted); text-align: center; }
+    .rc-gold-line { width: 50px; height: 3px; margin: 22px auto 32px; background: var(--rc-gold); }
+
+    .rc-panel {
+        padding: 25px; margin-bottom: 25px; background: rgba(255,255,255,.045);
+        border: 1px solid var(--rc-border); border-radius: 12px; backdrop-filter: blur(8px);
     }
-
-    #doka-raw-calc .rc-section-title p {
-        font-size: 14px;
+    .rc-choices { display: flex; flex-direction: column; gap: 13px; }
+    .rc-choice {
+        display: flex; align-items: center; gap: 11px; width: 100%; min-height: 30px;
+        padding: 0; color: #fff; background: transparent; border: 0; cursor: pointer; text-align: left;
     }
+    .rc-choice input { width: 18px; height: 18px; accent-color: var(--rc-gold); cursor: pointer; }
+    .rc-choice strong { font-size: 15px; font-weight: 600; display: block; }
 
-    #doka-raw-calc .rc-choice strong {
-        font-size: 16px;
+    /* Модальное окно */
+    .rc-modal-overlay {
+        display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+        background: rgba(0, 0, 0, 0.8); z-index: 9999; justify-content: center; align-items: center; padding: 10px;
     }
-
-    #doka-raw-calc h1 {
-        font-size: 20px;
+    .rc-modal-overlay.active { display: flex; }
+    .rc-modal-content {
+        background: #1a1a1a; width: 100%; max-width: 1000px; height: 90vh;
+        border-radius: 12px; position: relative; overflow: hidden; display: flex; flex-direction: column;
+        box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
     }
-
-    #doka-raw-calc h2 {
-        font-size: 18px;
+    .rc-modal-close {
+        position: absolute; top: 10px; right: 15px; background: transparent; border: none;
+        color: #fff; font-size: 30px; cursor: pointer; z-index: 10000; line-height: 1;
     }
+    .rc-modal-close:hover { color: #d4af37; }
+    
+    .rc-frame-wrap { width: 100%; height: 100%; overflow: hidden; }
+    .rc-frame { display: none; width: 100%; height: 100%; border: 0; background: transparent; }
+    .rc-frame.rc-frame-active { display: block; }
 
-    #doka-raw-calc .rc-panel {
-        padding: 18px;
-    }
-
-    #doka-raw-calc .rc-choices {
-        gap: 14px;
-    }
-
-    #doka-raw-calc .rc-choice {
-        min-height: 32px;
-    }
-
-    #doka-raw-calc .rc-frame {
-        min-height: 900px;
-        height: 1200px;
-    }
-
-    #doka-raw-calc .rc-module {
-        margin-top: 18px;
-    }
-
-    #doka-estimate-summary {
-        margin-top: 20px;
-    }
-}
-
-    /* Адаптация под мобилки */
     @media (max-width: 600px) {
-        .rc-modal-content {
-            height: 100vh; /* На телефоне на весь экран */
-            max-height: 100vh;
-            border-radius: 0;
-        }
-        .rc-modal-close {
-            top: 15px;
-            right: 15px;
-            font-size: 35px;
-        }
+        #doka-raw-calc { padding: 25px 15px; }
+        h1 { font-size: 20px; }
+        .rc-modal-content { height: 100vh; border-radius: 0; }
+        .rc-modal-close { top: 15px; right: 15px; font-size: 35px; }
     }
-
-
-@media (max-width: 420px) {
-    #doka-raw-calc {
-        padding: 25px 14px;
-    }
-
-    #doka-raw-calc .rc-panel {
-        padding: 15px;
-    }
-
-    #doka-raw-calc .rc-intro {
-        font-size: 16px;
-    }
-
-    #doka-raw-calc .rc-home-button {
-        min-height: 40px;
-        padding: 8px 14px;
-    }
-}
 </style>
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "Калькулятор черновых материалов",
-  "description": "Калькуляторы черновых материалов для ремонта квартиры: штукатурка стен, стяжка пола, шпаклёвка и гипсокартон. Расчёт количества и стоимости материалов DOKA-TEAM.",
-  "url": "https://doka-team.ru/calc-chernovye.html",
-  "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "Any",
-  "isAccessibleForFree": true,
-  "inLanguage": "ru-RU",
-  "publisher": {
-    "@type": "Organization",
-    "name": "DOKA-TEAM",
-    "url": "https://doka-team.ru/"
-  }
-}
-</script>
 </head>
-
 <body>
 
 <main id="doka-raw-calc">
-<div class="rc-container">
+    <div class="rc-container">
+        <nav class="rc-top-nav">
+            <a class="rc-home-button" href="/">← На главную</a>
+        </nav>
 
-    <nav class="rc-top-nav" aria-label="Основная навигация">
-        <a class="rc-home-button" href="/" aria-label="Перейти на главную страницу DOKA-TEAM">
-            <span aria-hidden="true">←</span>
-            На главную
-        </a>
-    </nav>
-
-    <header>
-        <h1>Калькулятор черновых материалов</h1>
-
-        <p class="rc-intro">
-            Рассчитайте необходимое количество и ориентировочную стоимость
-            материалов для чернового этапа ремонта. Выберите нужное направление
-            работ — соответствующий калькулятор откроется ниже.
-            Расчёт обновляется автоматически при изменении параметров.
-        </p>
-
-        <div class="rc-gold-line"></div>
-    </header>
-
-    <section class="rc-panel" aria-labelledby="rcSelectTitle">
-
-        <div class="rc-section-title">
-            <h2 id="rcSelectTitle">Выберите раздел расчёта</h2>
-            <p>
-                Выберите направление работ. На странице будет показан
-                соответствующий калькулятор.
+        <header>
+            <h1>Калькулятор черновых материалов</h1>
+            <p class="rc-intro">
+                Рассчитайте необходимое количество и ориентировочную стоимость
+                материалов для чернового этапа ремонта.
             </p>
-        </div>
+            <div class="rc-gold-line"></div>
+        </header>
 
-        <div class="rc-choices" role="radiogroup" aria-label="Разделы расчёта">
+        <section class="rc-panel">
+            <h2>Выберите раздел расчёта</h2>
+            <div class="rc-choices">
+                <label class="rc-choice">
+                    <input type="radio" name="rcModule" value="calc-shtukaturka.html">
+                    <span><strong>Штукатурка стен</strong></span>
+                </label>
+                <label class="rc-choice">
+                    <input type="radio" name="rcModule" value="calc-styazhka.html">
+                    <span><strong>Стяжка пола</strong></span>
+                </label>
+                <label class="rc-choice">
+                    <input type="radio" name="rcModule" value="calc-shpaklevka.html">
+                    <span><strong>Шпаклёвка</strong></span>
+                </label>
+                <label class="rc-choice">
+                    <input type="radio" name="rcModule" value="calc-gipsokarton.html">
+                    <span><strong>Гипсокартон</strong></span>
+                </label>
+            </div>
+        </section>
+    </div>
 
-            <label class="rc-choice">
-                <input type="radio" name="rcModule" value="calc-shtukaturka.html">
-                <span class="rc-choice-text">
-                    <strong>Штукатурка стен</strong>
-                </span>
-            </label>
-
-            <label class="rc-choice">
-                <input type="radio" name="rcModule" value="calc-styazhka.html">
-                <span class="rc-choice-text">
-                    <strong>Стяжка пола</strong>
-                </span>
-            </label>
-
-            <label class="rc-choice">
-                <input type="radio" name="rcModule" value="calc-shpaklevka.html">
-                <span class="rc-choice-text">
-                    <strong>Шпаклёвка</strong>
-                </span>
-            </label>
-
-            <label class="rc-choice">
-                <input type="radio" name="rcModule" value="calc-gipsokarton.html">
-                <span class="rc-choice-text">
-                    <strong>Гипсокартон</strong>
-                </span>
-            </label>
-
-        </div>
-
-    <!-- Модальное окно для калькулятора -->
+    <!-- Модальное окно -->
     <div class="rc-modal-overlay" id="rcModalOverlay">
         <div class="rc-modal-content">
-            <button class="rc-modal-close" id="rcModalClose" aria-label="Закрыть калькулятор">&times;</button>
-            <div class="rc-module" id="rcModule">
-                <div class="rc-frame-wrap">
-                    <iframe class="rc-frame" data-module="calc-shtukaturka.html" title="Калькулятор штукатурки" loading="lazy"></iframe>
-                    <iframe class="rc-frame" data-module="calc-styazhka.html" title="Калькулятор стяжки" loading="lazy"></iframe>
-                    <iframe class="rc-frame" data-module="calc-shpaklevka.html" title="Калькулятор шпаклёвки" loading="lazy"></iframe>
-                    <iframe class="rc-frame" data-module="calc-gipsokarton.html" title="Калькулятор гипсокартона" loading="lazy"></iframe>
-                </div>
+            <button class="rc-modal-close" id="rcModalClose" aria-label="Закрыть">&times;</button>
+            <div class="rc-frame-wrap">
+                <iframe class="rc-frame" data-module="calc-shtukaturka.html" title="Калькулятор штукатурки"></iframe>
+                <iframe class="rc-frame" data-module="calc-styazhka.html" title="Калькулятор стяжки"></iframe>
+                <iframe class="rc-frame" data-module="calc-shpaklevka.html" title="Калькулятор шпаклёвки"></iframe>
+                <iframe class="rc-frame" data-module="calc-gipsokarton.html" title="Калькулятор гипсокартона"></iframe>
             </div>
         </div>
     </div>
-
-        <div class="rc-empty" id="rcEmpty" aria-live="polite">
-            Выберите раздел расчёта, чтобы открыть соответствующий калькулятор.
-        </div>
-
-    </section>
-
-    <!-- СОХРАНЁННЫЕ РАЗДЕЛЫ -->
-    <div id="doka-estimate-summary"></div>
-
-</div>
-        <!-- Блок общей сметы -->
-    <div class="rc-summary-block" id="rcSummaryBlock" style="display: none; margin-top: 30px; padding: 20px; background: rgba(0,0,0,.3); border: 1px solid var(--gold); border-radius: 12px;">
-        <h2 style="color: var(--gold); margin-bottom: 15px;">Ваша общая смета</h2>
-        <div id="doka-estimate-summary"></div>
-        <button id="sendEstimateBtn" class="rc-home-button" style="margin-top: 15px; background: var(--gold); color: #000; width: 100%;">Отправить заявку с этой сметой</button>
-    </div>
 </main>
-
-<!-- ОБЩИЙ ДВИЖОК СОХРАНЕНИЯ РАЗДЕЛОВ -->
-<script src="/doka-estimate.js" defer></script>
 
 <script>
 (function () {
     "use strict";
 
-    const root = document.getElementById("doka-raw-calc");
-
-    if (!root) return;
-
-    const choices = root.querySelectorAll('input[name="rcModule"]');
-    const moduleBox = root.querySelector("#rcModule");
-    const empty = root.querySelector("#rcEmpty");
-
-    const frames = root.querySelectorAll(".rc-frame");
+    const choices = document.querySelectorAll('input[name="rcModule"]');
+    const frames = document.querySelectorAll('.rc-frame');
+    const modal = document.getElementById('rcModalOverlay');
+    const closeBtn = document.getElementById('rcModalClose');
 
     const allowedModules = new Set([
         "calc-shtukaturka.html",
@@ -583,271 +160,47 @@ body {
         "calc-gipsokarton.html"
     ]);
 
-        radio.addEventListener("change", function () {
-            if (!radio.checked) return;
-            const file = radio.value;
+    // Открытие калькулятора
+    choices.forEach(radio => {
+        radio.addEventListener('change', function () {
+            if (!this.checked) return;
+            
+            const file = this.value;
             if (!allowedModules.has(file)) return;
 
-            const selectedFrame = getFrame(file);
+            // Находим нужный iframe
+            const selectedFrame = Array.from(frames).find(f => f.dataset.module === file);
             if (!selectedFrame) return;
 
-            // Скрываем все iframe, показываем нужный
-            frames.forEach(item => item.classList.remove("rc-frame-active"));
-            selectedFrame.classList.add("rc-frame-active");
+            // Скрываем все, показываем нужный
+            frames.forEach(f => f.classList.remove('rc-frame-active'));
+            selectedFrame.classList.add('rc-frame-active');
 
-            // Загружаем iframe, если еще не загружен
-            if (selectedFrame.dataset.loaded !== "true") {
-                selectedFrame.dataset.loaded = "true";
-                selectedFrame.src = "/" + file;
+            // Загружаем, если еще не загружен
+            if (selectedFrame.dataset.loaded !== 'true') {
+                selectedFrame.dataset.loaded = 'true';
+                selectedFrame.src = '/' + file;
             }
 
-            // Открываем модальное окно
-            const modal = document.getElementById('rcModalOverlay');
+            // Открываем модалку
             modal.classList.add('active');
-            document.body.style.overflow = 'hidden'; // Блокируем прокрутку страницы
+            document.body.style.overflow = 'hidden';
         });
-
-    // Получение iframe по имени файла
-    function getFrame(file) {
-        return Array.from(frames).find(function (item) {
-            return item.dataset.module === file;
-        });
-    }
-
-    // Открытие выбранного калькулятора
-    choices.forEach(function (radio) {
-
-        radio.addEventListener("change", function () {
-
-            if (!radio.checked) return;
-
-            const file = radio.value;
-
-            if (!allowedModules.has(file)) {
-                console.error("Недопустимый файл калькулятора:", file);
-                return;
-            }
-
-            const selectedFrame = getFrame(file);
-
-            if (!selectedFrame) {
-                console.error("Не найден iframe:", file);
-                return;
-            }
-
-            currentModule = file;
-            currentFrame = selectedFrame;
-
-            // Скрываем остальные калькуляторы,
-            // но не выгружаем их из страницы.
-            frames.forEach(function (item) {
-                item.classList.toggle(
-                    "rc-frame-active",
-                    item === selectedFrame
-                );
-            });
-
-            moduleBox.classList.add("rc-visible");
-            empty.style.display = "none";
-
-            // Загружаем калькулятор только при первом открытии.
-            // При повторном выборе его введённые данные сохраняются.
-            if (selectedFrame.dataset.loaded !== "true") {
-
-                selectedFrame.dataset.loaded = "true";
-                selectedFrame.src = "/" + file;
-
-            }
-
-            moduleBox.scrollIntoView({
-                behavior: "smooth",
-                block: "start"
-            });
-
-        });
-
     });
 
-    // Обработка загрузки каждого iframe
-    frames.forEach(function (frame) {
-
-        frame.addEventListener("load", function () {
-
-            const file = frame.dataset.module || "";
-
-            const titles = {
-                "calc-shtukaturka.html": "Калькулятор штукатурки стен",
-                "calc-styazhka.html": "Калькулятор стяжки пола",
-                "calc-shpaklevka.html": "Калькулятор шпаклёвки",
-                "calc-gipsokarton.html": "Калькулятор гипсокартона"
-            };
-
-            frame.setAttribute(
-                "title",
-                titles[file] || "Калькулятор черновых материалов"
-            );
-
-        });
-
+    // Закрытие
+    closeBtn.addEventListener('click', () => {
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
     });
 
-    // Приём сообщений от выбранного дочернего калькулятора
-    window.addEventListener("message", function (event) {
-
-        // Только сообщения с текущего домена
-        if (event.origin !== window.location.origin) return;
-
-        // Только от активного iframe
-        if (!currentFrame || event.source !== currentFrame.contentWindow) {
-            return;
-        }
-
-        const data = event.data;
-
-        if (!data || typeof data !== "object") return;
-
-        // Автоматическая высота iframe
-        if (data.type === "doka:frame-resize") {
-
-            const height = Number(data.height);
-
-            if (
-                !Number.isFinite(height) ||
-                height < 0
-            ) {
-                return;
-            }
-
-            currentFrame.style.height =
-                Math.max(700, Math.min(10000, height)) + "px";
-
-            return;
-        }
-
-        // Удаление сохранённого раздела
-        if (data.type === "doka:estimate-remove") {
-
-            const sectionId = String(data.id || "").trim();
-
-            if (!/^[a-z0-9_-]+$/i.test(sectionId)) return;
-
-            if (
-                !window.DOKAEstimate ||
-                typeof window.DOKAEstimate.removeSection !== "function"
-            ) {
-                console.error("DOKAEstimate не загружен.");
-                return;
-            }
-
-            window.DOKAEstimate.removeSection(sectionId);
-
-            return;
-        }
-
-        // Сохранение результатов
-        if (data.type === "doka:estimate-save") {
-
-            const section =
-                data.section && typeof data.section === "object"
-                    ? data.section
-                    : {
-                        id: data.sectionId,
-                        title: data.title || data.sectionTitle,
-                        subtitle: data.subtitle || "",
-                        items: data.items
-                    };
-
-            if (!Array.isArray(section.items)) {
-                console.error("Некорректный список материалов.");
-                return;
-            }
-
-            const sectionId = String(section.id || "").trim();
-            const sectionTitle = String(section.title || "").trim();
-
-            if (!/^[a-z0-9_-]+$/i.test(sectionId)) return;
-            if (!sectionTitle || sectionTitle.length > 150) return;
-            if (section.items.length > 200) return;
-
-            if (
-                !window.DOKAEstimate ||
-                typeof window.DOKAEstimate.saveSection !== "function"
-            ) {
-                console.error("DOKAEstimate не загружен.");
-                return;
-            }
-
-            const saved = window.DOKAEstimate.saveSection({
-                id: sectionId,
-                title: sectionTitle,
-                subtitle: section.subtitle || "",
-                items: section.items
-            });
-
-            if (saved) {
-
-                if (
-                    typeof window.DOKAEstimate.refresh === "function"
-                ) {
-                    window.DOKAEstimate.refresh();
-                }
-
-            } else {
-
-                console.error(
-                    "Не удалось сохранить раздел:",
-                    sectionTitle
-                );
-
-            }
-
-            return;
-        }
-
-    });
-    // Показ блока сметы, если есть сохраненные данные
-    function updateSummaryVisibility() {
-        const block = document.getElementById('rcSummaryBlock');
-        if (!block) return;
-        
-        // Проверяем, есть ли данные в sessionStorage
-        const saved = sessionStorage.getItem('dokaTeamMaterialsEstimate_v2');
-        if (saved) {
-            try {
-                const data = JSON.parse(saved);
-                if (data.sections && Object.keys(data.sections).length > 0) {
-                    block.style.display = 'block';
-                    return;
-                }
-            } catch (e) {}
-        }
-        block.style.display = 'none';
-    }
-
-    // Вызываем при загрузке и при каждом обновлении сметы
-    window.addEventListener('DOMContentLoaded', updateSummaryVisibility);
-    window.addEventListener('doka:estimate-updated', updateSummaryVisibility);
-
-        // Закрытие модального окна
-    const modal = document.getElementById('rcModalOverlay');
-    const closeBtn = document.getElementById('rcModalClose');
-
-    if (closeBtn) {
-        closeBtn.addEventListener('click', () => {
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
             modal.classList.remove('active');
-            document.body.style.overflow = ''; // Возвращаем прокрутку
-        });
-    }
+            document.body.style.overflow = '';
+        }
+    });
 
-    // Закрытие по клику на фон (оверлей)
-    if (modal) {
-        modal.addEventListener('click', (e) => {
-            if (e.target === modal) {
-                modal.classList.remove('active');
-                document.body.style.overflow = '';
-            }
-        });
-    }
 })();
 </script>
 </body>
