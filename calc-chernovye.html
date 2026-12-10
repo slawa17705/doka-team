@@ -63,20 +63,56 @@
 
     /* Модальное окно */
     .rc-modal-overlay {
-        display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-        background: rgba(0, 0, 0, 0.8); z-index: 9999; justify-content: center; align-items: center; padding: 10px;
+        display: none; 
+        position: fixed; 
+        top: 0; 
+        left: 0; 
+        width: 100%; 
+        height: 100%;
+        background: rgba(0, 0, 0, 0.85); /* Темнее фон */
+        z-index: 9999; 
+        justify-content: center; 
+        align-items: center; 
+        padding: 20px; /* Отступы по краям */
     }
     .rc-modal-overlay.active { display: flex; }
+    
     .rc-modal-content {
-        background: #1a1a1a; width: 100%; max-width: 1000px; height: 90vh;
-        border-radius: 12px; position: relative; overflow: hidden; display: flex; flex-direction: column;
+        background: #1a1a1a; 
+        width: 100%; 
+        max-width: 900px; /* Чуть уже */
+        height: 90vh;
+        border-radius: 12px; 
+        position: relative; /* Важно для крестика */
+        overflow: hidden; 
+        display: flex; 
+        flex-direction: column;
         box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
     }
+    
     .rc-modal-close {
-        position: absolute; top: 10px; right: 15px; background: transparent; border: none;
-        color: #fff; font-size: 30px; cursor: pointer; z-index: 10000; line-height: 1;
+        position: absolute; 
+        top: 10px; 
+        right: 15px; 
+        background: rgba(0,0,0,0.5); /* Темный фон */
+        border: 1px solid rgba(255,255,255,0.3);
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff; 
+        font-size: 24px; 
+        cursor: pointer; 
+        z-index: 10000; 
+        line-height: 1;
+        transition: 0.2s;
     }
-    .rc-modal-close:hover { color: #d4af37; }
+    .rc-modal-close:hover { 
+        background: #d4af37; 
+        color: #000;
+    }
     
     .rc-frame-wrap { width: 100%; height: 100%; overflow: hidden; }
     .rc-frame { display: none; width: 100%; height: 100%; border: 0; background: transparent; }
