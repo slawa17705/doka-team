@@ -183,6 +183,8 @@
 </main>
 
 <script>
+   
+
 (function () {
     "use strict";
 
@@ -230,16 +232,20 @@
     closeBtn.addEventListener('click', () => {
         modal.classList.remove('active');
         document.body.style.overflow = '';
+        if (window.DOKAEstimate) window.DOKAEstimate.refresh();
     });
 
     modal.addEventListener('click', (e) => {
         if (e.target === modal) {
             modal.classList.remove('active');
             document.body.style.overflow = '';
+            if (window.DOKAEstimate) window.DOKAEstimate.refresh();
         }
     });
 
 })();
 </script>
+<script src="doka-estimate.js"></script>
 </body>
 </html>
+
