@@ -174,7 +174,7 @@
 
     <div class="products-grid" id="resultCards"></div>
 
-    <button class="btn-main" onclick="saveToEstimate()">Сохранить в смету</button>
+    <!-- <button class="btn-main" onclick="saveToEstimate()">Сохранить в смету</button> -->
 </main>
 
 <script>
@@ -340,11 +340,11 @@
         document.getElementById('ceilingArea').textContent = '0';
     }
 
-    function saveToEstimate() {
-        const area = document.getElementById('wallArea').textContent;
-        window.parent.postMessage({ type: 'doka:estimate-save', section: { id: 'putty', title: 'Шпаклёвка', items: [{ name: 'Шпаклёвка', quantity: area, unit: 'м²' }] } }, window.location.origin);
-        alert('Сохранено в общую смету');
-    }
+    // function saveToEstimate() {
+    //     const area = document.getElementById('wallArea').textContent;
+    //     window.parent.postMessage({ type: 'doka:estimate-save', section: { id: 'putty', title: 'Шпаклёвка', items: [{ name: 'Шпаклёвка', quantity: area, unit: 'м²' }] } }, window.location.origin);
+    //     alert('Сохранено в общую смету');
+    // }
 
     calculate();
 </script>
