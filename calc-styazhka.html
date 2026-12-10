@@ -271,7 +271,7 @@
 
     <div class="products-grid" id="resultCards"></div>
 
-    <button class="btn-main" id="saveBtn" onclick="saveToEstimate()">Сохранить в смету</button>
+    <!-- <button class="btn-main" id="saveBtn" onclick="saveToEstimate()">Сохранить в смету</button> -->
 </main>
 
 <script>
@@ -440,32 +440,32 @@
         `;
     }
 
-    function saveToEstimate() {
-        const length = document.getElementById('length').value;
-        const width = document.getElementById('width').value;
-        const area = (parseFloat(length) * parseFloat(width)).toFixed(1);
+    // function saveToEstimate() {
+    //     const length = document.getElementById('length').value;
+    //     const width = document.getElementById('width').value;
+    //     const area = (parseFloat(length) * parseFloat(width)).toFixed(1);
         
-        const section = {
-            id: 'styazhka',
-            title: 'Стяжка пола',
-            items: [
-                { name: 'Стяжка пола', quantity: area, unit: 'м²', specification: 'Длина: ' + length + ' м, Ширина: ' + width + ' м' }
-            ]
-        };
+    //     const section = {
+    //         id: 'styazhka',
+    //         title: 'Стяжка пола',
+    //         items: [
+    //             { name: 'Стяжка пола', quantity: area, unit: 'м²', specification: 'Длина: ' + length + ' м, Ширина: ' + width + ' м' }
+    //         ]
+    //     };
 
-        window.parent.postMessage({
-            type: 'doka:estimate-save',
-            section: section
-        }, window.location.origin);
+    //     window.parent.postMessage({
+    //         type: 'doka:estimate-save',
+    //         section: section
+    //     }, window.location.origin);
 
-        const btn = document.getElementById('saveBtn');
-        btn.textContent = '✅ Сохранено!';
-        btn.disabled = true;
-        setTimeout(() => {
-            btn.textContent = 'Сохранить в смету';
-            btn.disabled = false;
-        }, 3000);
-    }
+    //     const btn = document.getElementById('saveBtn');
+    //     btn.textContent = '✅ Сохранено!';
+    //     btn.disabled = true;
+    //     setTimeout(() => {
+    //         btn.textContent = 'Сохранить в смету';
+    //         btn.disabled = false;
+    //     }, 3000);
+    // }
 
     calculate();
 </script>
