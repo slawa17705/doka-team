@@ -223,23 +223,32 @@
             margin-bottom: 28px;
         }
 
-        .cat-nav a {
+        .cat-tab {
             font-size: 13px;
             font-weight: 600;
             color: #fff;
-            text-decoration: none;
-            padding: 7px 13px;
+            padding: 8px 14px;
             background: rgba(0, 0, 0, 0.3);
             border: 1px solid rgba(255, 255, 255, 0.18);
             border-radius: 6px;
+            cursor: pointer;
             transition: all 0.2s;
         }
 
-        .cat-nav a:hover {
+        .cat-tab:hover {
             border-color: var(--accent-color);
             color: var(--accent-color);
             background: rgba(212, 175, 55, 0.12);
         }
+
+        .cat-tab.active {
+            background: var(--accent-color);
+            color: #000;
+            border-color: var(--accent-color);
+            font-weight: 800;
+            box-shadow: 0 3px 12px rgba(212, 175, 55, 0.35);
+        }
+
 
         .smeta-category {
             margin-bottom: 32px;
@@ -706,18 +715,20 @@
                     <input type="text" id="smetaSearch" placeholder="🔍 Быстрый поиск по работам (например: штукатурка, плитка, розетка, ламинат...)">
                 </div>
 
-                <nav class="cat-nav" aria-label="Разделы сметы">
-                    <a href="#cat-1">1. Демонтаж</a>
-                    <a href="#cat-2">2. Черновые работы</a>
-                    <a href="#cat-3">3. Откосы</a>
-                    <a href="#cat-4">4. Шпаклёвка</a>
-                    <a href="#cat-5">5. Потолки</a>
-                    <a href="#cat-6">6. Чистовая отделка</a>
-                    <a href="#cat-7">7. Полы</a>
-                    <a href="#cat-8">8. Сантехника</a>
-                    <a href="#cat-9">9. Электрика</a>
-                    <a href="#cat-10">10. Прочие работы</a>
-                </nav>
+                <div class="cat-nav" id="catTabs" role="tablist" aria-label="Разделы сметы">
+                    <button type="button" class="cat-tab active" data-target="cat-1">1. Демонтаж</button>
+                    <button type="button" class="cat-tab" data-target="cat-2">2. Черновые работы</button>
+                    <button type="button" class="cat-tab" data-target="cat-3">3. Откосы</button>
+                    <button type="button" class="cat-tab" data-target="cat-4">4. Шпаклёвка</button>
+                    <button type="button" class="cat-tab" data-target="cat-5">5. Потолки</button>
+                    <button type="button" class="cat-tab" data-target="cat-6">6. Чистовая отделка</button>
+                    <button type="button" class="cat-tab" data-target="cat-7">7. Полы</button>
+                    <button type="button" class="cat-tab" data-target="cat-8">8. Сантехника</button>
+                    <button type="button" class="cat-tab" data-target="cat-9">9. Электрика</button>
+                    <button type="button" class="cat-tab" data-target="cat-10">10. Прочие работы</button>
+                    <button type="button" class="cat-tab" data-target="all">📋 Все разделы</button>
+                </div>
+
 
                 <div id="noResults" class="no-results">
                     По вашему запросу работ не найдено. Уточните стоимость у нашего инженера по телефону <a href="tel:+79773379393" style="color:#d4af37;">+7 (977) 337-9393</a>.
@@ -1026,20 +1037,45 @@
             });
         }
 
-        document.getElementById('smetaSearch').addEventListener('input', function () {
-            var q = this.value.toLowerCase().trim();
-            var count = 0;
+        let currentTab = 'cat-1';
+
+        function applyFilter() {
+            const q = document.getElementById('smetaSearch').value.toLowerCase().trim();
+            let totalVisible = 0;
+
             document.querySelectorAll('.smeta-category').forEach(function (box) {
-                var rowsInBox = 0;
+                const isTabMatch = q !== '' || currentTab === 'all' || box.id === currentTab;
+                if (!isTabMatch) {
+                    box.style.display = 'none';
+                    return;
+                }
+
+                let rowsInBox = 0;
                 box.querySelectorAll('tbody tr').forEach(function (tr) {
-                    var ok = tr.textContent.toLowerCase().indexOf(q) !== -1;
+                    const ok = q === '' || tr.textContent.toLowerCase().indexOf(q) !== -1;
                     tr.style.display = ok ? '' : 'none';
-                    if (ok) { rowsInBox++; count++; }
+                    if (ok) { rowsInBox++; totalVisible++; }
                 });
                 box.style.display = rowsInBox > 0 ? '' : 'none';
             });
-            document.getElementById('noResults').style.display = count === 0 ? 'block' : 'none';
+
+            document.getElementById('noResults').style.display = totalVisible === 0 ? 'block' : 'none';
+        }
+
+        document.querySelectorAll('.cat-tab').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                document.querySelectorAll('.cat-tab').forEach(function (b) { b.classList.remove('active'); });
+                this.classList.add('active');
+                currentTab = this.dataset.target;
+                document.getElementById('smetaSearch').value = '';
+                applyFilter();
+            });
         });
+
+        document.getElementById('smetaSearch').addEventListener('input', applyFilter);
+
+        applyFilter();
+
     </script>
 </body>
 
