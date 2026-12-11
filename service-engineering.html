@@ -103,6 +103,22 @@
         .highlight p:last-child {
             margin-bottom: 0;
         }
+        .btn-link {
+            display: inline-block;
+            background: var(--accent);
+            color: #111 !important;
+            padding: 14px 28px;
+            text-decoration: none !important;
+            font-weight: 700;
+            border-radius: 6px;
+            margin: 10px 0 20px;
+            transition: 0.3s;
+        }
+
+        .btn-link:hover {
+            background: #e5c158;
+            transform: translateY(-1px);
+        }
 
         .back-link {
             display: inline-block;
@@ -341,7 +357,21 @@
 
         <a href="services.html" class="back-link">← Все услуги</a>
           <br>
-        <a href="doka-smeta.pdf" download>📄 Скачать пример сметы (PDF)</a>
+              <a href="price.html" class="btn-link">Рассчитать стоимость →</a>
+        
+        <div style="margin-top: 8px; display: flex; flex-wrap: wrap; gap: 18px; align-items: center;">
+            <a href="smeta.html" style="color:#d4af37; font-size:15px; font-weight:700; text-decoration:underline;">📋 Полный прайс-лист (смета на все виды работ) →</a>
+            <a href="doka-smeta.pdf" download style="color:rgba(255,255,255,0.75); font-size:14px; text-decoration:none; margin-top:0;">📄 Скачать смету (PDF)</a>
+        </div>
+
+        <div style="margin-top: 18px; padding: 14px 18px; background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 8px; font-size: 13.5px; line-height: 1.8;">
+            <strong style="color: #d4af37;">Онлайн-калькуляторы расчёта:</strong><br>
+            <a href="calc-chernovye.html" style="color: #fff; text-decoration: underline;">Черновые материалы</a> ·
+            <a href="calc-elekrika.html" style="color: #fff; text-decoration: underline;">Электрика</a> ·
+            <a href="calc-shtukaturka.html" style="color: #fff; text-decoration: underline;">Штукатурка</a> ·
+            <a href="calc-styazhka.html" style="color: #fff; text-decoration: underline;">Стяжка пола</a>
+        </div>
+
         <br>
 
         <a href="index.html" class="back-link">← На главную</a>
