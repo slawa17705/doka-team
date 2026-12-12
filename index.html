@@ -451,6 +451,13 @@
         }
 
         /* ========== ПЛАНШЕТ (768px — 1024px) ========== */
+        
+        @media (max-width: 768px) {
+    .desktop-only {
+        display: none !important;
+    }
+}
+        
         @media (min-width: 768px) and (max-width: 1024px) {
 
             .grid,
@@ -484,6 +491,9 @@
 
 
         /* ========== МОБИЛКИ ========== */
+        
+        
+        
         @media (max-width: 767px) {
             body {
                 background: url('image/bodyMob.webp') no-repeat center center fixed;
@@ -1040,13 +1050,12 @@
                     Точную смету составляем после замера. А пока посмотрите:
                 </p>
 
-                <div style="text-align: center; margin-bottom: 30px; font-size: 15px; line-height: 2;">
-                    <a href="service-repair.html" style="color: #fff; text-decoration: underline;">Ремонт и отделка</a>
-                    |
-                    <a href="service-design.html" style="color: #fff; text-decoration: underline;">Проектирование</a> |
-                    <a href="service-engineering.html" style="color: #fff; text-decoration: underline;">Инженерные
-                        системы</a>
-                </div>
+              <div class="desktop-only" style="text-align: center; margin-bottom: 30px; font-size: 15px; line-height: 2;">
+    <a href="service-repair.html" style="color: #fff; text-decoration: underline;">Ремонт и отделка</a>
+    |
+    <a href="service-design.html" style="color: #fff; text-decoration: underline;">Проектирование</a> |
+    <a href="service-engineering.html" style="color: #fff; text-decoration: underline;">Инженерные системы</a>
+</div>
 
                 <div style="text-align: center;">
                     <a href="price.html" class="btn-main"
